@@ -22,6 +22,7 @@ import (
 	"github.com/mahik504/orchestra-workflow/runtime/internal/onboard"
 	"github.com/mahik504/orchestra-workflow/runtime/internal/resources"
 	"github.com/mahik504/orchestra-workflow/runtime/internal/scheduler"
+	"github.com/mahik504/orchestra-workflow/runtime/internal/vault"
 	"github.com/mahik504/orchestra-workflow/runtime/internal/visual"
 )
 
@@ -61,6 +62,8 @@ func main() {
 		runAdd(args)
 	case "compile":
 		runCompile(args)
+	case "vault":
+		os.Exit(runVault(args))
 	case "dispatch":
 		os.Exit(runDispatch(args))
 	case "resume":
@@ -174,7 +177,8 @@ func printUsage() {
 	fmt.Println("  sync      Synchronize and verify active skill parity across configured hosts")
 	fmt.Println("  memory    Query, record, or scrub private resource telemetry (list, stats, record, scrub)")
 	fmt.Println("  add        Add a resource URL from user intent (Brain overlay, not the public router)")
-	fmt.Println("  compile   Print the task manifest as JSON. No installs, no writes.")
+	fmt.Println("  compile   Print the task manifest as JSON (--unified merges graph & profiles). No installs.")
+	fmt.Println("  vault     Manage private Obsidian Brain WIKI (status | init | ingest | lint)")
 	fmt.Println("  dispatch  Plan and run a bounded cross-host DAG mission (antigravity/codex/manual)")
 	fmt.Println("  resume    Approve a paused human gate and resume a persisted DAG mission")
 	fmt.Println("  executors Discover available cross-host executors and model profile routes")
@@ -1093,12 +1097,13 @@ func runCompile(args []string) {
 	fs := flag.NewFlagSet("compile", flag.ContinueOnError)
 	task := fs.String("task", "", "task text")
 	host := fs.String("host", "cursor", "host id")
+	unified := fs.Bool("unified", false, "include unified capability-graph classification and recommended executor")
 	asJSON := fs.Bool("json", false, "print JSON")
 	if err := fs.Parse(args); err != nil {
 		os.Exit(2)
 	}
 	if strings.TrimSpace(*task) == "" {
-		fmt.Println("usage: orchestra compile --task \"...\" --host cursor --json")
+		fmt.Println("usage: orchestra compile --task \"...\" --host cursor [--unified] --json")
 		os.Exit(2)
 	}
 	routing := filepath.Join(resolveWorkflowRoot(), "registries", "routing.json")
@@ -1106,6 +1111,31 @@ func runCompile(args []string) {
 	if err != nil {
 		fmt.Printf("[FAIL] compile: %v\n", err)
 		os.Exit(1)
+	}
+	if *unified {
+		graph, _ := resources.LoadDesignGraph(resolveRegistryFile("design-resource-graph.json", ""))
+		profiles, _ := dispatch.LoadModelProfiles(resolveRegistryFile("model-profiles.json", ""))
+		_, avail := buildExecutorSet()
+		plan, err := compile.CompileUnified(compile.UnifiedRequest{
+			Task:      *task,
+			Host:      *host,
+			Routes:    routes,
+			Graph:     graph,
+			Profiles:  profiles,
+			Available: avail,
+		})
+		if err != nil {
+			fmt.Printf("[FAIL] compile --unified: %v\n", err)
+			os.Exit(1)
+		}
+		if !*asJSON {
+			fmt.Printf("%s -> archetype=%s bar=%s host=%s loads %s\n",
+				plan.Manifest.Route, plan.Archetype, plan.QualityBar, plan.RecommendedHost, strings.Join(plan.Manifest.Skills, ", "))
+			return
+		}
+		raw, _ := json.MarshalIndent(plan, "", "  ")
+		fmt.Println(string(raw))
+		return
 	}
 	manifest, err := compile.Compile(*task, *host, routes)
 	if err != nil {
@@ -1273,38 +1303,28 @@ func runDispatch(args []string) int {
 	}
 
 	ctx := context.Background()
-	resolvedGraph := resolveRegistryFile("design-resource-graph.json", "")
-	archetype := ""
-	qualityBar := strings.ToUpper(strings.TrimSpace(*bar))
-	if graph, gerr := resources.LoadDesignGraph(resolvedGraph); gerr == nil {
-		brief := classifier.NewClassifierWithGraph(graph).ClassifyBrief(rawTask, classifier.Options{})
-		if brief.CapabilityID != "" {
-			archetype = brief.CapabilityID
-		}
-		if qualityBar == "" {
-			qualityBar = strings.ToUpper(strings.TrimSpace(brief.QualityBar))
-		}
-	}
-	if archetype == "" || archetype == "unspecified" {
-		if routes, rerr := compile.LoadRoutes(resolveRegistryFile("routing.json", "")); rerr == nil {
-			if manifest, cerr := compile.Compile(rawTask, "cursor", routes); cerr == nil && manifest.Route != "" && manifest.Route != "none" {
-				archetype = strings.ToLower(strings.ReplaceAll(strings.TrimSpace(manifest.Route), " ", "-"))
-			}
-		}
-	}
-	if archetype == "" || archetype == "unspecified" {
-		if qualityBar == mission.BarPremium || qualityBar == mission.BarExperimental {
-			archetype = "premium-ui"
-		} else {
-			archetype = "feature"
-		}
-	}
-	if qualityBar == "" {
-		qualityBar = mission.BarStandard
-	}
-
 	execs, avail := buildExecutorSet()
 	profiles, _ := dispatch.LoadModelProfiles(resolveRegistryFile("model-profiles.json", ""))
+	routes, _ := compile.LoadRoutes(resolveRegistryFile("routing.json", ""))
+	graph, _ := resources.LoadDesignGraph(resolveRegistryFile("design-resource-graph.json", ""))
+
+	archetype := "feature"
+	qualityBar := strings.ToUpper(strings.TrimSpace(*bar))
+	if uPlan, uErr := compile.CompileUnified(compile.UnifiedRequest{
+		Task:       rawTask,
+		Host:       "cursor",
+		QualityBar: qualityBar,
+		ForceHost:  *host,
+		Routes:     routes,
+		Graph:      graph,
+		Profiles:   profiles,
+		Available:  avail,
+	}); uErr == nil {
+		archetype = uPlan.Archetype
+		qualityBar = uPlan.QualityBar
+	} else if qualityBar == "" {
+		qualityBar = mission.BarStandard
+	}
 	dag, err := scheduler.BuildDAG(scheduler.BuildRequest{
 		MissionID:   *missionID,
 		Task:        rawTask,
@@ -1417,4 +1437,139 @@ func printDispatchOutcome(rep scheduler.RunReport, rerr error, workdir string, a
 		return 1
 	}
 	return 0
+}
+
+func runVault(args []string) int {
+	if len(args) == 0 {
+		fmt.Println("Usage: orchestra vault <status|init|ingest|lint> [--vault <path>]")
+		return 1
+	}
+	sub := args[0]
+	subArgs := args[1:]
+
+	switch sub {
+	case "status":
+		fs := flag.NewFlagSet("vault status", flag.ContinueOnError)
+		vFlag := fs.String("vault", "", "Obsidian vault path")
+		asJSON := fs.Bool("json", false, "print JSON")
+		if err := fs.Parse(subArgs); err != nil {
+			return 2
+		}
+		root, err := vault.ResolveRoot(*vFlag)
+		if err != nil {
+			fmt.Printf("[FAIL] %v\n", err)
+			return 1
+		}
+		rep, _ := vault.Status(root)
+		if *asJSON {
+			raw, _ := json.MarshalIndent(rep, "", "  ")
+			fmt.Println(string(raw))
+			return 0
+		}
+		fmt.Printf("Vault: %s (exists=%v wiki=%v base=%v canvas=%v notes=%d wiki_notes=%d)\n",
+			rep.VaultRoot, rep.Exists, rep.HasWiki, rep.HasBase, rep.HasCanvas, rep.NoteCount, rep.WikiCount)
+		return 0
+
+	case "init":
+		fs := flag.NewFlagSet("vault init", flag.ContinueOnError)
+		vFlag := fs.String("vault", "", "Obsidian vault path")
+		asJSON := fs.Bool("json", false, "print JSON")
+		if err := fs.Parse(subArgs); err != nil {
+			return 2
+		}
+		root, err := vault.ResolveRoot(*vFlag)
+		if err != nil {
+			fmt.Printf("[FAIL] %v\n", err)
+			return 1
+		}
+		res, err := vault.Init(root, resolveWorkflowRoot())
+		if err != nil {
+			fmt.Printf("[FAIL] vault init: %v\n", err)
+			return 1
+		}
+		if *asJSON {
+			raw, _ := json.MarshalIndent(res, "", "  ")
+			fmt.Println(string(raw))
+			return 0
+		}
+		fmt.Printf("[OK] Vault initialized: %s (created=%d skipped_existing=%d)\n", res.VaultRoot, len(res.Created), len(res.Skipped))
+		return 0
+
+	case "ingest":
+		fs := flag.NewFlagSet("vault ingest", flag.ContinueOnError)
+		vFlag := fs.String("vault", "", "Obsidian vault path")
+		cat := fs.String("category", "pattern", "concept | pattern | postmortem")
+		title := fs.String("title", "", "Note title")
+		proj := fs.String("project", "global", "Project slug")
+		fact := fs.String("fact", "", "Distilled factual finding")
+		src := fs.String("source", "observed session check", "Provenance source")
+		conf := fs.String("confidence", "high", "high | medium | tentative")
+		if err := fs.Parse(subArgs); err != nil {
+			return 2
+		}
+		root, err := vault.ResolveRoot(*vFlag)
+		if err != nil {
+			fmt.Printf("[FAIL] %v\n", err)
+			return 1
+		}
+		p, err := vault.Ingest(root, vault.IngestRequest{
+			Category:   *cat,
+			Title:      *title,
+			Project:    *proj,
+			Fact:       *fact,
+			Source:     *src,
+			Confidence: *conf,
+		})
+		if err != nil {
+			fmt.Printf("[FAIL] vault ingest: %v\n", err)
+			return 1
+		}
+		fmt.Printf("[OK] Ingested wiki note: %s\n", p)
+		return 0
+
+	case "lint":
+		fs := flag.NewFlagSet("vault lint", flag.ContinueOnError)
+		vFlag := fs.String("vault", "", "Obsidian vault path")
+		asJSON := fs.Bool("json", false, "print JSON")
+		if err := fs.Parse(subArgs); err != nil {
+			return 2
+		}
+		root, err := vault.ResolveRoot(*vFlag)
+		if err != nil {
+			fmt.Printf("[FAIL] %v\n", err)
+			return 1
+		}
+		rep, err := vault.Lint(root)
+		if err != nil {
+			fmt.Printf("[FAIL] vault lint: %v\n", err)
+			return 1
+		}
+		if *asJSON {
+			raw, _ := json.MarshalIndent(rep, "", "  ")
+			fmt.Println(string(raw))
+		} else {
+			fmt.Printf("Vault lint %s: notes=%d wiki=%d broken_links=%d secrets=%d orphans=%d\n",
+				rep.VaultRoot, rep.NoteCount, rep.WikiCount, len(rep.BrokenLinks), len(rep.SecretFindings), len(rep.OrphanWikiNotes))
+			for _, b := range rep.BrokenLinks {
+				fmt.Printf("  [broken-link] %s\n", b)
+			}
+			for _, s := range rep.SecretFindings {
+				fmt.Printf("  [secret] %s\n", s)
+			}
+			for _, o := range rep.OrphanWikiNotes {
+				fmt.Printf("  [orphan] %s\n", o)
+			}
+		}
+		if len(rep.SecretFindings) > 0 {
+			return 2
+		}
+		if len(rep.BrokenLinks) > 0 || len(rep.OrphanWikiNotes) > 0 {
+			return 1
+		}
+		return 0
+
+	default:
+		fmt.Printf("Unknown vault subcommand %q (want status|init|ingest|lint)\n", sub)
+		return 1
+	}
 }

@@ -1,4 +1,4 @@
-# Architecture — Orchestra 5.6.0
+# Architecture — Orchestra 5.7.0
 
 The contract pin is the VERSION file. The engine keeps a mission, a worker capsule, a derived budget, and a browser check on a running app. Those sit around the eight stages. They do not replace them. A model name does not pick a skill.
 
@@ -42,6 +42,7 @@ MISSION → CONTEXT SELECTION → WORKER CAPSULE → BUDGET → EXECUTION → EV
 - **Mission** — run-scoped JSON (`runtime/internal/mission`). Objective, quality bar, LIGHT/FULL intensity, immutable acceptance, derived execution budget. Not a Brain dump.
 - **Worker capsule** — one assignment: role (`planner`/`builder`/`judge`), orthogonal `Specialization`, unique `TaskID`/`WorkerID`, separated `ReadableFiles` vs writable `OwnedFiles` (empty on `judge`), skill ids, constraints, acceptance, prior failures. Same-mission inter-worker ownership collisions are rejected cleanly.
 - **Cross-host dispatch, worktrees & verifiers (5.6.0):** `registries/model-profiles.json`, `runtime/internal/dispatch` (`CodexExecutor`, `AntigravityExecutor`, `ManualExecutor`), `runtime/internal/worktree` (isolated per-writer `git worktree` creation, strict `OwnedFiles` sync-back, cleanup), and `runtime/internal/scheduler` (`BuildDAG`, `CompositeVerifier` for test/build/secret/`fallow` backpressure checks, post-judge `WorkspaceSnapshot` dirty-tree boundary guard, `orchestra dispatch`, `orchestra resume`, `orchestra run --dag`).
+- **Unified compiler & Obsidian Brain CLI (5.7.0):** `runtime/internal/compile.CompileUnified` (`orchestra compile --unified`) reconciles `routing.json`, capability-graph classification, and `model-profiles.json`; `runtime/internal/vault` (`orchestra vault status|init|ingest|lint`) manages Karpathy `WIKI/`, `.base`/`.canvas` starters, secret guards, and broken-link linting cleanly inside private vaults.
 - **Budget** — derived per task (`reasoning`, `context`, `research`, `visual_review`, `independent_judge`, `retry_budget` 0–4). Ordinary API/debug stays cheap. **3D** consumes `visual_review` / `independent_judge`: harness Layer A/B when budgeted; independent judge only when policy triggers.
 - **Failure class** — environment, dependency, provider/tool, implementation, test, specification, human-needed, timeout/resource. Non-zero exit is not automatically “implementation.”
 - **Recovery** — retry only with remaining budget **and** a change (input/context/strategy/tool/approach/environment). Identical signatures stop. Specification and human-needed never auto-retry.

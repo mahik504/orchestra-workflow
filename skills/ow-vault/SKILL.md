@@ -55,9 +55,10 @@ After a like, a hate, a finished task, or a genuinely useful find, update `Prefe
 
 ### Karpathy `llm-wiki` Compounding Loop (`Ingest -> Synthesize -> Lint`)
 
-1. **Ingest:** When a milestone finishes or verified debugging resolves a subtle failure, extract up to `8` durable non-obvious facts (`AdmitDurable` cap) — architecture trade-offs, verified tool outcomes, root causes.
-2. **Synthesize:** Write/update `WIKI/concepts/`, `WIKI/patterns/`, or `projects/<slug>/lessons.md` using `obsidian-markdown` (`[[wikilinks]]`), `obsidian-bases` (`.base` index tables), `json-canvas` (`.canvas` maps), or `obsidian-cli` when Obsidian is running.
-3. **Lint:** Periodically check for broken `[[wikilinks]]`, stale pin claims, contradictory preferences, or orphan project notes. Keep personal data strictly in the private vault, never in public repo commits.
+1. **Bootstrap:** Run `orchestra vault init` (idempotent; preserves personal notes while provisioning `WIKI/`, `knowledge.base`, `architecture.canvas`, and templates).
+2. **Ingest:** After a milestone or root-cause bug fix, extract up to `8` verified facts (`AdmitDurable` cap) and record via `orchestra vault ingest --category pattern|concept|postmortem --title "..." --fact "..." --source "..."`.
+3. **Synthesize & Link:** Keep notes structured with `obsidian-markdown`, `obsidian-bases` (`knowledge.base`), `json-canvas` (`architecture.canvas`), or `obsidian-cli`.
+4. **Lint:** Run `orchestra vault lint` regularly to catch broken `[[wikilinks]]`, accidental secret strings, or unindexed wiki pages. Never copy private vault data into public repos.
 
 A new skill is a proposal, not an install. After the same lesson appears three times, and the human says yes, write `skills/_proposed/<name>/SKILL.md` from `templates/custom-skill.md`. Stop there. Do not copy it into `skills/` and do not sync it. One job. A narrow description. A way to verify.
 

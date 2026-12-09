@@ -1,4 +1,4 @@
-# Workflow — Orchestra 5.6.0
+# Workflow — Orchestra 5.7.0
 
 The contract is `AGENTS.md`. This is the operator's walkthrough. The pin is the VERSION file. The eight stages did not change.
 

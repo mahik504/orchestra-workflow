@@ -1,5 +1,9 @@
 # Changelog
 
+## [5.7.0]
+
+The pin in `VERSION` is 5.7.0. Added `runtime/internal/compile.CompileUnified` (`orchestra compile --unified`) unifying `routing.json` route scoring, `design-resource-graph.json` archetype/bar classification, and `model-profiles.json` executor recommendations cleanly into `orchestra dispatch`. Added `runtime/internal/vault` (`orchestra vault status|init|ingest|lint`) managing non-destructive `WIKI/` (`knowledge.base`, `architecture.canvas`, `concepts/`, `patterns/`, `postmortems/`), secret-guarded distilled note ingestion, and broken-wikilink / orphan linting across private Obsidian vaults. Verified across 30 Go packages (`818` tests passing, `6` opt-in live-host skips), `32/32` Node tests, `13/13` checks, and `orchestra-doctor -Private`.
+
 ## [5.6.0]
 
 The pin in `VERSION` is 5.6.0. Wired cross-host DAG execution (`orchestra dispatch`, `orchestra resume`, `orchestra run --dag`), adaptive Plan-to-DAG generation (`internal/scheduler/plan.go` with `AC-01..AC-N`), isolated git worktree creation and `OwnedFiles` sync-back (`internal/worktree`), deterministic backpressure verifiers (`CompositeVerifier` supporting `--verify-cmd`, secret artifact rejection, and optional `fallow`), and post-judge `WorkspaceSnapshot` mutation detection. Verified across 29 Go packages (`813` tests passing, `6` opt-in live-host pilots skipped), `32/32` Node tests, `13/13` repo/hygiene/schema/Mermaid checks, and `orchestra-doctor -Private`.

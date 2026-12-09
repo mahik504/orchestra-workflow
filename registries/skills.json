@@ -983,7 +983,7 @@
         "agents"
       ],
       "description_chars": 182,
-      "triggers": "Orchestra 5.6.0 control plane. Classify the task, print the receipt, hold the design gate, verify on the running app, and review twice. Stand down when the human says skip orchestra.",
+      "triggers": "Orchestra 5.7.0 control plane. Classify the task, print the receipt, hold the design gate, verify on the running app, and review twice. Stand down when the human says skip orchestra.",
       "context_chars": 1905,
       "invocation": "model"
     },
@@ -1698,7 +1698,7 @@
       ],
       "description_chars": 147,
       "triggers": "Maintain the private Orchestra workspace and its memory. Jump one note. Lasting files only. Record real outcomes, never synthetic ones. No secrets.",
-      "context_chars": 4717,
+      "context_chars": 4776,
       "invocation": "model"
     },
     {

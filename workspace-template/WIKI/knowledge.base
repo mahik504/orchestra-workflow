@@ -1,0 +1,31 @@
+filters:
+  and:
+    - 'file.inFolder("WIKI")'
+    - 'file.ext == "md"'
+properties:
+  note.type:
+    displayName: "Type"
+  note.project:
+    displayName: "Project"
+  note.confidence:
+    displayName: "Confidence"
+  note.status:
+    displayName: "Status"
+  note.date:
+    displayName: "Date"
+views:
+  - type: table
+    name: "Second-Brain Index"
+    order:
+      - file.name
+      - note.type
+      - note.project
+      - note.confidence
+      - note.status
+      - note.date
+  - type: cards
+    name: "Active Patterns & Postmortems"
+    order:
+      - file.name
+      - note.type
+      - note.project

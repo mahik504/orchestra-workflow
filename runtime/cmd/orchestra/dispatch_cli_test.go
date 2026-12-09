@@ -38,3 +38,17 @@ func TestDispatchOutcomeJSONExitCodes(t *testing.T) {
 		t.Fatalf("succeeded exit = %d, want 0", got)
 	}
 }
+
+func TestCLIVaultLifecycleAndUnifiedCompile(t *testing.T) {
+	v := t.TempDir()
+	if code := runVault([]string{"init", "--vault", v}); code != 0 {
+		t.Fatalf("vault init exit = %d, want 0", code)
+	}
+	if code := runVault([]string{"ingest", "--vault", v, "--category", "pattern", "--title", "Clean CLI Test", "--fact", "Verified vault ingest roundtrip.", "--source", "unit-test"}); code != 0 {
+		t.Fatalf("vault ingest exit = %d, want 0", code)
+	}
+	if code := runVault([]string{"lint", "--vault", v}); code != 0 {
+		t.Fatalf("vault lint exit = %d, want 0", code)
+	}
+	runCompile([]string{"--task", "Fix bug in sum.go", "--unified", "--json"})
+}

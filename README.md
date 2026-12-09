@@ -1,8 +1,8 @@
 # Orchestra Workflow
 
-Orchestra 5.6.0 is the control plane for Cursor, Claude Code, Antigravity, Codex, jcode, and the agents host. One chat conducts. Skills, MCPs, plugins, and libraries are capabilities. Agents execute. A private Obsidian vault remembers. Registries catalog what exists. Host configs act only as adapters.
+Orchestra 5.7.0 is the control plane for Cursor, Claude Code, Antigravity, Codex, jcode, and the agents host. One chat conducts. Skills, MCPs, plugins, and libraries are capabilities. Agents execute. A private Obsidian vault remembers. Registries catalog what exists. Host configs act only as adapters.
 
-The pin in [`VERSION`](VERSION) is **5.6.0**. Previous tags `v5.5.0` (`f13f17e`), `v5.0.0` (`24ad53c`), `v4.7.0` (`62b58d8`), and `v4.6.0` (`6d05e43`) stay anchored to their commits.
+The pin in [`VERSION`](VERSION) is **5.7.0**. Previous tags `v5.5.0` (`f13f17e`), `v5.0.0` (`24ad53c`), `v4.7.0` (`62b58d8`), and `v4.6.0` (`6d05e43`) stay anchored to their commits.
 
 ```
 ORCHESTRA  = CONTROL PLANE
@@ -24,15 +24,18 @@ Most AI coding setups stack skills, slash commands, MCP servers, and workflow pl
 
 Orchestra stops that by keeping **one conductor**, classifying every task into a scored route, loading only the narrow capability slice that job needs (`L0`–`L4` progressive disclosure), holding a design approval gate before UI implementation begins, and refusing to mark work complete until an actual command or browser check passes.
 
-## What's New in 5.6.0 (Cross-Host Core Engine, Worktrees & Verifiers)
+## What's New in 5.7.0 (Unified Compiler & Obsidian Brain v2 CLI)
 
-`5.6.0` wires cross-host DAG orchestration directly into the `orchestra` CLI with isolated git worktrees and deterministic backpressure verification:
+`5.7.0` unifies route/graph classification and automates Karpathy `llm-wiki` management inside your private Obsidian vault:
 
-- **Cross-Host CLI Execution (`orchestra dispatch`, `orchestra resume`, `orchestra run --dag`):** Converts classified tasks into bounded dependency graphs ([`scheduler/plan.go`](runtime/internal/scheduler/plan.go)) with `AC-01..AC-N` acceptance items and capability-routed host assignments (`antigravity`, `codex`, `manual` via `registries/model-profiles.json`). Narrow bugs stay compact (`2` nodes) while `PREMIUM` builds automatically gate at `DESIGN.md` + golden stills (`TaskWaitingHuman`, exit `2`, resumable via `orchestra resume --approve`).
-- **Real Git Worktree Isolation (`runtime/internal/worktree`):** Parallel builders run inside isolated `.orchestra/worktrees/<task-id>` checkouts, enforcing strict `OwnedFiles` write boundaries before copying approved edits back cleanly (`SyncBack`) and deleting temporary worktree branches.
-- **Deterministic Verifiers & Post-Judge Boundary Guard (`runtime/internal/scheduler/verifiers.go`):** `CompositeVerifier` runs shell-free test/build backpressure commands (`--verify-cmd`), secret hygiene guards (blocking `.env`/key artifacts), and optional `fallow` static analysis (`--fallow`), feeding exact failures into bounded Ralph retries. Read-only `judge` passes capture before/after workspace SHA-256 snapshots and fail immediately on any unapproved file mutation.
+- **Unified Selector (`runtime/internal/compile/unified.go`):** `CompileUnified` (`orchestra compile --unified --json`) merges `routing.json` keyword scoring, `design-resource-graph.json` capability classification, and `model-profiles.json` executor selection into one canonical selection receipt used directly by `orchestra dispatch`.
+- **Obsidian Brain v2 CLI (`runtime/internal/vault` + `orchestra vault`):**
+  - `orchestra vault init`: Non-destructively provisions `WIKI/{index.md, concepts/, patterns/, postmortems/}`, Obsidian `knowledge.base`, `architecture.canvas`, templates (`ADR`, `PROJECT_BRIEF`, `LESSON`, `SESSION_HANDOFF`), and `gitignore-presets.md` without touching existing personal notes.
+  - `orchestra vault ingest`: Validates against secret/token leakage before atomically writing YAML-frontmattered Markdown lessons and deduplicated `WIKI/index.md` backlinks.
+  - `orchestra vault lint`: Scans vaults for broken `[[wikilinks]]`, accidental credential strings, and orphan unindexed `WIKI/` files.
+- **Single-Brain Host Alignment:** `ow-vault` docs, `workspace-template/WIKI/` (`.base` + `.canvas`), and live private vault checks align cleanly without secondary vector stores or synthetic telemetry.
 
-Previous release highlights (`5.5.1` zero stubs, `290` resources, `workspace-template/WIKI/`, `112` skills) remain intact. Paired multi-model benchmarks (`runtime/internal/benchmark/compare.go`) remain disabled (`claim: none`) until `6.0`.
+Previous `5.6.0` additions (`orchestra dispatch`, `resume`, `run --dag`, isolated git worktrees, and backpressure verifiers) remain active. Paired multi-model evals (`compare.go`) run next in `6.0`.
 
 ---
 
@@ -107,11 +110,12 @@ flowchart LR
 
 ---
 
-## Version Comparison (`4.2` -> `5.5.1`)
+## Version Comparison (`4.2` -> `5.7.0`)
 
 | Version | Key Architectural Change | What Was Measured |
 | --- | --- | --- |
-| **5.6.0** | `orchestra dispatch` / `resume` / `run --dag`, Plan-to-DAG (`AC-01..AC-N`), real `internal/worktree` (`git worktree` isolation + `OwnedFiles` sync-back), `CompositeVerifier` (`--verify-cmd` + secret guard + `fallow`), post-judge workspace SHA-256 mutation guard | 29 Go packages (`813` tests passed, `6` opt-in live-host skips); `32/32` Node tests; `13/13` checks & `orchestra-doctor -Private` clean (`0` problems) |
+| **5.7.0** | `CompileUnified` (`compile --unified`, merging `routing.json` + capability graph + `model-profiles.json`), `runtime/internal/vault` (`orchestra vault status\|init\|ingest\|lint` with secret rejection, wikilink lint, `.base` & `.canvas` starters) | 30 Go packages (`818` tests passed, `6` opt-in live-host skips); `32/32` Node tests; `13/13` checks & `orchestra-doctor -Private` clean |
+| **5.6.0** (`df94148`) | `orchestra dispatch` / `resume` / `run --dag`, Plan-to-DAG (`AC-01..AC-N`), real `internal/worktree` (`git worktree` isolation + `OwnedFiles` sync-back), `CompositeVerifier` (`--verify-cmd` + secret guard + `fallow`), post-judge workspace SHA-256 mutation guard | 29 Go packages (`813` tests passed, `6` opt-in live-host skips); `32/32` Node tests; `13/13` checks & `orchestra-doctor -Private` clean (`0` problems) |
 | **5.5.1** (`1eb3df6`) | Worker `TaskID`/`WorkerID`/`Specialization`, strict read-only `judge`, atomic mission state, `dispatch` + `scheduler` + `model-profiles.json` + `orchestra executors`, Codex `--host codex` hooks/TOML MCPs, zero `ow-*` stubs (`112` skills), MIT Obsidian skills + `workspace-template/WIKI/`, `290` resources + `RESOURCES_INDEX.md` | 28 Go packages (`802` tests passed, `6` opt-in live-host skips); `32/32` Node tests; 13/13 repo checks & `orchestra-doctor -Private` clean (`0` warnings/problems) |
 | **5.5.0** (`f13f17e`) | Miss confidence `0`, `NOT_RUN` for unexecuted checks, SHA-256 hashed memory ledger + `orchestra memory scrub`, Codex default map, `ow-qa` browser regression route, 30 licenses resolved | Go suite `795` passed in `26` packages; paired eval not run (`claim: none`) |
 | **5.0.0** (`24ad53c`) | Site recon, app recon, scrape, UI assembly, waves, and MCP audit routes; `orchestra mcp-serve` added; shrunk bloated conductor docs | Eval fixtures `not_run` |
@@ -125,15 +129,16 @@ flowchart LR
 
 Most teams try to chain separate frameworks (`GSD Core` for phase state + `gstack` for review personas + `Superpowers` for TDD + `taste`/`impeccable` for visual craft), which introduces overlapping session-start instructions and token waste. Orchestra unifies routing, design gates, cross-host capsules, and Obsidian memory under one contract.
 
-> Capabilities below reflect verified inspection of source repositories (see [`docs/evaluations/harnesses.md`](docs/evaluations/harnesses.md) and [`docs/audit/COMPETITOR-MATRIX-5.5.md`](docs/audit/COMPETITOR-MATRIX-5.5.md)) alongside Orchestra `5.6.0`. Where automated live-host head-to-head trials have not run yet, cells stay explicit rather than claiming an unmeasured benchmark win.
+> [!NOTE]
+> Capabilities below reflect verified inspection of source repositories (see [`docs/evaluations/harnesses.md`](docs/evaluations/harnesses.md) and [`docs/audit/COMPETITOR-MATRIX-5.5.md`](docs/audit/COMPETITOR-MATRIX-5.5.md)) alongside Orchestra `5.7.0`. Where automated live-host head-to-head trials have not run yet, cells stay explicit rather than claiming an unmeasured benchmark win.
 
-| Capability | Orchestra `5.6.0` | Superpowers (`obra`) | Matt Pocock (`skills`) | ECC (`affaan-m`) | GStack (`garrytan`) | GSD Core (`open-gsd`) | Karpathy (`llm-wiki` / `autoresearch`) | Spec Kit / BMAD |
+| Capability | Orchestra `5.7.0` | Superpowers (`obra`) | Matt Pocock (`skills`) | ECC (`affaan-m`) | GStack (`garrytan`) | GSD Core (`open-gsd`) | Karpathy (`llm-wiki` / `autoresearch`) | Spec Kit / BMAD |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | **Conductor Role** | Single control plane (`skip orchestra` opt-out) | Session-start skill framework & TDD loop | Standalone workflow skill pack | Plugin pack + instincts/hooks overlay | Role slash-command overlay (`CLAUDE.md` edits) | Standalone multi-phase loop (`/gsd-*`) | Research loop & Markdown wiki discipline | Spec/persona workflow scaffolders |
-| **Task Classification & Progressive Disclosure** | `40`-job scored table (`docs/ROUTING.md`), `L0–L4` progressive loading, `AGENTS.md` `2047` chars | Skill triggers from frontmatter | Explicit skill selection | Heavy pack surface across hosts | Slash commands per role | Phase loop router | None | Heavy spec templates / multi-persona chatter |
+| **Task Classification & Progressive Disclosure** | Unified compiler (`compile --unified`, `40`-job scored table, `L0–L4`, `AGENTS.md` `2047` chars) | Skill triggers from frontmatter | Explicit skill selection | Heavy pack surface across hosts | Slash commands per role | Phase loop router | None | Heavy spec templates / multi-persona chatter |
 | **Pre-Code Visual & Design Lab Gate** | Hard gate (`DESIGN.md` + Desktop/Mobile Golden Stills before `PREMIUM` UI code; `unslop`/`impeccable`/`taste-design`) | Absent | Absent | Absent | Design review commands | Absent | Absent | Absent |
 | **Cross-Host Dispatch & Worktrees** | Live `orchestra dispatch` / `resume` / `--worktrees` (`Antigravity` + `Codex` + `Manual`, strict `OwnedFiles` sync-back) | Claude-first subagent patterns (adapter shims) | Plugin manifests | Multi-host folders | Claude Code centered | Node installer across CLI harnesses | Standalone scripts | Prompt packs |
-| **Durable Second Brain Memory** | Local human-owned Obsidian Vault + `workspace-template/WIKI/` + vendored `obsidian-cli`/`bases`/`canvas` + SHA-256 ledger | Absent | Absent | Memory/instinct guides | `gbrain` (requires Postgres + pgvector) | Disk `.planning/` (`STATE.md` / `CONTEXT.md`) | Plain Markdown `llm-wiki` pattern | Repo spec files |
+| **Durable Second Brain Memory** | Automated `orchestra vault init\|ingest\|lint`, `.base` & `.canvas`, Karpathy `WIKI/` + SHA-256 ledger | Absent | Absent | Memory/instinct guides | `gbrain` (requires Postgres + pgvector) | Disk `.planning/` (`STATE.md` / `CONTEXT.md`) | Plain Markdown `llm-wiki` pattern | Repo spec files |
 | **Security & Static Verification** | `guard.mjs` (`--host codex`/Cursor), read-only `judge` enforcement, Strix/Semgrep/Cloudflare Audit/`fallow` catalog + real-app `verify` | Verification before completion (vendored into Orchestra) | TDD workflows | Security guides | Destructive command guard + browser QA | Verification gates | Metric check inside training loop | Review roles (`agents/` in Orchestra) |
 | **Zero-Slop / Anti-Fabrication Policy** | Explicit `NOT_RUN` states; `compare.go` stays `disabled` until isolated-`HOME` trials pass `PromoteSkill` | Honest test gating | Engineering rigor | Self-reported docs | Self-reported productivity docs | Self-reported `200k` claims | Experiment metric discipline | N/A |
 

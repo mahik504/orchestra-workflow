@@ -1,4 +1,4 @@
-# Host capability map — Orchestra 5.6.0
+# Host capability map — Orchestra 5.7.0
 
 Sync means **the same contract**, not the same plugin list.
 

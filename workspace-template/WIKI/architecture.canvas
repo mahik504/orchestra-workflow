@@ -1,0 +1,70 @@
+{
+  "nodes": [
+    {
+      "id": "a1b2c3d4e5f60001",
+      "type": "text",
+      "x": 0,
+      "y": 0,
+      "width": 280,
+      "height": 110,
+      "color": "1",
+      "text": "# Orchestra Brain\nControl plane knowledge base.\nStart at `WIKI/index.md`."
+    },
+    {
+      "id": "a1b2c3d4e5f60002",
+      "type": "text",
+      "x": 360,
+      "y": -90,
+      "width": 260,
+      "height": 100,
+      "color": "4",
+      "text": "## Concepts\n`WIKI/concepts/` — Domain notes & architecture tradeoffs."
+    },
+    {
+      "id": "a1b2c3d4e5f60003",
+      "type": "text",
+      "x": 360,
+      "y": 50,
+      "width": 260,
+      "height": 100,
+      "color": "5",
+      "text": "## Patterns\n`WIKI/patterns/` — Verified reusable implementation recipes."
+    },
+    {
+      "id": "a1b2c3d4e5f60004",
+      "type": "text",
+      "x": 360,
+      "y": 190,
+      "width": 260,
+      "height": 100,
+      "color": "6",
+      "text": "## Postmortems\n`WIKI/postmortems/` — Root-cause fixes & regressions prevented."
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1b2c3d4e5f60001",
+      "fromNode": "a1b2c3d4e5f60001",
+      "toNode": "a1b2c3d4e5f60002",
+      "fromSide": "right",
+      "toSide": "left",
+      "label": "distills"
+    },
+    {
+      "id": "e1b2c3d4e5f60002",
+      "fromNode": "a1b2c3d4e5f60001",
+      "toNode": "a1b2c3d4e5f60003",
+      "fromSide": "right",
+      "toSide": "left",
+      "label": "reuses"
+    },
+    {
+      "id": "e1b2c3d4e5f60003",
+      "fromNode": "a1b2c3d4e5f60001",
+      "toNode": "a1b2c3d4e5f60004",
+      "fromSide": "right",
+      "toSide": "left",
+      "label": "guards"
+    }
+  ]
+}
