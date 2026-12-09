@@ -15,16 +15,16 @@ const (
 type WorkerRole string
 
 const (
-	SpecResearchSpecialist   WorkerSpecialization = "research-specialist"
-	SpecCreativeDirector     WorkerSpecialization = "creative-director"
-	SpecTechnicalArchitect   WorkerSpecialization = "technical-architect"
-	SpecFrontendEngineer     WorkerSpecialization = "frontend-engineer"
-	SpecBackendEngineer      WorkerSpecialization = "backend-engineer"
-	SpecRapidExecutor        WorkerSpecialization = "rapid-executor"
-	SpecVisualQA             WorkerSpecialization = "visual-qa"
-	SpecSecurityAuditor      WorkerSpecialization = "security-auditor"
-	SpecEngineeringAuditor   WorkerSpecialization = "engineering-auditor"
-	SpecSimplifier           WorkerSpecialization = "simplifier"
+	SpecResearchSpecialist WorkerSpecialization = "research-specialist"
+	SpecCreativeDirector   WorkerSpecialization = "creative-director"
+	SpecTechnicalArchitect WorkerSpecialization = "technical-architect"
+	SpecFrontendEngineer   WorkerSpecialization = "frontend-engineer"
+	SpecBackendEngineer    WorkerSpecialization = "backend-engineer"
+	SpecRapidExecutor      WorkerSpecialization = "rapid-executor"
+	SpecVisualQA           WorkerSpecialization = "visual-qa"
+	SpecSecurityAuditor    WorkerSpecialization = "security-auditor"
+	SpecEngineeringAuditor WorkerSpecialization = "engineering-auditor"
+	SpecSimplifier         WorkerSpecialization = "simplifier"
 )
 
 type WorkerSpecialization string

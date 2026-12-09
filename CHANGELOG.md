@@ -1,5 +1,9 @@
 # Changelog
 
+## [5.6.0]
+
+The pin in `VERSION` is 5.6.0. Wired cross-host DAG execution (`orchestra dispatch`, `orchestra resume`, `orchestra run --dag`), adaptive Plan-to-DAG generation (`internal/scheduler/plan.go` with `AC-01..AC-N`), isolated git worktree creation and `OwnedFiles` sync-back (`internal/worktree`), deterministic backpressure verifiers (`CompositeVerifier` supporting `--verify-cmd`, secret artifact rejection, and optional `fallow`), and post-judge `WorkspaceSnapshot` mutation detection. Verified across 29 Go packages (`813` tests passing, `6` opt-in live-host pilots skipped), `32/32` Node tests, `13/13` repo/hygiene/schema/Mermaid checks, and `orchestra-doctor -Private`.
+
 ## [5.5.1]
 
 The pin in `VERSION` is 5.5.1. Hardened `runtime/internal/mission` with `TaskID`/`WorkerID`, orthogonal `Specialization`, separate readable/writable file scopes, strict read-only `RoleJudge` boundaries, same-mission worker ownership conflict checks, and atomic file state persistence. Added `registries/model-profiles.json`, `runtime/internal/dispatch` (`CodexExecutor`, `AntigravityExecutor`, `ManualExecutor`), `runtime/internal/scheduler` (DAG dependencies, `max_concurrent_writers: 2`, human gates, bounded retries), and `orchestra executors`. Added Codex hook (`--host codex`) and TOML MCP parity alongside Claude Desktop, Cursor, and Antigravity sync. Vendored MIT `obsidian-cli`, `obsidian-bases`, and `json-canvas`, removed all 14 `ow-*` stubs, expanded `registries/resources.json` to 290 entries (`54` verified, `236` unverified) with generated `docs/RESOURCES_INDEX.md`, added `workspace-template/WIKI/` (Karpathy-style wiki + templates + `.gitignore` presets), and updated CI/test baselines (`28` Go packages passing, `6` opt-in live-host tests skipped; paired benchmark eval disabled).

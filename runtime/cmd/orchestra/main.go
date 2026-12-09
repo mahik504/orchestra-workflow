@@ -18,8 +18,10 @@ import (
 	"github.com/mahik504/orchestra-workflow/runtime/internal/handoff"
 	"github.com/mahik504/orchestra-workflow/runtime/internal/mcpserver"
 	"github.com/mahik504/orchestra-workflow/runtime/internal/memory"
+	"github.com/mahik504/orchestra-workflow/runtime/internal/mission"
 	"github.com/mahik504/orchestra-workflow/runtime/internal/onboard"
 	"github.com/mahik504/orchestra-workflow/runtime/internal/resources"
+	"github.com/mahik504/orchestra-workflow/runtime/internal/scheduler"
 	"github.com/mahik504/orchestra-workflow/runtime/internal/visual"
 )
 
@@ -59,6 +61,10 @@ func main() {
 		runAdd(args)
 	case "compile":
 		runCompile(args)
+	case "dispatch":
+		os.Exit(runDispatch(args))
+	case "resume":
+		os.Exit(runResume(args))
 	case "executors":
 		runExecutors(args)
 	case "mcp-serve":
@@ -169,6 +175,8 @@ func printUsage() {
 	fmt.Println("  memory    Query, record, or scrub private resource telemetry (list, stats, record, scrub)")
 	fmt.Println("  add        Add a resource URL from user intent (Brain overlay, not the public router)")
 	fmt.Println("  compile   Print the task manifest as JSON. No installs, no writes.")
+	fmt.Println("  dispatch  Plan and run a bounded cross-host DAG mission (antigravity/codex/manual)")
+	fmt.Println("  resume    Approve a paused human gate and resume a persisted DAG mission")
 	fmt.Println("  executors Discover available cross-host executors and model profile routes")
 	fmt.Println("  mcp-serve Experimental stdio MCP for compile and provenance_check")
 	fmt.Println("  lifecycle  Prove submit → inspect → infer → route → memory for one resource")
@@ -527,7 +535,23 @@ func runRun(args []string) {
 	catalogPath := fs.String("catalog", "", "Path to resources.json")
 	graphPath := fs.String("graph", "", "Path to design-resource-graph.json")
 	showCompile := fs.Bool("manifest", false, "Also print the compile manifest")
+	useDAG := fs.Bool("dag", false, "Run via cross-host DAG dispatcher & scheduler")
 	_ = fs.Parse(args)
+
+	if *useDAG {
+		var dagArgs []string
+		if *taskStr != "" {
+			dagArgs = append(dagArgs, "--task", *taskStr)
+		}
+		if *workdir != "" {
+			dagArgs = append(dagArgs, "--workdir", *workdir)
+		}
+		if *autoApprove || *skipGate {
+			dagArgs = append(dagArgs, "--auto-approve")
+		}
+		dagArgs = append(dagArgs, fs.Args()...)
+		os.Exit(runDispatch(dagArgs))
+	}
 
 	rawTask, err := planTask(*taskStr, fs.Args())
 	if err != nil {
@@ -1194,4 +1218,203 @@ func runLifecycle(args []string) {
 		os.Exit(1)
 	}
 	fmt.Print(onboard.FormatReport(rep))
+}
+
+func buildExecutorSet() (map[string]dispatch.Executor, map[string]bool) {
+	agy := dispatch.NewAntigravityExecutor(nil)
+	cdx := dispatch.NewCodexExecutor(nil)
+	man := dispatch.NewManualExecutor()
+	execs := map[string]dispatch.Executor{
+		"antigravity": agy,
+		"codex":       cdx,
+		"manual":      man,
+	}
+	avail := map[string]bool{"manual": true}
+	if _, err := exec.LookPath("agy"); err == nil {
+		avail["antigravity"] = true
+	}
+	if _, err := exec.LookPath("codex"); err == nil {
+		avail["codex"] = true
+	}
+	return execs, avail
+}
+
+func splitCSV(raw string) []string {
+	var out []string
+	for _, item := range strings.Split(raw, ",") {
+		if t := strings.TrimSpace(item); t != "" {
+			out = append(out, t)
+		}
+	}
+	return out
+}
+
+func runDispatch(args []string) int {
+	fs := flag.NewFlagSet("dispatch", flag.ContinueOnError)
+	taskStr := fs.String("task", "", "Task description")
+	workdir := fs.String("workdir", ".", "Workspace root")
+	missionID := fs.String("mission", "", "Explicit mission id")
+	bar := fs.String("bar", "", "Override quality bar: STANDARD, PREMIUM, EXPERIMENTAL")
+	host := fs.String("host", "auto", "Force executor host or auto-select via model-profiles.json")
+	owned := fs.String("owned", "", "Comma-separated owned file paths for builders")
+	verifyCmd := fs.String("verify-cmd", "", "Semicolon/newline? Pass one deterministic verify command without shell operators")
+	useWorktrees := fs.Bool("worktrees", false, "Isolate parallel non-judge writers in git worktrees")
+	useFallow := fs.Bool("fallow", false, "Run fallow static analysis in verifier when installed")
+	autoApprove := fs.Bool("auto-approve", false, "Auto-approve human design gates")
+	planOnly := fs.Bool("plan-only", false, "Emit DAG & acceptances without executing workers")
+	asJSON := fs.Bool("json", false, "Print JSON output")
+	if err := fs.Parse(args); err != nil {
+		return 2
+	}
+	rawTask, err := planTask(*taskStr, fs.Args())
+	if err != nil {
+		fmt.Println("Usage: orchestra dispatch --task \"<task>\" [--workdir .] [--plan-only] [--worktrees] [--verify-cmd \"go test ./...\"]")
+		return 1
+	}
+
+	ctx := context.Background()
+	resolvedGraph := resolveRegistryFile("design-resource-graph.json", "")
+	archetype := ""
+	qualityBar := strings.ToUpper(strings.TrimSpace(*bar))
+	if graph, gerr := resources.LoadDesignGraph(resolvedGraph); gerr == nil {
+		brief := classifier.NewClassifierWithGraph(graph).ClassifyBrief(rawTask, classifier.Options{})
+		if brief.CapabilityID != "" {
+			archetype = brief.CapabilityID
+		}
+		if qualityBar == "" {
+			qualityBar = strings.ToUpper(strings.TrimSpace(brief.QualityBar))
+		}
+	}
+	if archetype == "" || archetype == "unspecified" {
+		if routes, rerr := compile.LoadRoutes(resolveRegistryFile("routing.json", "")); rerr == nil {
+			if manifest, cerr := compile.Compile(rawTask, "cursor", routes); cerr == nil && manifest.Route != "" && manifest.Route != "none" {
+				archetype = strings.ToLower(strings.ReplaceAll(strings.TrimSpace(manifest.Route), " ", "-"))
+			}
+		}
+	}
+	if archetype == "" || archetype == "unspecified" {
+		if qualityBar == mission.BarPremium || qualityBar == mission.BarExperimental {
+			archetype = "premium-ui"
+		} else {
+			archetype = "feature"
+		}
+	}
+	if qualityBar == "" {
+		qualityBar = mission.BarStandard
+	}
+
+	execs, avail := buildExecutorSet()
+	profiles, _ := dispatch.LoadModelProfiles(resolveRegistryFile("model-profiles.json", ""))
+	dag, err := scheduler.BuildDAG(scheduler.BuildRequest{
+		MissionID:   *missionID,
+		Task:        rawTask,
+		Archetype:   archetype,
+		QualityBar:  qualityBar,
+		Workspace:   *workdir,
+		Profiles:    profiles,
+		Available:   avail,
+		OwnedFiles:  splitCSV(*owned),
+		AutoApprove: *autoApprove,
+		ForceHost:   *host,
+	})
+	if err != nil {
+		fmt.Printf("[FAIL] dispatch build DAG: %v\n", err)
+		return 1
+	}
+	dag.UseWorktrees = *useWorktrees
+
+	if *planOnly {
+		if *asJSON {
+			raw, _ := json.MarshalIndent(dag, "", "  ")
+			fmt.Println(string(raw))
+			return 0
+		}
+		fmt.Printf("Mission: %s (%s, %s, worktrees=%v)\n", dag.Mission.ID, archetype, qualityBar, dag.UseWorktrees)
+		for _, n := range dag.Nodes {
+			fmt.Printf("  - %-12s host=%-11s role=%-7s spec=%-20s deps=%v gate=%v\n",
+				n.ID, n.PreferredHost, n.Role, n.Specialization, n.DependsOn, n.RequiresHumanGate)
+		}
+		return 0
+	}
+
+	var cmds []string
+	if strings.TrimSpace(*verifyCmd) != "" {
+		cmds = append(cmds, *verifyCmd)
+	}
+	verifier := scheduler.NewCompositeVerifier(scheduler.VerifierConfig{
+		Workspace: *workdir,
+		Commands:  cmds,
+		RunFallow: *useFallow,
+	})
+	rep, rerr := scheduler.Run(ctx, dag, execs, verifier)
+	return printDispatchOutcome(rep, rerr, *workdir, *asJSON)
+}
+
+func runResume(args []string) int {
+	fs := flag.NewFlagSet("resume", flag.ContinueOnError)
+	missionID := fs.String("mission", "", "Mission ID under .orchestra/runs/")
+	workdir := fs.String("workdir", ".", "Workspace root")
+	approve := fs.String("approve", "", "Task ID to approve, or 'all'")
+	verifyCmd := fs.String("verify-cmd", "", "Deterministic verify command")
+	useWorktrees := fs.Bool("worktrees", false, "Isolate non-judge writers in git worktrees")
+	useFallow := fs.Bool("fallow", false, "Run fallow static check when installed")
+	asJSON := fs.Bool("json", false, "Print JSON output")
+	if err := fs.Parse(args); err != nil {
+		return 2
+	}
+	if strings.TrimSpace(*missionID) == "" {
+		fmt.Println("Usage: orchestra resume --mission <id> [--approve <task-id|all>] [--workdir .]")
+		return 1
+	}
+	dag, err := scheduler.LoadDAGRun(*workdir, *missionID)
+	if err != nil {
+		fmt.Printf("[FAIL] resume load mission: %v\n", err)
+		return 1
+	}
+	dag.UseWorktrees = *useWorktrees
+	if strings.TrimSpace(*approve) != "" {
+		if err := scheduler.ApproveNode(dag, strings.TrimSpace(*approve)); err != nil {
+			fmt.Printf("[FAIL] approve: %v\n", err)
+			return 1
+		}
+	}
+	ctx := context.Background()
+	execs, _ := buildExecutorSet()
+	var cmds []string
+	if strings.TrimSpace(*verifyCmd) != "" {
+		cmds = append(cmds, *verifyCmd)
+	}
+	verifier := scheduler.NewCompositeVerifier(scheduler.VerifierConfig{
+		Workspace: *workdir,
+		Commands:  cmds,
+		RunFallow: *useFallow,
+	})
+	rep, rerr := scheduler.Run(ctx, dag, execs, verifier)
+	return printDispatchOutcome(rep, rerr, *workdir, *asJSON)
+}
+
+func printDispatchOutcome(rep scheduler.RunReport, rerr error, workdir string, asJSON bool) int {
+	if asJSON {
+		raw, _ := json.MarshalIndent(rep, "", "  ")
+		fmt.Println(string(raw))
+	} else {
+		fmt.Printf("Mission %s: status=%s\n", rep.MissionID, rep.Status)
+		if rep.StatePath != "" {
+			fmt.Printf("State: %s\n", rep.StatePath)
+		}
+		if rep.Status == mission.StatusWaitingHuman && rep.PausedOn != "" {
+			fmt.Printf("[GATE] Paused on %q. Approve & resume with:\n  orchestra resume --mission %s --approve %s --workdir %s\n",
+				rep.PausedOn, rep.MissionID, rep.PausedOn, workdir)
+		}
+		if rerr != nil {
+			fmt.Printf("[FAIL] %v\n", rerr)
+		}
+	}
+	if rep.Status == mission.StatusWaitingHuman {
+		return 2
+	}
+	if rerr != nil || rep.Status == mission.StatusFailed {
+		return 1
+	}
+	return 0
 }

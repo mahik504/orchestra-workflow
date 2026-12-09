@@ -13,6 +13,7 @@ import (
 
 	"github.com/mahik504/orchestra-workflow/runtime/internal/dispatch"
 	"github.com/mahik504/orchestra-workflow/runtime/internal/mission"
+	"github.com/mahik504/orchestra-workflow/runtime/internal/worktree"
 )
 
 const (
@@ -55,6 +56,7 @@ type DAGMission struct {
 	Mission              *mission.Mission `json:"mission"`
 	Workspace            string           `json:"workspace"`
 	MaxConcurrentWriters int              `json:"max_concurrent_writers"`
+	UseWorktrees         bool             `json:"use_worktrees,omitempty"`
 	Nodes                []*TaskNode      `json:"nodes"`
 }
 
@@ -168,12 +170,12 @@ func reaches(byID map[string]*TaskNode, target, start string) bool {
 
 // RunReport summarizes DAG completion, paused gates, or bounded loop failures.
 type RunReport struct {
-	MissionID string                       `json:"mission_id"`
-	Status    mission.MissionStatus        `json:"status"`
-	StatePath string                       `json:"state_path"`
-	TasksPath string                       `json:"tasks_path"`
+	MissionID string                              `json:"mission_id"`
+	Status    mission.MissionStatus               `json:"status"`
+	StatePath string                              `json:"state_path"`
+	TasksPath string                              `json:"tasks_path"`
 	Results   map[string]dispatch.ExecutionResult `json:"results"`
-	PausedOn  string                       `json:"paused_on,omitempty"`
+	PausedOn  string                              `json:"paused_on,omitempty"`
 }
 
 // Run executes ready tasks in topological order respecting MaxConcurrentWriters, human gates, and bounded Ralph retries.
@@ -340,16 +342,68 @@ func executeNodeRalphLoop(ctx context.Context, g *DAGMission, n *TaskNode, execu
 			prompt += "\n\nPrevious attempt failed backpressure checks:\n" + feedback
 		}
 
+		execWorkdir := g.Workspace
+		var wtMgr *worktree.Manager
+		var wt *worktree.Worktree
+		if g.UseWorktrees && n.Role != mission.RoleJudge && strings.TrimSpace(g.Workspace) != "" {
+			wtMgr = worktree.NewManager(nil)
+			if wtMgr.IsGitRepo(ctx, g.Workspace) {
+				if created, werr := wtMgr.Create(ctx, g.Workspace, n.ID); werr == nil {
+					wt = created
+					execWorkdir = created.Path
+				}
+			}
+		}
+
+		var preJudgeSnap *WorkspaceSnapshot
+		if n.Role == mission.RoleJudge && strings.TrimSpace(g.Workspace) != "" {
+			preJudgeSnap, _ = CaptureWorkspaceSnapshot(g.Workspace)
+		}
+
 		res, err := ex.Execute(ctx, dispatch.Assignment{
 			MissionID: g.Mission.ID,
 			TaskID:    n.ID,
 			WorkerID:  workerID,
 			Host:      ex.Host(),
 			Prompt:    prompt,
-			Workdir:   g.Workspace,
+			Workdir:   execWorkdir,
 			ReadOnly:  n.Role == mission.RoleJudge,
 			Capsule:   cap,
 		})
+
+		if wt != nil && wtMgr != nil {
+			if err == nil && res.Status == dispatch.StatusCompleted {
+				changed, syncErr := wtMgr.SyncBack(ctx, wt, n.OwnedFiles)
+				if syncErr != nil {
+					_ = wtMgr.Cleanup(ctx, wt)
+					feedback = syncErr.Error()
+					lastRes = dispatch.ExecutionResult{
+						TaskID: n.ID,
+						Host:   ex.Host(),
+						Status: dispatch.StatusFailed,
+						Error:  syncErr.Error(),
+					}
+					continue
+				}
+				if len(changed) > 0 {
+					res.Artifacts = append(res.Artifacts, changed...)
+				}
+			}
+			_ = wtMgr.Cleanup(ctx, wt)
+		}
+
+		if preJudgeSnap != nil {
+			if diffs := preJudgeSnap.DetectMutations(g.Workspace); len(diffs) > 0 {
+				msg := fmt.Sprintf("judge boundary violation: read-only worker modified files %v", diffs)
+				res.Status = dispatch.StatusFailed
+				res.Error = msg
+				lastRes = res
+				n.Status = TaskFailed
+				n.LastError = msg
+				return res
+			}
+		}
+
 		lastRes = res
 		if res.Status == dispatch.StatusAwaitingOperator {
 			n.Status = TaskWaitingHuman
@@ -417,6 +471,15 @@ func writeCheckpoints(g *DAGMission, status mission.MissionStatus) (string, stri
 	dir := mission.RunDir(g.Workspace, g.Mission.ID)
 	if err := os.MkdirAll(dir, 0755); err != nil {
 		return "", "", err
+	}
+	if g.Mission != nil {
+		mCopy := *g.Mission
+		mCopy.Status = status
+		if rawM, merr := json.MarshalIndent(mCopy, "", "  "); merr == nil {
+			if werr := atomicWrite(filepath.Join(dir, "mission.json"), rawM); werr != nil {
+				return "", "", werr
+			}
+		}
 	}
 	tasksPath := filepath.Join(dir, "tasks.json")
 	rawTasks, err := json.MarshalIndent(g.Nodes, "", "  ")
