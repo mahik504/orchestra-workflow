@@ -100,3 +100,23 @@ test('standard stop without evidence warns and counts', () => {
   const count = JSON.parse(fs.readFileSync(log, 'utf8')).count;
   if (count !== 1) throw new Error(`count ${count}`);
 });
+
+test('codex host mode exits 2 with hookSpecificOutput on deny and asks cleanly', () => {
+  const denied = spawnSync(process.execPath, [script, 'shell', '--host', 'codex'], {
+    input: JSON.stringify({ command: 'npx skills add --all' }),
+    encoding: 'utf8',
+    env: { ...process.env, ORCHESTRA_HOOK_PROFILE: 'standard' },
+  });
+  if (denied.status !== 2) throw new Error(`expected exit 2, got ${denied.status}`);
+  const dout = JSON.parse(denied.stdout);
+  if (dout.hookSpecificOutput?.permissionDecision !== 'deny') throw new Error(JSON.stringify(dout));
+
+  const asked = spawnSync(process.execPath, [script, 'shell', '--host', 'codex'], {
+    input: JSON.stringify({ command: 'git push origin main' }),
+    encoding: 'utf8',
+    env: { ...process.env, ORCHESTRA_HOOK_PROFILE: 'standard' },
+  });
+  if (asked.status !== 0) throw new Error(`expected exit 0, got ${asked.status}`);
+  const aout = JSON.parse(asked.stdout);
+  if (aout.hookSpecificOutput?.permissionDecision !== 'ask') throw new Error(JSON.stringify(aout));
+});

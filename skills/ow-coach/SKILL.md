@@ -1,25 +1,31 @@
 ---
-stub: true
-stub_reason: Short pointer. See docs/audit/STUB-TRIAGE.md.
 name: ow-coach
-description: Teach the next step of a workflow the operator is already in. One concept, one command, one check. No course, no quiz, no extra tools installed to explain a tool.
+description: Teach the next step of an active workflow. One concept, one command, one check. No course dumps, no quizzes, and no extra installs.
 ---
 
 # Coach
 
-Use this when the human asks how a workflow works, or when a playbook in `docs/learn/` matches the task.
+Use when the user asks how an Orchestra workflow, host integration, or playbook works.
 
-## How to teach
+## Preconditions
 
-1. Name the job in one sentence.
-2. Show the next command or the next file. Not the whole manual.
-3. Say what "done" looks like for that step.
-4. Stop. The human runs it. You do not widen the lesson into a second product.
+- The user asked how a workflow, CLI command, or playbook works.
 
-## Playbooks
+## Procedure
 
-`docs/learn/` holds the long form: design, 3D, deploy, README, reverse engineering. Point at the page. Do not paste it back into the chat as a new skill.
+1. Check `docs/learn/` or the relevant `SKILL.md` before explaining.
+2. State the goal in one plain sentence.
+3. Provide the single next command or file edit needed right now — never dump a multi-week curriculum.
+4. State the exact output that proves that step succeeded and stop so the user runs it.
+
+## Output
+
+One concise explanation, one actionable command/path, and one concrete verification check.
+
+## Verify
+
+Command syntax and file paths cited match real repository files observed in this session.
 
 ## Skip
 
-Do not install a course pack. Do not quiz. Do not invent a curriculum the repo does not have.
+Skip installing tutorials, extra docs servers, or interactive quizzes. Do not widen a quick question into an unplanned refactor.

@@ -43,8 +43,8 @@ func (s *SynthesizeStage) Execute(ctx *TaskContext) (*StageResult, error) {
 
 	// 1. Baseline Engineering Directives. A fast task skips this estimate.
 	if !fastTask(ctx) {
-		superpowersDir := &router.CapabilityExecutionDirective{
-			CapabilityID: "superpowers-planning",
+		forgeDir := &router.CapabilityExecutionDirective{
+			CapabilityID: "ow-forge",
 			ActionableRules: []string{
 				"Deconstruct task into independent testable milestones before coding",
 				"Execute Phase 0 (Contract & Spec Lock) prior to modifying production code",
@@ -59,16 +59,16 @@ func (s *SynthesizeStage) Execute(ctx *TaskContext) (*StageResult, error) {
 				"Are milestone deliverables independently verified?",
 			},
 		}
-		directives = append(directives, superpowersDir)
-		actionableRules = append(actionableRules, superpowersDir.ActionableRules...)
-		antiPatterns = append(antiPatterns, superpowersDir.AntiPatterns...)
-		verificationChecks = append(verificationChecks, superpowersDir.VerificationChecklist...)
+		directives = append(directives, forgeDir)
+		actionableRules = append(actionableRules, forgeDir.ActionableRules...)
+		antiPatterns = append(antiPatterns, forgeDir.AntiPatterns...)
+		verificationChecks = append(verificationChecks, forgeDir.VerificationChecklist...)
 	}
 
 	// 2. Visual & Architectural Directives
 	if ctx.Classification != nil && ctx.Classification.RequiresVisual {
 		tasteDir := &router.CapabilityExecutionDirective{
-			CapabilityID: "taste-skill",
+			CapabilityID: "taste-design",
 			ActionableRules: []string{
 				"Enforce strict typographic pairing: distinctive Display Serif + Clean Sans + Monospace figures",
 				"Asymmetric compositions over repetitive 3-column card rows",

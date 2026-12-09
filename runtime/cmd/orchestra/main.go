@@ -13,6 +13,7 @@ import (
 	"github.com/mahik504/orchestra-workflow/runtime/internal/adapters"
 	"github.com/mahik504/orchestra-workflow/runtime/internal/classifier"
 	"github.com/mahik504/orchestra-workflow/runtime/internal/compile"
+	"github.com/mahik504/orchestra-workflow/runtime/internal/dispatch"
 	"github.com/mahik504/orchestra-workflow/runtime/internal/engine"
 	"github.com/mahik504/orchestra-workflow/runtime/internal/handoff"
 	"github.com/mahik504/orchestra-workflow/runtime/internal/mcpserver"
@@ -58,6 +59,8 @@ func main() {
 		runAdd(args)
 	case "compile":
 		runCompile(args)
+	case "executors":
+		runExecutors(args)
 	case "mcp-serve":
 		if err := mcpserver.Serve(os.Stdin, os.Stdout, resolveRegistryFile("routing.json", "")); err != nil {
 			fmt.Fprintln(os.Stderr, err)
@@ -166,6 +169,7 @@ func printUsage() {
 	fmt.Println("  memory    Query, record, or scrub private resource telemetry (list, stats, record, scrub)")
 	fmt.Println("  add        Add a resource URL from user intent (Brain overlay, not the public router)")
 	fmt.Println("  compile   Print the task manifest as JSON. No installs, no writes.")
+	fmt.Println("  executors Discover available cross-host executors and model profile routes")
 	fmt.Println("  mcp-serve Experimental stdio MCP for compile and provenance_check")
 	fmt.Println("  lifecycle  Prove submit → inspect → infer → route → memory for one resource")
 }
@@ -1094,6 +1098,52 @@ func runCompile(args []string) {
 		os.Exit(1)
 	}
 	fmt.Println(string(raw))
+}
+
+func runExecutors(args []string) {
+	fs := flag.NewFlagSet("executors", flag.ContinueOnError)
+	asJSON := fs.Bool("json", false, "print JSON")
+	if err := fs.Parse(args); err != nil {
+		os.Exit(2)
+	}
+	ctx := context.Background()
+	runnerImpl := dispatch.NewCodexExecutor(nil)
+	agyImpl := dispatch.NewAntigravityExecutor(nil)
+	manualImpl := dispatch.NewManualExecutor()
+
+	caps := make([]dispatch.Capabilities, 0, 3)
+	for _, ex := range []dispatch.Executor{agyImpl, runnerImpl, manualImpl} {
+		c, err := ex.Discover(ctx)
+		if err != nil {
+			c.Notes = err.Error()
+		}
+		caps = append(caps, c)
+	}
+	profiles, pErr := dispatch.LoadModelProfiles(resolveRegistryFile("model-profiles.json", ""))
+	if *asJSON {
+		out := map[string]any{
+			"executors": caps,
+		}
+		if pErr == nil {
+			out["model_profiles"] = profiles
+		}
+		raw, _ := json.MarshalIndent(out, "", "  ")
+		fmt.Println(string(raw))
+		return
+	}
+	fmt.Println("=== Orchestra Cross-Host Executors ===")
+	for _, c := range caps {
+		state := "ABSENT"
+		if c.Available {
+			state = "READY"
+		}
+		fmt.Printf("%-12s %-7s readonly=%v worktree=%v json=%v %s\n",
+			c.Host, state, c.SupportsReadOnly, c.SupportsWorktree, c.SupportsJSON, c.BinaryPath)
+	}
+	if pErr == nil {
+		fmt.Printf("\nModel Profile: %s (max_concurrent_writers=%d, routes=%d)\n",
+			profiles.DefaultProfile, profiles.MaxConcurrentWriters, len(profiles.Routes))
+	}
 }
 
 func runLifecycle(args []string) {

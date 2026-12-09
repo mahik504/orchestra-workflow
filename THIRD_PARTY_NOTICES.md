@@ -8,7 +8,7 @@ The repository license is MIT. Copyright (c) 2026 Mahaveer Singh Gehlot. Skills 
 | Ponytail | `LICENSE.ponytail` |
 | GSAP skills | `LICENSE.gsap` |
 | `find-skills` from vercel-labs/skills `d3701c11` | `skills/find-skills/LICENSE` |
-| Obsidian markdown skill | `LICENSE.obsidian` |
+| Obsidian markdown skill (`obsidian-markdown`) & bundled MIT Obsidian skills (`obsidian-cli`, `obsidian-bases`, `json-canvas` from `obsidianmd/obsidian-skills`) | `LICENSE.obsidian` and `LICENSE` in each skill folder |
 | `rea` | `LICENSE.rea` |
 | `agent-reach` | `LICENSE.agent-reach` |
 | `humanizer`, `grilling`, `domain-modeling`, `to-tickets`, `constraint-driven-development` | `LICENSE` in the skill folder |

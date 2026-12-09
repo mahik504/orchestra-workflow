@@ -14,6 +14,21 @@ const (
 
 type WorkerRole string
 
+const (
+	SpecResearchSpecialist   WorkerSpecialization = "research-specialist"
+	SpecCreativeDirector     WorkerSpecialization = "creative-director"
+	SpecTechnicalArchitect   WorkerSpecialization = "technical-architect"
+	SpecFrontendEngineer     WorkerSpecialization = "frontend-engineer"
+	SpecBackendEngineer      WorkerSpecialization = "backend-engineer"
+	SpecRapidExecutor        WorkerSpecialization = "rapid-executor"
+	SpecVisualQA             WorkerSpecialization = "visual-qa"
+	SpecSecurityAuditor      WorkerSpecialization = "security-auditor"
+	SpecEngineeringAuditor   WorkerSpecialization = "engineering-auditor"
+	SpecSimplifier           WorkerSpecialization = "simplifier"
+)
+
+type WorkerSpecialization string
+
 type FailurePolicy struct {
 	RetryBudget          int            `json:"retry_budget"`
 	IdenticalReplayStops bool           `json:"identical_replay_stops"`
@@ -21,25 +36,29 @@ type FailurePolicy struct {
 }
 
 type Capsule struct {
-	MissionID          string          `json:"mission_id"`
-	Role               WorkerRole      `json:"role"`
-	Objective          string          `json:"objective"`
-	Constraints        []string        `json:"constraints,omitempty"`
-	Surfaces           []string        `json:"surfaces,omitempty"`
-	Files              []string        `json:"files,omitempty"`
-	OwnedFiles         []string        `json:"owned_files,omitempty"`
-	Skills             []string        `json:"skills,omitempty"`
-	Resources          []string        `json:"resources,omitempty"`
-	ExpectedOutput     string          `json:"expected_output,omitempty"`
-	Acceptance         []string        `json:"acceptance"`
-	Evidence           []string        `json:"evidence,omitempty"`
-	Budget             Budget          `json:"budget"`
-	FailurePolicy      FailurePolicy   `json:"failure_policy"`
-	PreviousAttempt    *AttemptRecord  `json:"previous_attempt,omitempty"`
-	KnownFailures      []FailureRecord `json:"known_failures,omitempty"`
-	Decisions          []string        `json:"decisions,omitempty"`
-	DesignContractPath string          `json:"design_contract_path,omitempty"`
-	ToolsAllowed       []string        `json:"tools_allowed,omitempty"`
+	MissionID          string               `json:"mission_id"`
+	TaskID             string               `json:"task_id,omitempty"`
+	WorkerID           string               `json:"worker_id,omitempty"`
+	Role               WorkerRole           `json:"role"`
+	Specialization     WorkerSpecialization `json:"specialization,omitempty"`
+	Objective          string               `json:"objective"`
+	Constraints        []string             `json:"constraints,omitempty"`
+	Surfaces           []string             `json:"surfaces,omitempty"`
+	Files              []string             `json:"files,omitempty"`
+	ReadableFiles      []string             `json:"readable_files,omitempty"`
+	OwnedFiles         []string             `json:"owned_files,omitempty"`
+	Skills             []string             `json:"skills,omitempty"`
+	Resources          []string             `json:"resources,omitempty"`
+	ExpectedOutput     string               `json:"expected_output,omitempty"`
+	Acceptance         []string             `json:"acceptance"`
+	Evidence           []string             `json:"evidence,omitempty"`
+	Budget             Budget               `json:"budget"`
+	FailurePolicy      FailurePolicy        `json:"failure_policy"`
+	PreviousAttempt    *AttemptRecord       `json:"previous_attempt,omitempty"`
+	KnownFailures      []FailureRecord      `json:"known_failures,omitempty"`
+	Decisions          []string             `json:"decisions,omitempty"`
+	DesignContractPath string               `json:"design_contract_path,omitempty"`
+	ToolsAllowed       []string             `json:"tools_allowed,omitempty"`
 }
 
 type ScopeReport struct {
@@ -54,8 +73,12 @@ type ScopeReport struct {
 
 type CompileRequest struct {
 	Mission             *Mission
+	TaskID              string
+	WorkerID            string
 	Role                WorkerRole
+	Specialization      WorkerSpecialization
 	Files               []string
+	ReadableFiles       []string
 	Skills              []string
 	Resources           []string
 	ToolsAllowed        []string
@@ -105,14 +128,30 @@ func Compile(req CompileRequest) (*Capsule, *ScopeReport, error) {
 		scopedFiles = append(scopedFiles, f)
 	}
 
+	readableInput := append([]string{}, scopedFiles...)
+	for _, rf := range uniqueTrim(req.ReadableFiles) {
+		if !unrelated[rf] {
+			readableInput = append(readableInput, rf)
+		}
+	}
+	readable := uniqueTrim(readableInput)
+	var owned []string
+	if role != RoleJudge {
+		owned = append([]string{}, scopedFiles...)
+	}
+
 	c := &Capsule{
 		MissionID:      req.Mission.ID,
+		TaskID:         strings.TrimSpace(req.TaskID),
+		WorkerID:       strings.TrimSpace(req.WorkerID),
 		Role:           role,
+		Specialization: req.Specialization,
 		Objective:      req.Mission.Objective,
 		Constraints:    append([]string{}, req.Mission.Constraints...),
 		Surfaces:       append([]string{}, req.Mission.AffectedSurfaces...),
 		Files:          scopedFiles,
-		OwnedFiles:     append([]string{}, scopedFiles...),
+		ReadableFiles:  readable,
+		OwnedFiles:     owned,
 		Skills:         skills,
 		Resources:      uniqueTrim(req.Resources),
 		ExpectedOutput: req.ExpectedOutput,
@@ -174,35 +213,65 @@ func Compile(req CompileRequest) (*Capsule, *ScopeReport, error) {
 	return c, rep, nil
 }
 
+// IsToolAllowedForRole checks whether a named tool matches the permission boundary of role.
+func IsToolAllowedForRole(role WorkerRole, toolName string) bool {
+	if role != RoleJudge {
+		return true
+	}
+	low := strings.ToLower(strings.TrimSpace(toolName))
+	if low == "" {
+		return false
+	}
+	for _, blocked := range []string{
+		"write", "edit", "delete", "apply_patch", "shell", "bash", "cmd",
+		"powershell", "pwsh", "rm", "mv", "cp", "mkdir", "touch", "create",
+		"replace", "commit", "push", "remove", "unlink",
+	} {
+		if strings.Contains(low, blocked) {
+			return false
+		}
+	}
+	return true
+}
+
 func filterJudgeTools(in []string) []string {
 	var out []string
 	for _, t := range in {
-		low := strings.ToLower(t)
-		if strings.Contains(low, "write") || strings.Contains(low, "edit") ||
-			strings.Contains(low, "delete") || strings.Contains(low, "apply_patch") ||
-			strings.Contains(low, "shell") {
-			continue
+		if IsToolAllowedForRole(RoleJudge, t) {
+			out = append(out, t)
 		}
-		out = append(out, t)
 	}
 	return out
+}
+
+func capsuleOwnerIdentity(capsule *Capsule) string {
+	missionID := strings.TrimSpace(capsule.MissionID)
+	workerID := strings.TrimSpace(capsule.WorkerID)
+	if workerID == "" {
+		workerID = strings.TrimSpace(capsule.TaskID)
+	}
+	if workerID == "" {
+		return missionID
+	}
+	return missionID + "::" + workerID
 }
 
 func OwnershipConflict(capsules []*Capsule) []string {
 	owner := map[string]string{}
 	var conflicts []string
 	for _, capsule := range capsules {
-		if capsule == nil {
+		if capsule == nil || capsule.Role == RoleJudge {
 			continue
 		}
+		identity := capsuleOwnerIdentity(capsule)
 		for _, file := range capsule.OwnedFiles {
 			key := ownedKey(file)
 			prev, seen := owner[key]
-			if seen && prev != capsule.MissionID {
-				conflicts = append(conflicts, file+" claimed by "+prev+" and "+capsule.MissionID)
+			if seen && prev != identity {
+				conflicts = append(conflicts, file+" claimed by "+prev+" and "+identity)
 				continue
 			}
-			owner[key] = capsule.MissionID
+			owner[key] = identity
 		}
 	}
 	return conflicts

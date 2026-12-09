@@ -540,7 +540,7 @@
     "canonical_url": "https://github.com/MengTo/threeui",
     "source_type": "github_repository",
     "source_repository": "https://github.com/MengTo/threeui.git",
-    "documentation_url": "https://github.com/MengTo/threeui/blob/main/README.md",
+    "documentation_url": "https://threeui.com/browse",
     "license": "MIT",
     "category": [
       "3d",
@@ -570,7 +570,8 @@
     "skip_conditions": [
       "operator HUD surfaces",
       "flat 2D dashboards"
-    ]
+    ],
+    "npm_package": "@designcodeio/threeui"
   },
   {
     "id": "agency-agents",
@@ -2618,7 +2619,7 @@
     "name": "Emil Design Engineering Philosophy",
     "canonical_url": "https://emilkowal.ski/",
     "source_type": "agent_skill",
-    "documentation_url": "https://emilkowal.ski/",
+    "documentation_url": "https://github.com/emilkowalski/skills",
     "license": "MIT",
     "category": [
       "ui_polish",
@@ -2646,7 +2647,8 @@
     "rationale": "Encodes Emil Kowalski's philosophy on UI polish, subtle transitions, and kinetic feedback.",
     "skip_conditions": [
       "backend tasks"
-    ]
+    ],
+    "source_repository": "https://github.com/emilkowalski/skills.git"
   },
   {
     "id": "land-book",
@@ -3282,7 +3284,7 @@
     "name": "Animate Icons",
     "canonical_url": "https://animateicons.com",
     "source_type": "component_gallery",
-    "documentation_url": "https://animateicons.com",
+    "documentation_url": "https://animateicons.in/",
     "category": [
       "icons",
       "micro_interactions",
@@ -3316,7 +3318,7 @@
     "name": "It's Hover",
     "canonical_url": "https://hover.dev",
     "source_type": "component_gallery",
-    "documentation_url": "https://hover.dev",
+    "documentation_url": "https://www.itshover.com/",
     "category": [
       "interaction",
       "hover_effects",
@@ -3501,7 +3503,7 @@
     "name": "Keyline Icons",
     "canonical_url": "https://keyline.design",
     "source_type": "specification",
-    "documentation_url": "https://keyline.design",
+    "documentation_url": "https://keylineicons.com/icons",
     "category": [
       "icons",
       "design_specs",
@@ -3537,7 +3539,7 @@
     "canonical_url": "https://github.com/alexkuz/morphicons",
     "source_type": "github_repository",
     "source_repository": "https://github.com/alexkuz/morphicons.git",
-    "documentation_url": "https://github.com/alexkuz/morphicons#readme",
+    "documentation_url": "https://www.morphicons.com/",
     "license": "MIT",
     "category": [
       "icons",
@@ -3572,7 +3574,7 @@
     "name": "thesvg",
     "canonical_url": "https://thesvg.xyz",
     "source_type": "asset_archive",
-    "documentation_url": "https://thesvg.xyz",
+    "documentation_url": "https://thesvg.org/",
     "category": [
       "vectors",
       "svg_assets",
@@ -6115,10 +6117,10 @@
   {
     "id": "archify",
     "name": "Archify",
-    "canonical_url": "https://github.com/RiantRedwood/Archify",
+    "canonical_url": "https://github.com/tt-a1i/archify",
     "source_type": "github_repository",
-    "source_repository": "https://github.com/RiantRedwood/Archify",
-    "documentation_url": "https://github.com/RiantRedwood/Archify",
+    "source_repository": "https://github.com/tt-a1i/archify.git",
+    "documentation_url": "https://github.com/tt-a1i/archify",
     "category": [
       "diagrams",
       "reference"
@@ -6131,7 +6133,7 @@
     ],
     "acquisition_method": "none",
     "runtime_method": "reference_only",
-    "status": "REFERENCE",
+    "status": "CURATED_OPTIONAL",
     "last_verified": "2026-11-05",
     "trigger_conditions": [
       "a diagram job wants a second look at structure after ow-diagrams"
@@ -6140,8 +6142,9 @@
       "replacing Mermaid",
       "installing Archify as a skill pack"
     ],
-    "policy_verdict": "REFERENCE",
-    "rationale": "GitHub responded 200 on 2026-11-05. Reference only. ow-diagrams and Mermaid stay the route."
+    "policy_verdict": "CURATED OPTIONAL",
+    "rationale": "Interactive diagram agent skill (MIT). Use with ow-diagrams or diagram-design when an interactive architectural walkthrough is requested.",
+    "license": "MIT"
   },
   {
     "id": "understand-anything",
@@ -6838,461 +6841,4374 @@
     "lifecycle_stage": "discovered",
     "admission_state": "discovered"
   },
-{
-  "canonical_url": "https://github.com/heydamir/unslop",
-  "source_type": "agent_skill",
-  "source_repository": "https://github.com/heydamir/unslop.git",
-  "documentation_url": "https://github.com/heydamir/unslop",
-  "license": "CC-BY-4.0",
-  "category": [
-    "agent_skill"
-  ],
-  "representation": "skill",
-  "routing_tags": [
-    "unslop",
-    "ui-polish"
-  ],
-  "acquisition_method": "git",
-  "runtime_method": "global_active_skill",
-  "status": "ACTIVE",
-  "trigger_conditions": [
-    "unslop a screen that already exists"
-  ],
-  "avoid_conditions": [
-    "a new visual identity from scratch"
-  ],
-  "policy_verdict": "VENDORED",
-  "rationale": "heydamir/unslop a6f121eee5f29c2f74976b75456feae8b66afb3a. Credit stays in the skill file.",
-  "skip_conditions": [
-    "the screen does not exist yet"
-  ],
-  "id": "unslop",
-  "name": "Unslop"
-},
-{
-  "canonical_url": "https://github.com/MengTo/Skills",
-  "source_type": "agent_skill",
-  "source_repository": "https://github.com/MengTo/Skills.git",
-  "documentation_url": "https://github.com/MengTo/Skills",
-  "license": "MIT",
-  "category": [
-    "agent_skill"
-  ],
-  "representation": "skill",
-  "routing_tags": [
-    "award-site",
-    "motion"
-  ],
-  "acquisition_method": "git",
-  "runtime_method": "global_active_skill",
-  "status": "ACTIVE",
-  "trigger_conditions": [
-    "an award-style marketing site"
-  ],
-  "avoid_conditions": [
-    "copying a reference site"
-  ],
-  "policy_verdict": "VENDORED",
-  "rationale": "MengTo/Skills 5ea1661a0e05d82b054553daaa6baf6d0233c33c. Only this skill was copied.",
-  "skip_conditions": [
-    "a dashboard or a one-control change"
-  ],
-  "id": "build-awwwards-quality-sites",
-  "name": "Build Awwwards-Quality Sites"
-},
-{
-  "canonical_url": "https://github.com/haydenschmitty/floorplan",
-  "source_type": "agent_skill",
-  "source_repository": "https://github.com/haydenschmitty/floorplan.git",
-  "documentation_url": "https://github.com/haydenschmitty/floorplan",
-  "license": "MIT",
-  "category": [
-    "agent_skill"
-  ],
-  "representation": "skill",
-  "routing_tags": [
-    "codebase-map",
-    "floorplan"
-  ],
-  "acquisition_method": "git",
-  "runtime_method": "global_active_skill",
-  "status": "ACTIVE",
-  "trigger_conditions": [
-    "a map of a codebase the operator has"
-  ],
-  "avoid_conditions": [
-    "mapping a repository that is not on disk"
-  ],
-  "policy_verdict": "VENDORED",
-  "rationale": "haydenschmitty/floorplan 70be3f40f9c2e061290b76027f180d9ff892edd6. Includes the ELK bundle and its license.",
-  "skip_conditions": [
-    "a one-off architecture chart with no repository"
-  ],
-  "id": "floorplan",
-  "name": "Floorplan"
-},
-{
-  "canonical_url": "https://github.com/wheresryan22/anatomy",
-  "source_type": "agent_skill",
-  "source_repository": "https://github.com/wheresryan22/anatomy.git",
-  "documentation_url": "https://github.com/wheresryan22/anatomy",
-  "license": "MIT",
-  "category": [
-    "agent_skill"
-  ],
-  "representation": "skill",
-  "routing_tags": [
-    "isometric",
-    "explainer"
-  ],
-  "acquisition_method": "git",
-  "runtime_method": "global_active_skill",
-  "status": "ACTIVE",
-  "trigger_conditions": [
-    "an isometric explainer figure"
-  ],
-  "avoid_conditions": [
-    "a software architecture chart"
-  ],
-  "policy_verdict": "VENDORED",
-  "rationale": "wheresryan22/anatomy 1482e8469b0a9e0d8cc18ea2740a01423d29ae80. Built HTML and A4 PDFs are regenerated by the example build scripts.",
-  "skip_conditions": [
-    "a box-and-arrow diagram"
-  ],
-  "id": "anatomy",
-  "name": "Anatomy"
-},
-{
-  "canonical_url": "https://github.com/anthropics/skills",
-  "source_type": "agent_skill",
-  "source_repository": "https://github.com/anthropics/skills.git",
-  "documentation_url": "https://github.com/anthropics/skills",
-  "license": "Apache-2.0",
-  "category": [
-    "agent_skill"
-  ],
-  "representation": "skill",
-  "routing_tags": [
-    "webapp-testing",
-    "playwright"
-  ],
-  "acquisition_method": "git",
-  "runtime_method": "global_active_skill",
-  "status": "ACTIVE",
-  "trigger_conditions": [
-    "a running web app needs a journey check"
-  ],
-  "avoid_conditions": [
-    "a library with no interface"
-  ],
-  "policy_verdict": "VENDORED",
-  "rationale": "anthropics/skills 2c5958ecac7cee2b583967a2c4981d0f4a75c579. License text is in the skill folder.",
-  "skip_conditions": [
-    "a change with no running page"
-  ],
-  "id": "webapp-testing",
-  "name": "Webapp Testing"
-},
-{
-  "canonical_url": "https://github.com/anthropics/skills",
-  "source_type": "agent_skill",
-  "source_repository": "https://github.com/anthropics/skills.git",
-  "documentation_url": "https://github.com/anthropics/skills",
-  "license": "Apache-2.0",
-  "category": [
-    "agent_skill"
-  ],
-  "representation": "skill",
-  "routing_tags": [
-    "mcp-server"
-  ],
-  "acquisition_method": "git",
-  "runtime_method": "global_active_skill",
-  "status": "ACTIVE",
-  "trigger_conditions": [
-    "build an MCP server"
-  ],
-  "avoid_conditions": [
-    "installing every MCP"
-  ],
-  "policy_verdict": "VENDORED",
-  "rationale": "anthropics/skills 2c5958ecac7cee2b583967a2c4981d0f4a75c579. License text is in the skill folder.",
-  "skip_conditions": [
-    "a job that only calls an existing MCP"
-  ],
-  "id": "mcp-builder",
-  "name": "MCP Builder"
-},
-{
-  "canonical_url": "https://github.com/google/elephant-goldfish-model",
-  "source_type": "agent_skill",
-  "source_repository": "https://github.com/google/elephant-goldfish-model.git",
-  "documentation_url": "https://github.com/google/elephant-goldfish-model",
-  "license": "Apache-2.0",
-  "category": [
-    "agent_skill"
-  ],
-  "representation": "skill",
-  "routing_tags": [
-    "spec",
-    "design-doc"
-  ],
-  "acquisition_method": "git",
-  "runtime_method": "global_active_skill",
-  "status": "ACTIVE",
-  "trigger_conditions": [
-    "write a design doc"
-  ],
-  "avoid_conditions": [
-    "a STANDARD fix that names the file"
-  ],
-  "policy_verdict": "VENDORED",
-  "rationale": "google/elephant-goldfish-model e9e1f06aa4e26e95cd4ed37210a0632202c429e9. NOTICE lists the vendor changes.",
-  "skip_conditions": [
-    "the task already names the file to fix"
-  ],
-  "id": "egm-draft",
-  "name": "EGM Draft"
-},
-{
-  "canonical_url": "https://github.com/google/elephant-goldfish-model",
-  "source_type": "agent_skill",
-  "source_repository": "https://github.com/google/elephant-goldfish-model.git",
-  "documentation_url": "https://github.com/google/elephant-goldfish-model",
-  "license": "Apache-2.0",
-  "category": [
-    "agent_skill"
-  ],
-  "representation": "skill",
-  "routing_tags": [
-    "spec-review",
-    "goldfish"
-  ],
-  "acquisition_method": "git",
-  "runtime_method": "global_active_skill",
-  "status": "ACTIVE",
-  "trigger_conditions": [
-    "review a spec before build"
-  ],
-  "avoid_conditions": [
-    "reviewing in the same context that drafted the spec"
-  ],
-  "policy_verdict": "VENDORED",
-  "rationale": "Reviewer prompts live inside the skill folder so a host can resolve them.",
-  "skip_conditions": [
-    "a STANDARD fix that names the file"
-  ],
-  "id": "egm-review",
-  "name": "EGM Review"
-},
-{
-  "canonical_url": "https://github.com/google/elephant-goldfish-model",
-  "source_type": "agent_skill",
-  "source_repository": "https://github.com/google/elephant-goldfish-model.git",
-  "documentation_url": "https://github.com/google/elephant-goldfish-model",
-  "license": "Apache-2.0",
-  "category": [
-    "agent_skill"
-  ],
-  "representation": "skill",
-  "routing_tags": [
-    "spec-resolve"
-  ],
-  "acquisition_method": "git",
-  "runtime_method": "global_active_skill",
-  "status": "ACTIVE",
-  "trigger_conditions": [
-    "resolve a spec review"
-  ],
-  "avoid_conditions": [
-    "applying a review the human has not seen"
-  ],
-  "policy_verdict": "VENDORED",
-  "rationale": "Same upstream commit as egm-review. The human still approves the spec.",
-  "skip_conditions": [
-    "there is no review to resolve"
-  ],
-  "id": "egm-resolve",
-  "name": "EGM Resolve"
-},
-{
-  "canonical_url": "https://github.com/google/elephant-goldfish-model",
-  "source_type": "agent_skill",
-  "source_repository": "https://github.com/google/elephant-goldfish-model.git",
-  "documentation_url": "https://github.com/google/elephant-goldfish-model",
-  "license": "Apache-2.0",
-  "category": [
-    "agent_skill"
-  ],
-  "representation": "skill",
-  "routing_tags": [
-    "spec-review-loop"
-  ],
-  "acquisition_method": "git",
-  "runtime_method": "global_active_skill",
-  "status": "ACTIVE",
-  "trigger_conditions": [
-    "repeat a spec review until the findings settle"
-  ],
-  "avoid_conditions": [
-    "an unbounded review with no stop"
-  ],
-  "policy_verdict": "VENDORED",
-  "rationale": "The loop stops after two clean rounds or at the five-round cap in the upstream skill.",
-  "skip_conditions": [
-    "a single review pass is enough"
-  ],
-  "id": "egm-review-loop",
-  "name": "EGM Review Loop"
-},
-{
-  "canonical_url": "https://github.com/google/elephant-goldfish-model",
-  "source_type": "agent_skill",
-  "source_repository": "https://github.com/google/elephant-goldfish-model.git",
-  "documentation_url": "https://github.com/google/elephant-goldfish-model",
-  "license": "Apache-2.0",
-  "category": [
-    "agent_skill"
-  ],
-  "representation": "skill",
-  "routing_tags": [
-    "egm-brainstorm"
-  ],
-  "acquisition_method": "web_fetch",
-  "runtime_method": "reference_only",
-  "status": "REFERENCE",
-  "trigger_conditions": [
-    "a record that this EGM skill was evaluated"
-  ],
-  "avoid_conditions": [
-    "installing it beside grilling"
-  ],
-  "policy_verdict": "EVALUATED NOT INSTALLED",
-  "rationale": "Overlaps grilling and ow-brainstorm. Not copied.",
-  "skip_conditions": [
-    "use grilling or ow-brainstorm"
-  ],
-  "id": "egm-brainstorm",
-  "name": "EGM Brainstorm"
-},
-{
-  "canonical_url": "https://github.com/google/elephant-goldfish-model",
-  "source_type": "agent_skill",
-  "source_repository": "https://github.com/google/elephant-goldfish-model.git",
-  "documentation_url": "https://github.com/google/elephant-goldfish-model",
-  "license": "Apache-2.0",
-  "category": [
-    "agent_skill"
-  ],
-  "representation": "skill",
-  "routing_tags": [
-    "egm-bootstrap"
-  ],
-  "acquisition_method": "web_fetch",
-  "runtime_method": "reference_only",
-  "status": "REFERENCE",
-  "trigger_conditions": [
-    "a record that this EGM skill was evaluated"
-  ],
-  "avoid_conditions": [
-    "installing it beside floorplan"
-  ],
-  "policy_verdict": "EVALUATED NOT INSTALLED",
-  "rationale": "Overlaps floorplan. Not copied.",
-  "skip_conditions": [
-    "use floorplan for a codebase map"
-  ],
-  "id": "egm-bootstrap",
-  "name": "EGM Bootstrap"
-},
-{
-  "canonical_url": "https://github.com/google/elephant-goldfish-model",
-  "source_type": "agent_skill",
-  "source_repository": "https://github.com/google/elephant-goldfish-model.git",
-  "documentation_url": "https://github.com/google/elephant-goldfish-model",
-  "license": "Apache-2.0",
-  "category": [
-    "agent_skill"
-  ],
-  "representation": "skill",
-  "routing_tags": [
-    "egm-drift-report"
-  ],
-  "acquisition_method": "web_fetch",
-  "runtime_method": "reference_only",
-  "status": "REFERENCE",
-  "trigger_conditions": [
-    "a record that this EGM skill was evaluated"
-  ],
-  "avoid_conditions": [
-    "installing it beside floorplan"
-  ],
-  "policy_verdict": "EVALUATED NOT INSTALLED",
-  "rationale": "Overlaps floorplan. Not copied.",
-  "skip_conditions": [
-    "use floorplan to refresh a map"
-  ],
-  "id": "egm-drift-report",
-  "name": "EGM Drift Report"
-},
-{
-  "canonical_url": "https://github.com/Leonxlnx/taste-skill",
-  "source_type": "agent_skill",
-  "source_repository": "https://github.com/Leonxlnx/taste-skill.git",
-  "documentation_url": "https://github.com/Leonxlnx/taste-skill",
-  "license": "MIT",
-  "category": [
-    "agent_skill"
-  ],
-  "representation": "skill",
-  "routing_tags": [
-    "taste-skill"
-  ],
-  "acquisition_method": "web_fetch",
-  "runtime_method": "reference_only",
-  "status": "REFERENCE",
-  "trigger_conditions": [
-    "a record that taste-skill was evaluated"
-  ],
-  "avoid_conditions": [
-    "installing the stop hook"
-  ],
-  "policy_verdict": "EVALUATED NOT INSTALLED",
-  "rationale": "Leonxlnx/taste-skill f6b76575f949707b4e3c37cd86cb44b0b98643e8. Not selected.",
-  "skip_conditions": [
-    "taste-design already writes DESIGN.md"
-  ],
-  "id": "taste-skill",
-  "name": "Taste Skill"
-},
-{
-  "canonical_url": "https://github.com/trailofbits/skills",
-  "source_type": "agent_skill",
-  "source_repository": "https://github.com/trailofbits/skills.git",
-  "documentation_url": "https://github.com/trailofbits/skills",
-  "license": "CC-BY-SA-4.0",
-  "category": [
-    "agent_skill"
-  ],
-  "representation": "skill",
-  "routing_tags": [
-    "trailofbits"
-  ],
-  "acquisition_method": "web_fetch",
-  "runtime_method": "reference_only",
-  "status": "REFERENCE",
-  "trigger_conditions": [
-    "a record that the Trail of Bits skill pack was evaluated"
-  ],
-  "avoid_conditions": [
-    "copying a CC-BY-SA pack into this MIT repo"
-  ],
-  "policy_verdict": "EVALUATED NOT INSTALLED",
-  "rationale": "Not selected. The pack license is CC-BY-SA-4.0.",
-  "skip_conditions": [
-    "ow-ship-safe and ow-semgrep stay the security route"
-  ],
-  "id": "trailofbits-skills",
-  "name": "Trail of Bits Skills"
-}
+  {
+    "canonical_url": "https://github.com/heydamir/unslop",
+    "source_type": "agent_skill",
+    "source_repository": "https://github.com/heydamir/unslop.git",
+    "documentation_url": "https://github.com/heydamir/unslop",
+    "license": "CC-BY-4.0",
+    "category": [
+      "agent_skill"
+    ],
+    "representation": "skill",
+    "routing_tags": [
+      "unslop",
+      "ui-polish"
+    ],
+    "acquisition_method": "git",
+    "runtime_method": "global_active_skill",
+    "status": "ACTIVE",
+    "trigger_conditions": [
+      "unslop a screen that already exists"
+    ],
+    "avoid_conditions": [
+      "a new visual identity from scratch"
+    ],
+    "policy_verdict": "VENDORED",
+    "rationale": "heydamir/unslop a6f121eee5f29c2f74976b75456feae8b66afb3a. Credit stays in the skill file.",
+    "skip_conditions": [
+      "the screen does not exist yet"
+    ],
+    "id": "unslop",
+    "name": "Unslop"
+  },
+  {
+    "canonical_url": "https://github.com/MengTo/Skills",
+    "source_type": "agent_skill",
+    "source_repository": "https://github.com/MengTo/Skills.git",
+    "documentation_url": "https://github.com/MengTo/Skills",
+    "license": "MIT",
+    "category": [
+      "agent_skill"
+    ],
+    "representation": "skill",
+    "routing_tags": [
+      "award-site",
+      "motion"
+    ],
+    "acquisition_method": "git",
+    "runtime_method": "global_active_skill",
+    "status": "ACTIVE",
+    "trigger_conditions": [
+      "an award-style marketing site"
+    ],
+    "avoid_conditions": [
+      "copying a reference site"
+    ],
+    "policy_verdict": "VENDORED",
+    "rationale": "MengTo/Skills 5ea1661a0e05d82b054553daaa6baf6d0233c33c. Only this skill was copied.",
+    "skip_conditions": [
+      "a dashboard or a one-control change"
+    ],
+    "id": "build-awwwards-quality-sites",
+    "name": "Build Awwwards-Quality Sites"
+  },
+  {
+    "canonical_url": "https://github.com/haydenschmitty/floorplan",
+    "source_type": "agent_skill",
+    "source_repository": "https://github.com/haydenschmitty/floorplan.git",
+    "documentation_url": "https://github.com/haydenschmitty/floorplan",
+    "license": "MIT",
+    "category": [
+      "agent_skill"
+    ],
+    "representation": "skill",
+    "routing_tags": [
+      "codebase-map",
+      "floorplan"
+    ],
+    "acquisition_method": "git",
+    "runtime_method": "global_active_skill",
+    "status": "ACTIVE",
+    "trigger_conditions": [
+      "a map of a codebase the operator has"
+    ],
+    "avoid_conditions": [
+      "mapping a repository that is not on disk"
+    ],
+    "policy_verdict": "VENDORED",
+    "rationale": "haydenschmitty/floorplan 70be3f40f9c2e061290b76027f180d9ff892edd6. Includes the ELK bundle and its license.",
+    "skip_conditions": [
+      "a one-off architecture chart with no repository"
+    ],
+    "id": "floorplan",
+    "name": "Floorplan"
+  },
+  {
+    "canonical_url": "https://github.com/wheresryan22/anatomy",
+    "source_type": "agent_skill",
+    "source_repository": "https://github.com/wheresryan22/anatomy.git",
+    "documentation_url": "https://github.com/wheresryan22/anatomy",
+    "license": "MIT",
+    "category": [
+      "agent_skill"
+    ],
+    "representation": "skill",
+    "routing_tags": [
+      "isometric",
+      "explainer"
+    ],
+    "acquisition_method": "git",
+    "runtime_method": "global_active_skill",
+    "status": "ACTIVE",
+    "trigger_conditions": [
+      "an isometric explainer figure"
+    ],
+    "avoid_conditions": [
+      "a software architecture chart"
+    ],
+    "policy_verdict": "VENDORED",
+    "rationale": "wheresryan22/anatomy 1482e8469b0a9e0d8cc18ea2740a01423d29ae80. Built HTML and A4 PDFs are regenerated by the example build scripts.",
+    "skip_conditions": [
+      "a box-and-arrow diagram"
+    ],
+    "id": "anatomy",
+    "name": "Anatomy"
+  },
+  {
+    "canonical_url": "https://github.com/anthropics/skills",
+    "source_type": "agent_skill",
+    "source_repository": "https://github.com/anthropics/skills.git",
+    "documentation_url": "https://github.com/anthropics/skills",
+    "license": "Apache-2.0",
+    "category": [
+      "agent_skill"
+    ],
+    "representation": "skill",
+    "routing_tags": [
+      "webapp-testing",
+      "playwright"
+    ],
+    "acquisition_method": "git",
+    "runtime_method": "global_active_skill",
+    "status": "ACTIVE",
+    "trigger_conditions": [
+      "a running web app needs a journey check"
+    ],
+    "avoid_conditions": [
+      "a library with no interface"
+    ],
+    "policy_verdict": "VENDORED",
+    "rationale": "anthropics/skills 2c5958ecac7cee2b583967a2c4981d0f4a75c579. License text is in the skill folder.",
+    "skip_conditions": [
+      "a change with no running page"
+    ],
+    "id": "webapp-testing",
+    "name": "Webapp Testing"
+  },
+  {
+    "canonical_url": "https://github.com/anthropics/skills",
+    "source_type": "agent_skill",
+    "source_repository": "https://github.com/anthropics/skills.git",
+    "documentation_url": "https://github.com/anthropics/skills",
+    "license": "Apache-2.0",
+    "category": [
+      "agent_skill"
+    ],
+    "representation": "skill",
+    "routing_tags": [
+      "mcp-server"
+    ],
+    "acquisition_method": "git",
+    "runtime_method": "global_active_skill",
+    "status": "ACTIVE",
+    "trigger_conditions": [
+      "build an MCP server"
+    ],
+    "avoid_conditions": [
+      "installing every MCP"
+    ],
+    "policy_verdict": "VENDORED",
+    "rationale": "anthropics/skills 2c5958ecac7cee2b583967a2c4981d0f4a75c579. License text is in the skill folder.",
+    "skip_conditions": [
+      "a job that only calls an existing MCP"
+    ],
+    "id": "mcp-builder",
+    "name": "MCP Builder"
+  },
+  {
+    "canonical_url": "https://github.com/google/elephant-goldfish-model",
+    "source_type": "agent_skill",
+    "source_repository": "https://github.com/google/elephant-goldfish-model.git",
+    "documentation_url": "https://github.com/google/elephant-goldfish-model",
+    "license": "Apache-2.0",
+    "category": [
+      "agent_skill"
+    ],
+    "representation": "skill",
+    "routing_tags": [
+      "spec",
+      "design-doc"
+    ],
+    "acquisition_method": "git",
+    "runtime_method": "global_active_skill",
+    "status": "ACTIVE",
+    "trigger_conditions": [
+      "write a design doc"
+    ],
+    "avoid_conditions": [
+      "a STANDARD fix that names the file"
+    ],
+    "policy_verdict": "VENDORED",
+    "rationale": "google/elephant-goldfish-model e9e1f06aa4e26e95cd4ed37210a0632202c429e9. NOTICE lists the vendor changes.",
+    "skip_conditions": [
+      "the task already names the file to fix"
+    ],
+    "id": "egm-draft",
+    "name": "EGM Draft"
+  },
+  {
+    "canonical_url": "https://github.com/google/elephant-goldfish-model",
+    "source_type": "agent_skill",
+    "source_repository": "https://github.com/google/elephant-goldfish-model.git",
+    "documentation_url": "https://github.com/google/elephant-goldfish-model",
+    "license": "Apache-2.0",
+    "category": [
+      "agent_skill"
+    ],
+    "representation": "skill",
+    "routing_tags": [
+      "spec-review",
+      "goldfish"
+    ],
+    "acquisition_method": "git",
+    "runtime_method": "global_active_skill",
+    "status": "ACTIVE",
+    "trigger_conditions": [
+      "review a spec before build"
+    ],
+    "avoid_conditions": [
+      "reviewing in the same context that drafted the spec"
+    ],
+    "policy_verdict": "VENDORED",
+    "rationale": "Reviewer prompts live inside the skill folder so a host can resolve them.",
+    "skip_conditions": [
+      "a STANDARD fix that names the file"
+    ],
+    "id": "egm-review",
+    "name": "EGM Review"
+  },
+  {
+    "canonical_url": "https://github.com/google/elephant-goldfish-model",
+    "source_type": "agent_skill",
+    "source_repository": "https://github.com/google/elephant-goldfish-model.git",
+    "documentation_url": "https://github.com/google/elephant-goldfish-model",
+    "license": "Apache-2.0",
+    "category": [
+      "agent_skill"
+    ],
+    "representation": "skill",
+    "routing_tags": [
+      "spec-resolve"
+    ],
+    "acquisition_method": "git",
+    "runtime_method": "global_active_skill",
+    "status": "ACTIVE",
+    "trigger_conditions": [
+      "resolve a spec review"
+    ],
+    "avoid_conditions": [
+      "applying a review the human has not seen"
+    ],
+    "policy_verdict": "VENDORED",
+    "rationale": "Same upstream commit as egm-review. The human still approves the spec.",
+    "skip_conditions": [
+      "there is no review to resolve"
+    ],
+    "id": "egm-resolve",
+    "name": "EGM Resolve"
+  },
+  {
+    "canonical_url": "https://github.com/google/elephant-goldfish-model",
+    "source_type": "agent_skill",
+    "source_repository": "https://github.com/google/elephant-goldfish-model.git",
+    "documentation_url": "https://github.com/google/elephant-goldfish-model",
+    "license": "Apache-2.0",
+    "category": [
+      "agent_skill"
+    ],
+    "representation": "skill",
+    "routing_tags": [
+      "spec-review-loop"
+    ],
+    "acquisition_method": "git",
+    "runtime_method": "global_active_skill",
+    "status": "ACTIVE",
+    "trigger_conditions": [
+      "repeat a spec review until the findings settle"
+    ],
+    "avoid_conditions": [
+      "an unbounded review with no stop"
+    ],
+    "policy_verdict": "VENDORED",
+    "rationale": "The loop stops after two clean rounds or at the five-round cap in the upstream skill.",
+    "skip_conditions": [
+      "a single review pass is enough"
+    ],
+    "id": "egm-review-loop",
+    "name": "EGM Review Loop"
+  },
+  {
+    "canonical_url": "https://github.com/google/elephant-goldfish-model",
+    "source_type": "agent_skill",
+    "source_repository": "https://github.com/google/elephant-goldfish-model.git",
+    "documentation_url": "https://github.com/google/elephant-goldfish-model",
+    "license": "Apache-2.0",
+    "category": [
+      "agent_skill"
+    ],
+    "representation": "skill",
+    "routing_tags": [
+      "egm-brainstorm"
+    ],
+    "acquisition_method": "web_fetch",
+    "runtime_method": "reference_only",
+    "status": "REFERENCE",
+    "trigger_conditions": [
+      "a record that this EGM skill was evaluated"
+    ],
+    "avoid_conditions": [
+      "installing it beside grilling"
+    ],
+    "policy_verdict": "EVALUATED NOT INSTALLED",
+    "rationale": "Overlaps grilling and ow-brainstorm. Not copied.",
+    "skip_conditions": [
+      "use grilling or ow-brainstorm"
+    ],
+    "id": "egm-brainstorm",
+    "name": "EGM Brainstorm"
+  },
+  {
+    "canonical_url": "https://github.com/google/elephant-goldfish-model",
+    "source_type": "agent_skill",
+    "source_repository": "https://github.com/google/elephant-goldfish-model.git",
+    "documentation_url": "https://github.com/google/elephant-goldfish-model",
+    "license": "Apache-2.0",
+    "category": [
+      "agent_skill"
+    ],
+    "representation": "skill",
+    "routing_tags": [
+      "egm-bootstrap"
+    ],
+    "acquisition_method": "web_fetch",
+    "runtime_method": "reference_only",
+    "status": "REFERENCE",
+    "trigger_conditions": [
+      "a record that this EGM skill was evaluated"
+    ],
+    "avoid_conditions": [
+      "installing it beside floorplan"
+    ],
+    "policy_verdict": "EVALUATED NOT INSTALLED",
+    "rationale": "Overlaps floorplan. Not copied.",
+    "skip_conditions": [
+      "use floorplan for a codebase map"
+    ],
+    "id": "egm-bootstrap",
+    "name": "EGM Bootstrap"
+  },
+  {
+    "canonical_url": "https://github.com/google/elephant-goldfish-model",
+    "source_type": "agent_skill",
+    "source_repository": "https://github.com/google/elephant-goldfish-model.git",
+    "documentation_url": "https://github.com/google/elephant-goldfish-model",
+    "license": "Apache-2.0",
+    "category": [
+      "agent_skill"
+    ],
+    "representation": "skill",
+    "routing_tags": [
+      "egm-drift-report"
+    ],
+    "acquisition_method": "web_fetch",
+    "runtime_method": "reference_only",
+    "status": "REFERENCE",
+    "trigger_conditions": [
+      "a record that this EGM skill was evaluated"
+    ],
+    "avoid_conditions": [
+      "installing it beside floorplan"
+    ],
+    "policy_verdict": "EVALUATED NOT INSTALLED",
+    "rationale": "Overlaps floorplan. Not copied.",
+    "skip_conditions": [
+      "use floorplan to refresh a map"
+    ],
+    "id": "egm-drift-report",
+    "name": "EGM Drift Report"
+  },
+  {
+    "canonical_url": "https://github.com/Leonxlnx/taste-skill",
+    "source_type": "agent_skill",
+    "source_repository": "https://github.com/Leonxlnx/taste-skill.git",
+    "documentation_url": "https://github.com/Leonxlnx/taste-skill",
+    "license": "MIT",
+    "category": [
+      "agent_skill"
+    ],
+    "representation": "skill",
+    "routing_tags": [
+      "taste-skill"
+    ],
+    "acquisition_method": "web_fetch",
+    "runtime_method": "reference_only",
+    "status": "REFERENCE",
+    "trigger_conditions": [
+      "a record that taste-skill was evaluated"
+    ],
+    "avoid_conditions": [
+      "installing the stop hook"
+    ],
+    "policy_verdict": "EVALUATED NOT INSTALLED",
+    "rationale": "Leonxlnx/taste-skill f6b76575f949707b4e3c37cd86cb44b0b98643e8. Not selected.",
+    "skip_conditions": [
+      "taste-design already writes DESIGN.md"
+    ],
+    "id": "taste-skill",
+    "name": "Taste Skill"
+  },
+  {
+    "canonical_url": "https://github.com/trailofbits/skills",
+    "source_type": "agent_skill",
+    "source_repository": "https://github.com/trailofbits/skills.git",
+    "documentation_url": "https://github.com/trailofbits/skills",
+    "license": "CC-BY-SA-4.0",
+    "category": [
+      "agent_skill"
+    ],
+    "representation": "skill",
+    "routing_tags": [
+      "trailofbits"
+    ],
+    "acquisition_method": "web_fetch",
+    "runtime_method": "reference_only",
+    "status": "REFERENCE",
+    "trigger_conditions": [
+      "a record that the Trail of Bits skill pack was evaluated"
+    ],
+    "avoid_conditions": [
+      "copying a CC-BY-SA pack into this MIT repo"
+    ],
+    "policy_verdict": "EVALUATED NOT INSTALLED",
+    "rationale": "Not selected. The pack license is CC-BY-SA-4.0.",
+    "skip_conditions": [
+      "ow-ship-safe and ow-semgrep stay the security route"
+    ],
+    "id": "trailofbits-skills",
+    "name": "Trail of Bits Skills"
+  },
+  {
+    "id": "agent-reach",
+    "name": "Agent Reach",
+    "canonical_url": "https://github.com/Panniantong/Agent-Reach",
+    "source_repository": "https://github.com/Panniantong/Agent-Reach.git",
+    "documentation_url": "https://github.com/Panniantong/Agent-Reach#readme",
+    "license": "MIT",
+    "source_type": "agent_skill",
+    "category": [
+      "research",
+      "osint",
+      "social_web"
+    ],
+    "representation": "skill",
+    "routing_tags": [
+      "agent-reach",
+      "public-research",
+      "x",
+      "reddit",
+      "youtube"
+    ],
+    "acquisition_method": "manual",
+    "runtime_method": "global_active_skill",
+    "status": "ACTIVE",
+    "trigger_conditions": [
+      "user asks what developers or users recently said on X, Reddit, or YouTube"
+    ],
+    "avoid_conditions": [
+      "installing globally or creating a second conductor"
+    ],
+    "skip_conditions": [
+      "posting, commenting, DMs, login walls, or private profiles"
+    ],
+    "policy_verdict": "ACTIVE READ-ONLY RESEARCH",
+    "rationale": "Vendored under skills/agent-reach for read-only public pages (X, Reddit, YouTube, GitHub). Zero posting, liking, or setup side effects.",
+    "problem_solved": "Read public discussions across X, Reddit, YouTube, and GitHub without paid search APIs",
+    "preferred_harness": [
+      "antigravity",
+      "codex",
+      "claude"
+    ],
+    "fallback": "orchestra built-in skills",
+    "auth": "NONE",
+    "free_capability": "Full open-source or free web reference",
+    "cost_class": "free",
+    "maintenance_status": "active",
+    "verification_status": "unverified",
+    "usage_evidence": "none recorded in this registry",
+    "lifecycle_stage": "discovered"
+  },
+  {
+    "id": "rea",
+    "name": "REA Reverse Engineering Agent Skill",
+    "canonical_url": "https://github.com/morluto/rea",
+    "source_repository": "https://github.com/morluto/rea.git",
+    "documentation_url": "https://github.com/morluto/rea#readme",
+    "license": "MIT",
+    "source_type": "agent_skill",
+    "category": [
+      "reverse_engineering",
+      "binary_analysis",
+      "security"
+    ],
+    "representation": "skill",
+    "routing_tags": [
+      "rea",
+      "decompile",
+      "apk",
+      "electron",
+      "binary"
+    ],
+    "acquisition_method": "manual",
+    "runtime_method": "global_active_skill",
+    "status": "ACTIVE",
+    "trigger_conditions": [
+      "user asks to reverse engineer an owned app, APK, binary, or open-source artifact"
+    ],
+    "avoid_conditions": [
+      "installing globally or creating a second conductor"
+    ],
+    "skip_conditions": [
+      "Java is missing, target ownership is unverified, or target is source-code architecture analysis"
+    ],
+    "policy_verdict": "ACTIVE CONDITIONAL",
+    "rationale": "Vendored under skills/rea for authorized binaries, Electron bundles, APKs, CTFs, or owned software. Requires Java and explicit target ownership.",
+    "problem_solved": "Inspect and explain shipped binaries, APKs, or bundles the operator owns or is authorized to analyze",
+    "preferred_harness": [
+      "antigravity",
+      "codex",
+      "claude"
+    ],
+    "fallback": "orchestra built-in skills",
+    "auth": "NONE",
+    "free_capability": "Full open-source or free web reference",
+    "cost_class": "free",
+    "maintenance_status": "active",
+    "verification_status": "unverified",
+    "usage_evidence": "none recorded in this registry",
+    "lifecycle_stage": "discovered"
+  },
+  {
+    "id": "juliobsz-skills",
+    "name": "Juliobsz Award Site Skill Reference",
+    "canonical_url": "https://github.com/juliobsz/skills",
+    "source_repository": "https://github.com/juliobsz/skills.git",
+    "documentation_url": "https://github.com/juliobsz/skills",
+    "license": "MIT",
+    "source_type": "github_repository",
+    "category": [
+      "frontend_design",
+      "award_sites",
+      "reference"
+    ],
+    "representation": "reference",
+    "routing_tags": [
+      "juliobsz",
+      "award-site",
+      "one-shot-web"
+    ],
+    "acquisition_method": "none",
+    "runtime_method": "reference_only",
+    "status": "REFERENCE",
+    "trigger_conditions": [
+      "comparing Orchestra award-site prompts against community one-shot web skills"
+    ],
+    "avoid_conditions": [
+      "installing globally or creating a second conductor"
+    ],
+    "skip_conditions": [
+      "replacing Orchestra Design Lab and golden stills"
+    ],
+    "policy_verdict": "REFERENCE",
+    "rationale": "Award-site prompt/workflow reference. Build-awwwards-quality-sites + taste-design + impeccable + golden stills already execute the Orchestra design gate.",
+    "problem_solved": "Benchmark single-prompt editorial website patterns against Orchestra multi-gate pipeline",
+    "preferred_harness": [
+      "antigravity",
+      "codex",
+      "claude"
+    ],
+    "fallback": "orchestra built-in skills",
+    "auth": "NONE",
+    "free_capability": "Full open-source or free web reference",
+    "cost_class": "free",
+    "maintenance_status": "active",
+    "verification_status": "unverified",
+    "usage_evidence": "none recorded in this registry",
+    "lifecycle_stage": "discovered"
+  },
+  {
+    "id": "obsidian-skills",
+    "name": "Obsidian Official Skills",
+    "canonical_url": "https://github.com/obsidianmd/obsidian-skills",
+    "source_repository": "https://github.com/obsidianmd/obsidian-skills.git",
+    "documentation_url": "https://github.com/obsidianmd/obsidian-skills#readme",
+    "license": "MIT",
+    "source_type": "github_repository",
+    "category": [
+      "obsidian",
+      "knowledge_base",
+      "vault"
+    ],
+    "representation": "skill",
+    "routing_tags": [
+      "obsidian",
+      "vault",
+      "cli",
+      "bases",
+      "canvas",
+      "markdown"
+    ],
+    "acquisition_method": "git",
+    "runtime_method": "global_active_skill",
+    "status": "ACTIVE",
+    "trigger_conditions": [
+      "working with an Obsidian vault, Obsidian CLI, .base databases, or .canvas files"
+    ],
+    "avoid_conditions": [
+      "installing globally or creating a second conductor"
+    ],
+    "skip_conditions": [
+      "pure code edits with no vault or knowledge-base deliverable"
+    ],
+    "policy_verdict": "VENDORED SUBSET (MIT)",
+    "rationale": "Upstream MIT collection by Obsidian team; vendored obsidian-cli, obsidian-bases, json-canvas, and obsidian-markdown directly in skills/.",
+    "problem_solved": "Structured second-brain vault automation using official Obsidian CLI, Bases, and JSON Canvas formats",
+    "preferred_harness": [
+      "antigravity",
+      "codex",
+      "claude"
+    ],
+    "fallback": "orchestra built-in skills",
+    "auth": "NONE",
+    "free_capability": "Full open-source or free web reference",
+    "cost_class": "free",
+    "maintenance_status": "active",
+    "verification_status": "unverified",
+    "usage_evidence": "none recorded in this registry",
+    "lifecycle_stage": "discovered"
+  },
+  {
+    "id": "obsidian-cli",
+    "name": "Obsidian CLI Skill",
+    "canonical_url": "https://github.com/obsidianmd/obsidian-skills/tree/main/skills/obsidian-cli",
+    "source_repository": "https://github.com/obsidianmd/obsidian-skills.git",
+    "documentation_url": "https://help.obsidian.md/cli",
+    "license": "MIT",
+    "source_type": "agent_skill",
+    "category": [
+      "obsidian",
+      "cli",
+      "vault"
+    ],
+    "representation": "skill",
+    "routing_tags": [
+      "obsidian-cli",
+      "vault-search",
+      "properties",
+      "daily-notes"
+    ],
+    "acquisition_method": "git",
+    "runtime_method": "global_active_skill",
+    "status": "ACTIVE",
+    "trigger_conditions": [
+      "operating on live Obsidian vaults via CLI, searching notes, or debugging vault plugins"
+    ],
+    "avoid_conditions": [
+      "installing globally or creating a second conductor"
+    ],
+    "skip_conditions": [
+      "no Obsidian vault or Obsidian app CLI present"
+    ],
+    "policy_verdict": "VENDORED (MIT)",
+    "rationale": "Vendored in skills/obsidian-cli. Enables safe Obsidian CLI search, property updates, daily notes, and plugin diagnostics on live vaults.",
+    "problem_solved": "Automate live Obsidian vault read/search/property operations via CLI without corrupting wikilinks",
+    "preferred_harness": [
+      "antigravity",
+      "codex",
+      "claude"
+    ],
+    "fallback": "orchestra built-in skills",
+    "auth": "NONE",
+    "free_capability": "Full open-source or free web reference",
+    "cost_class": "free",
+    "maintenance_status": "active",
+    "verification_status": "unverified",
+    "usage_evidence": "none recorded in this registry",
+    "lifecycle_stage": "discovered"
+  },
+  {
+    "id": "obsidian-bases",
+    "name": "Obsidian Bases Skill",
+    "canonical_url": "https://github.com/obsidianmd/obsidian-skills/tree/main/skills/obsidian-bases",
+    "source_repository": "https://github.com/obsidianmd/obsidian-skills.git",
+    "documentation_url": "https://help.obsidian.md/bases",
+    "license": "MIT",
+    "source_type": "agent_skill",
+    "category": [
+      "obsidian",
+      "database_views",
+      "vault"
+    ],
+    "representation": "skill",
+    "routing_tags": [
+      "obsidian-bases",
+      "base",
+      "yaml-views",
+      "vault-index"
+    ],
+    "acquisition_method": "git",
+    "runtime_method": "global_active_skill",
+    "status": "ACTIVE",
+    "trigger_conditions": [
+      "creating or updating .base project indexes, skill trackers, or filtered Obsidian views"
+    ],
+    "avoid_conditions": [
+      "installing globally or creating a second conductor"
+    ],
+    "skip_conditions": [
+      "plain prose Markdown notes that need no structured view"
+    ],
+    "policy_verdict": "VENDORED (MIT)",
+    "rationale": "Vendored in skills/obsidian-bases. Creates and edits valid .base YAML views, filters, formulas, and tables over Obsidian project notes.",
+    "problem_solved": "Create filterable table/card dashboards over project notes inside Obsidian using .base syntax",
+    "preferred_harness": [
+      "antigravity",
+      "codex",
+      "claude"
+    ],
+    "fallback": "orchestra built-in skills",
+    "auth": "NONE",
+    "free_capability": "Full open-source or free web reference",
+    "cost_class": "free",
+    "maintenance_status": "active",
+    "verification_status": "unverified",
+    "usage_evidence": "none recorded in this registry",
+    "lifecycle_stage": "discovered"
+  },
+  {
+    "id": "json-canvas",
+    "name": "JSON Canvas Skill",
+    "canonical_url": "https://github.com/obsidianmd/obsidian-skills/tree/main/skills/json-canvas",
+    "source_repository": "https://github.com/obsidianmd/obsidian-skills.git",
+    "documentation_url": "https://jsoncanvas.org/spec/1.0/",
+    "license": "MIT",
+    "source_type": "agent_skill",
+    "category": [
+      "obsidian",
+      "canvas",
+      "visual_mapping"
+    ],
+    "representation": "skill",
+    "routing_tags": [
+      "json-canvas",
+      "canvas",
+      "mindmap",
+      "obsidian-canvas"
+    ],
+    "acquisition_method": "git",
+    "runtime_method": "global_active_skill",
+    "status": "ACTIVE",
+    "trigger_conditions": [
+      "building visual boards, system mindmaps, or spatial project flows as Obsidian .canvas files"
+    ],
+    "avoid_conditions": [
+      "installing globally or creating a second conductor"
+    ],
+    "skip_conditions": [
+      "Mermaid code diagrams in README or HTML/SVG architecture charts"
+    ],
+    "policy_verdict": "VENDORED (MIT)",
+    "rationale": "Vendored in skills/json-canvas. Produces valid JSON Canvas 1.0 (.canvas) visual graphs, timelines, and spatial architecture boards in Obsidian.",
+    "problem_solved": "Generate valid .canvas spatial architecture diagrams and project boards inside Obsidian",
+    "preferred_harness": [
+      "antigravity",
+      "codex",
+      "claude"
+    ],
+    "fallback": "orchestra built-in skills",
+    "auth": "NONE",
+    "free_capability": "Full open-source or free web reference",
+    "cost_class": "free",
+    "maintenance_status": "active",
+    "verification_status": "unverified",
+    "usage_evidence": "none recorded in this registry",
+    "lifecycle_stage": "discovered"
+  },
+  {
+    "id": "kepano-obsidian-skills",
+    "name": "Kepano Obsidian Skills",
+    "canonical_url": "https://github.com/kepano/obsidian-skills",
+    "source_repository": "https://github.com/kepano/obsidian-skills.git",
+    "documentation_url": "https://github.com/kepano/obsidian-skills",
+    "license": "MIT",
+    "source_type": "github_repository",
+    "category": [
+      "obsidian",
+      "knowledge_base",
+      "reference"
+    ],
+    "representation": "reference",
+    "routing_tags": [
+      "kepano",
+      "obsidian-skills",
+      "defuddle"
+    ],
+    "acquisition_method": "none",
+    "runtime_method": "reference_only",
+    "status": "REFERENCE",
+    "trigger_conditions": [
+      "updating Obsidian vault authoring conventions or Defuddle Markdown conventions"
+    ],
+    "avoid_conditions": [
+      "installing globally or creating a second conductor"
+    ],
+    "skip_conditions": [
+      "duplicating skills already vendored in skills/obsidian-*"
+    ],
+    "policy_verdict": "REFERENCE (MIT)",
+    "rationale": "Companion Obsidian skill repository from Steph Ango (kepano); shares upstream Obsidian Markdown/Bases/Canvas skills vendored here.",
+    "problem_solved": "Track upstream Obsidian author best practices for agentic vault workflows",
+    "preferred_harness": [
+      "antigravity",
+      "codex",
+      "claude"
+    ],
+    "fallback": "orchestra built-in skills",
+    "auth": "NONE",
+    "free_capability": "Full open-source or free web reference",
+    "cost_class": "free",
+    "maintenance_status": "active",
+    "verification_status": "unverified",
+    "usage_evidence": "none recorded in this registry",
+    "lifecycle_stage": "discovered"
+  },
+  {
+    "id": "obsidian-templates",
+    "name": "Obsidian Templates Collection",
+    "canonical_url": "https://github.com/groepl/Obsidian-Templates",
+    "source_repository": "https://github.com/groepl/Obsidian-Templates.git",
+    "documentation_url": "https://github.com/groepl/Obsidian-Templates",
+    "license": "see-upstream",
+    "source_type": "github_repository",
+    "category": [
+      "obsidian",
+      "templates",
+      "knowledge_base"
+    ],
+    "representation": "reference",
+    "routing_tags": [
+      "obsidian-templates",
+      "daily-notes",
+      "project-templates"
+    ],
+    "acquisition_method": "none",
+    "runtime_method": "reference_only",
+    "status": "BOOKMARK",
+    "trigger_conditions": [
+      "customizing new Obsidian vault note templates beyond workspace-template defaults"
+    ],
+    "avoid_conditions": [
+      "installing globally or creating a second conductor"
+    ],
+    "skip_conditions": [
+      "routine Orchestra coding tasks"
+    ],
+    "policy_verdict": "BOOKMARK",
+    "rationale": "Reference library for Obsidian Templater/frontmatter structures; universal templates live in workspace-template/templates/.",
+    "problem_solved": "Browse proven Obsidian note properties and Templater layouts when expanding a vault",
+    "preferred_harness": [
+      "antigravity",
+      "codex",
+      "claude"
+    ],
+    "fallback": "orchestra built-in skills",
+    "auth": "NONE",
+    "free_capability": "Full open-source or free web reference",
+    "cost_class": "free",
+    "maintenance_status": "active",
+    "verification_status": "unverified",
+    "usage_evidence": "none recorded in this registry",
+    "lifecycle_stage": "discovered"
+  },
+  {
+    "id": "obsidian-wiki",
+    "name": "Obsidian Wiki Reference",
+    "canonical_url": "https://github.com/Ar9av/obsidian-wiki",
+    "source_repository": "https://github.com/Ar9av/obsidian-wiki.git",
+    "documentation_url": "https://github.com/Ar9av/obsidian-wiki",
+    "license": "see-upstream",
+    "source_type": "github_repository",
+    "category": [
+      "obsidian",
+      "wiki",
+      "knowledge_base"
+    ],
+    "representation": "reference",
+    "routing_tags": [
+      "obsidian-wiki",
+      "llm-wiki",
+      "vault-publishing"
+    ],
+    "acquisition_method": "none",
+    "runtime_method": "reference_only",
+    "status": "BOOKMARK",
+    "trigger_conditions": [
+      "structuring or publishing a multi-project Obsidian wiki knowledge base"
+    ],
+    "avoid_conditions": [
+      "installing globally or creating a second conductor"
+    ],
+    "skip_conditions": [
+      "single-file code changes"
+    ],
+    "policy_verdict": "BOOKMARK",
+    "rationale": "Obsidian wiki organization reference complementing Karpathy LLM-wiki indexing in workspace-template/WIKI/.",
+    "problem_solved": "Organize an interconnected project wiki inside an Obsidian vault",
+    "preferred_harness": [
+      "antigravity",
+      "codex",
+      "claude"
+    ],
+    "fallback": "orchestra built-in skills",
+    "auth": "NONE",
+    "free_capability": "Full open-source or free web reference",
+    "cost_class": "free",
+    "maintenance_status": "active",
+    "verification_status": "unverified",
+    "usage_evidence": "none recorded in this registry",
+    "lifecycle_stage": "discovered"
+  },
+  {
+    "id": "github-gitignore",
+    "name": "GitHub gitignore Templates",
+    "canonical_url": "https://github.com/github/gitignore",
+    "source_repository": "https://github.com/github/gitignore.git",
+    "documentation_url": "https://github.com/github/gitignore#readme",
+    "license": "CC0-1.0",
+    "source_type": "github_repository",
+    "category": [
+      "git",
+      "scaffolding",
+      "templates"
+    ],
+    "representation": "reference",
+    "routing_tags": [
+      "gitignore",
+      "scaffolding",
+      "repo-hygiene"
+    ],
+    "acquisition_method": "none",
+    "runtime_method": "reference_only",
+    "status": "REFERENCE",
+    "trigger_conditions": [
+      "initializing a new repo or auditing ignore hygiene across polyglot stacks"
+    ],
+    "avoid_conditions": [
+      "installing globally or creating a second conductor"
+    ],
+    "skip_conditions": [
+      "existing repos with healthy .gitignore files"
+    ],
+    "policy_verdict": "REFERENCE (CC0-1.0)",
+    "rationale": "Canonical language/framework .gitignore patterns. Curated subsets (Node/Next, Go, Python, Expo/Android/Swift) live in workspace-template/gitignore-presets.md.",
+    "problem_solved": "Prevent accidental commits of build artifacts, keys, OS files, and virtualenvs in new projects",
+    "preferred_harness": [
+      "antigravity",
+      "codex",
+      "claude"
+    ],
+    "fallback": "orchestra built-in skills",
+    "auth": "NONE",
+    "free_capability": "Full open-source or free web reference",
+    "cost_class": "free",
+    "maintenance_status": "active",
+    "verification_status": "unverified",
+    "usage_evidence": "none recorded in this registry",
+    "lifecycle_stage": "discovered"
+  },
+  {
+    "id": "cloudflare-security-audit",
+    "name": "Cloudflare Security Audit Skill",
+    "canonical_url": "https://github.com/cloudflare/security-audit-skill",
+    "source_repository": "https://github.com/cloudflare/security-audit-skill.git",
+    "documentation_url": "https://github.com/cloudflare/security-audit-skill#readme",
+    "license": "MIT",
+    "source_type": "agent_skill",
+    "category": [
+      "security",
+      "auditing",
+      "ci_cd"
+    ],
+    "representation": "skill",
+    "routing_tags": [
+      "security-audit",
+      "diff-review",
+      "unit-review",
+      "sandbox"
+    ],
+    "acquisition_method": "git_clone",
+    "runtime_method": "project_scoped_install",
+    "status": "CURATED_OPTIONAL",
+    "trigger_conditions": [
+      "running deep pre-release security audits in an owned repo alongside ow-ship-safe and Strix"
+    ],
+    "avoid_conditions": [
+      "installing globally or creating a second conductor"
+    ],
+    "skip_conditions": [
+      "unowned third-party systems or global skills/ sync without stripping symlinks"
+    ],
+    "policy_verdict": "CURATED OPTIONAL (MIT)",
+    "rationale": "Multi-phase coverage-led audit skill (diff-review, unit-review) with anti-hallucination verification; kept on-demand because upstream contains symlinks and 75 reference files.",
+    "problem_solved": "Run structured diff-level or whole-repo coverage-tracked security audits on owned code",
+    "preferred_harness": [
+      "antigravity",
+      "codex",
+      "claude"
+    ],
+    "fallback": "orchestra built-in skills",
+    "auth": "NONE",
+    "free_capability": "Full open-source or free web reference",
+    "cost_class": "free",
+    "maintenance_status": "active",
+    "verification_status": "unverified",
+    "usage_evidence": "none recorded in this registry",
+    "lifecycle_stage": "discovered"
+  },
+  {
+    "id": "coderabbit-skills",
+    "name": "CodeRabbit Agent Skills",
+    "canonical_url": "https://github.com/coderabbitai/skills",
+    "source_repository": "https://github.com/coderabbitai/skills.git",
+    "documentation_url": "https://github.com/coderabbitai/skills#readme",
+    "license": "MIT",
+    "source_type": "agent_skill",
+    "category": [
+      "code_review",
+      "quality_gates"
+    ],
+    "representation": "skill",
+    "routing_tags": [
+      "coderabbit",
+      "pr-review",
+      "code-review",
+      "triage"
+    ],
+    "acquisition_method": "git_clone",
+    "runtime_method": "project_scoped_install",
+    "status": "CURATED_OPTIONAL",
+    "trigger_conditions": [
+      "configuring automated PR review or triaging CodeRabbit comments in a project"
+    ],
+    "avoid_conditions": [
+      "installing globally or creating a second conductor"
+    ],
+    "skip_conditions": [
+      "replacing Orchestra correctness + simplify clean-context judge reviews"
+    ],
+    "policy_verdict": "CURATED OPTIONAL (MIT)",
+    "rationale": "Automated diff review and CodeRabbit triage patterns complementing receiving-code-review and ow-review-panel.",
+    "problem_solved": "Automate structured diff review and triage PR findings without blind patches",
+    "preferred_harness": [
+      "antigravity",
+      "codex",
+      "claude"
+    ],
+    "fallback": "orchestra built-in skills",
+    "auth": "NONE",
+    "free_capability": "Full open-source or free web reference",
+    "cost_class": "free",
+    "maintenance_status": "active",
+    "verification_status": "unverified",
+    "usage_evidence": "none recorded in this registry",
+    "lifecycle_stage": "discovered"
+  },
+  {
+    "id": "astrix-mcp-wrapper",
+    "name": "Astrix MCP Secret Wrapper",
+    "canonical_url": "https://github.com/astrix-security/mcp-secret-wrapper",
+    "source_repository": "https://github.com/astrix-security/mcp-secret-wrapper.git",
+    "documentation_url": "https://github.com/astrix-security/mcp-secret-wrapper#readme",
+    "license": "MIT",
+    "source_type": "cli_tool",
+    "category": [
+      "security",
+      "mcp",
+      "secrets"
+    ],
+    "representation": "cli",
+    "routing_tags": [
+      "mcp-secrets",
+      "astrix",
+      "env-injection",
+      "security"
+    ],
+    "acquisition_method": "npx",
+    "runtime_method": "on_demand_cli",
+    "status": "CURATED_OPTIONAL",
+    "trigger_conditions": [
+      "hardening local MCP configs or onboarding API-key MCP servers via ow-mcp-audit"
+    ],
+    "avoid_conditions": [
+      "installing globally or creating a second conductor"
+    ],
+    "skip_conditions": [
+      "MCP servers requiring zero credentials"
+    ],
+    "policy_verdict": "CURATED OPTIONAL (MIT)",
+    "rationale": "Wraps stdio MCP servers so API keys inject via runtime environment variables instead of plaintext tokens inside IDE JSON/TOML configs.",
+    "problem_solved": "Eliminate plaintext API secrets in shared MCP config files and dotfiles",
+    "preferred_harness": [
+      "antigravity",
+      "codex",
+      "claude"
+    ],
+    "fallback": "orchestra built-in skills",
+    "auth": "NONE",
+    "free_capability": "Full open-source or free web reference",
+    "cost_class": "free",
+    "maintenance_status": "active",
+    "verification_status": "unverified",
+    "usage_evidence": "none recorded in this registry",
+    "lifecycle_stage": "discovered"
+  },
+  {
+    "id": "fallow",
+    "name": "Fallow Codebase Health Analyzer",
+    "canonical_url": "https://github.com/fallow-rs/fallow",
+    "source_repository": "https://github.com/fallow-rs/fallow.git",
+    "documentation_url": "https://github.com/fallow-rs/fallow#readme",
+    "license": "MIT",
+    "source_type": "cli_tool",
+    "category": [
+      "typescript",
+      "code_health",
+      "static_analysis"
+    ],
+    "representation": "cli",
+    "routing_tags": [
+      "fallow",
+      "dead-code",
+      "circular-deps",
+      "complexity",
+      "design-drift"
+    ],
+    "acquisition_method": "npx",
+    "runtime_method": "on_demand_cli",
+    "status": "CURATED_OPTIONAL",
+    "trigger_conditions": [
+      "auditing TypeScript/JavaScript repo health, unused exports, or architecture drift under ow-typescript"
+    ],
+    "avoid_conditions": [
+      "installing globally or creating a second conductor"
+    ],
+    "skip_conditions": [
+      "Go/Python-only repos or purely visual UI tasks"
+    ],
+    "policy_verdict": "CURATED OPTIONAL (MIT)",
+    "rationale": "Fast Rust graph analyzer for TS/JS dead exports, circular dependencies, complexity hotspots, duplication, and architecture boundary checks.",
+    "problem_solved": "Measure TS/JS dead code, circular dependencies, and duplication deterministically before refactoring",
+    "preferred_harness": [
+      "antigravity",
+      "codex",
+      "claude"
+    ],
+    "fallback": "orchestra built-in skills",
+    "auth": "NONE",
+    "free_capability": "Full open-source or free web reference",
+    "cost_class": "free",
+    "maintenance_status": "active",
+    "verification_status": "unverified",
+    "usage_evidence": "none recorded in this registry",
+    "lifecycle_stage": "discovered"
+  },
+  {
+    "id": "diagram-design",
+    "name": "Editorial HTML/SVG Diagram Design Skill",
+    "canonical_url": "https://github.com/cathrynlavery/diagram-design",
+    "source_repository": "https://github.com/cathrynlavery/diagram-design.git",
+    "documentation_url": "https://github.com/cathrynlavery/diagram-design#readme",
+    "license": "MIT",
+    "source_type": "agent_skill",
+    "category": [
+      "diagrams",
+      "documentation",
+      "svg"
+    ],
+    "representation": "skill",
+    "routing_tags": [
+      "diagram-design",
+      "svg-diagrams",
+      "editorial-charts"
+    ],
+    "acquisition_method": "git_clone",
+    "runtime_method": "project_scoped_install",
+    "status": "CURATED_OPTIONAL",
+    "trigger_conditions": [
+      "user requests publication-grade SVG architecture or technical editorial diagrams instead of Mermaid"
+    ],
+    "avoid_conditions": [
+      "installing globally or creating a second conductor"
+    ],
+    "skip_conditions": [
+      "standard README Mermaid flowcharts covered by ow-diagrams"
+    ],
+    "policy_verdict": "CURATED OPTIONAL (MIT)",
+    "rationale": "Produces 44 bespoke editorial HTML+SVG diagram types; kept project-scoped (339 files / 6.2 MB) so it does not bloat global IDE skill directories.",
+    "problem_solved": "Create crisp bespoke SVG architectural, data-flow, or timeline diagrams beyond Mermaid boxes",
+    "preferred_harness": [
+      "antigravity",
+      "codex",
+      "claude"
+    ],
+    "fallback": "orchestra built-in skills",
+    "auth": "NONE",
+    "free_capability": "Full open-source or free web reference",
+    "cost_class": "free",
+    "maintenance_status": "active",
+    "verification_status": "unverified",
+    "usage_evidence": "none recorded in this registry",
+    "lifecycle_stage": "discovered"
+  },
+  {
+    "id": "context-engineering-skills",
+    "name": "Agent Skills for Context Engineering",
+    "canonical_url": "https://github.com/muratcankoylan/Agent-Skills-for-Context-Engineering",
+    "source_repository": "https://github.com/muratcankoylan/Agent-Skills-for-Context-Engineering.git",
+    "documentation_url": "https://github.com/muratcankoylan/Agent-Skills-for-Context-Engineering#readme",
+    "license": "MIT",
+    "source_type": "github_repository",
+    "category": [
+      "context_engineering",
+      "multi_agent",
+      "architecture"
+    ],
+    "representation": "reference",
+    "routing_tags": [
+      "context-engineering",
+      "compaction",
+      "handoff",
+      "prompt-budget"
+    ],
+    "acquisition_method": "none",
+    "runtime_method": "reference_only",
+    "status": "REFERENCE",
+    "trigger_conditions": [
+      "designing new Orchestra skills, subagent capsules, or context budget rules"
+    ],
+    "avoid_conditions": [
+      "installing globally or creating a second conductor"
+    ],
+    "skip_conditions": [
+      "installing bulk prompt markdown into every workspace"
+    ],
+    "policy_verdict": "REFERENCE (MIT)",
+    "rationale": "Curriculum and design patterns for token budgeting, progressive disclosure, handoff manifests, and multi-agent context isolation.",
+    "problem_solved": "Guide context budgeting, session compaction, and worker capsule isolation in Orchestra",
+    "preferred_harness": [
+      "antigravity",
+      "codex",
+      "claude"
+    ],
+    "fallback": "orchestra built-in skills",
+    "auth": "NONE",
+    "free_capability": "Full open-source or free web reference",
+    "cost_class": "free",
+    "maintenance_status": "active",
+    "verification_status": "unverified",
+    "usage_evidence": "none recorded in this registry",
+    "lifecycle_stage": "discovered"
+  },
+  {
+    "id": "cloudai-x-threejs-skills",
+    "name": "CloudAI-X Three.js Skills",
+    "canonical_url": "https://github.com/CloudAI-X/threejs-skills",
+    "source_repository": "https://github.com/CloudAI-X/threejs-skills.git",
+    "documentation_url": "https://github.com/CloudAI-X/threejs-skills",
+    "license": "MIT",
+    "source_type": "agent_skill",
+    "category": [
+      "webgl",
+      "3d",
+      "reference"
+    ],
+    "representation": "reference",
+    "routing_tags": [
+      "threejs-skills",
+      "shaders",
+      "r3f",
+      "materials"
+    ],
+    "acquisition_method": "none",
+    "runtime_method": "reference_only",
+    "status": "REFERENCE",
+    "trigger_conditions": [
+      "approved single-scene Three.js or R3F work under ow-3d-engineering"
+    ],
+    "avoid_conditions": [
+      "installing globally or creating a second conductor"
+    ],
+    "skip_conditions": [
+      "ordinary 2D layouts or loading a second 3D skill pack alongside creative-3d-web"
+    ],
+    "policy_verdict": "REFERENCE (MIT)",
+    "rationale": "Modular Three.js/R3F reference patterns loaded only alongside ow-3d-engineering when a 3D scene needs specialized shaders or physics.",
+    "problem_solved": "Reference Three.js shader, lighting, geometry, and animation patterns without stacking runtimes",
+    "preferred_harness": [
+      "antigravity",
+      "codex",
+      "claude"
+    ],
+    "fallback": "orchestra built-in skills",
+    "auth": "NONE",
+    "free_capability": "Full open-source or free web reference",
+    "cost_class": "free",
+    "maintenance_status": "active",
+    "verification_status": "unverified",
+    "usage_evidence": "none recorded in this registry",
+    "lifecycle_stage": "discovered"
+  },
+  {
+    "id": "mengto-skills",
+    "name": "MengTo Design Engineering Skills",
+    "canonical_url": "https://github.com/MengTo/Skills",
+    "source_repository": "https://github.com/MengTo/Skills.git",
+    "documentation_url": "https://github.com/MengTo/Skills",
+    "license": "MIT",
+    "source_type": "github_repository",
+    "category": [
+      "frontend_design",
+      "award_sites",
+      "reference"
+    ],
+    "representation": "reference",
+    "routing_tags": [
+      "mengto",
+      "awwwards",
+      "ui-craft"
+    ],
+    "acquisition_method": "none",
+    "runtime_method": "reference_only",
+    "status": "REFERENCE",
+    "trigger_conditions": [
+      "auditing or updating the vendored build-awwwards-quality-sites skill"
+    ],
+    "avoid_conditions": [
+      "installing globally or creating a second conductor"
+    ],
+    "skip_conditions": [
+      "installing redundant skills over Orchestra curated skills"
+    ],
+    "policy_verdict": "REFERENCE (MIT)",
+    "rationale": "Upstream skill repo whose build-awwwards-quality-sites skill is vendored cleanly into skills/.",
+    "problem_solved": "Track upstream refinements to build-awwwards-quality-sites and ThreeUI craft patterns",
+    "preferred_harness": [
+      "antigravity",
+      "codex",
+      "claude"
+    ],
+    "fallback": "orchestra built-in skills",
+    "auth": "NONE",
+    "free_capability": "Full open-source or free web reference",
+    "cost_class": "free",
+    "maintenance_status": "active",
+    "verification_status": "unverified",
+    "usage_evidence": "none recorded in this registry",
+    "lifecycle_stage": "discovered"
+  },
+  {
+    "id": "charles-skills",
+    "name": "Charles Design & Frontend Skills",
+    "canonical_url": "https://github.com/LemonFace0309/charles-skills",
+    "source_repository": "https://github.com/LemonFace0309/charles-skills.git",
+    "documentation_url": "https://github.com/LemonFace0309/charles-skills",
+    "license": "MIT",
+    "source_type": "github_repository",
+    "category": [
+      "frontend_design",
+      "engineering",
+      "reference"
+    ],
+    "representation": "reference",
+    "routing_tags": [
+      "charles-skills",
+      "workflow-reference"
+    ],
+    "acquisition_method": "none",
+    "runtime_method": "reference_only",
+    "status": "REFERENCE",
+    "trigger_conditions": [
+      "researching community skill authoring patterns via ow-skill-advisor"
+    ],
+    "avoid_conditions": [
+      "installing globally or creating a second conductor"
+    ],
+    "skip_conditions": [
+      "replacing Orchestra ow-* workflow skills"
+    ],
+    "policy_verdict": "REFERENCE (MIT)",
+    "rationale": "Community agent skill reference evaluated during Orchestra curation; keep as reference instead of bulk installing.",
+    "problem_solved": "Inspect curated workflow and frontend prompt patterns",
+    "preferred_harness": [
+      "antigravity",
+      "codex",
+      "claude"
+    ],
+    "fallback": "orchestra built-in skills",
+    "auth": "NONE",
+    "free_capability": "Full open-source or free web reference",
+    "cost_class": "free",
+    "maintenance_status": "active",
+    "verification_status": "unverified",
+    "usage_evidence": "none recorded in this registry",
+    "lifecycle_stage": "discovered"
+  },
+  {
+    "id": "planning-with-files",
+    "name": "Planning With Files Pattern",
+    "canonical_url": "https://github.com/OthmanAdi/planning-with-files",
+    "source_repository": "https://github.com/OthmanAdi/planning-with-files.git",
+    "documentation_url": "https://github.com/OthmanAdi/planning-with-files#readme",
+    "license": "MIT",
+    "source_type": "github_repository",
+    "category": [
+      "planning",
+      "memory",
+      "persistence"
+    ],
+    "representation": "reference",
+    "routing_tags": [
+      "planning-with-files",
+      "task-plan",
+      "findings",
+      "progress"
+    ],
+    "acquisition_method": "none",
+    "runtime_method": "reference_only",
+    "status": "REFERENCE",
+    "trigger_conditions": [
+      "referencing persistent markdown state patterns for long-running sessions"
+    ],
+    "avoid_conditions": [
+      "installing globally or creating a second conductor"
+    ],
+    "skip_conditions": [
+      "installing a parallel planner over ow-forge and ow-wave"
+    ],
+    "policy_verdict": "ADOPTED PATTERN (MIT)",
+    "rationale": "Three-file persistent disk state (task_plan/findings/progress) adopted natively into ow-forge, ow-wave, and Go runtime STATE.md/tasks.json.",
+    "problem_solved": "Prevent long-context drift across sessions using persistent Markdown planning files on disk",
+    "preferred_harness": [
+      "antigravity",
+      "codex",
+      "claude"
+    ],
+    "fallback": "orchestra built-in skills",
+    "auth": "NONE",
+    "free_capability": "Full open-source or free web reference",
+    "cost_class": "free",
+    "maintenance_status": "active",
+    "verification_status": "unverified",
+    "usage_evidence": "none recorded in this registry",
+    "lifecycle_stage": "discovered"
+  },
+  {
+    "id": "prompt-master",
+    "name": "Prompt Master Reference",
+    "canonical_url": "https://github.com/nidhinjs/prompt-master",
+    "source_repository": "https://github.com/nidhinjs/prompt-master.git",
+    "documentation_url": "https://github.com/nidhinjs/prompt-master#readme",
+    "license": "MIT",
+    "source_type": "github_repository",
+    "category": [
+      "prompt_engineering",
+      "briefing",
+      "reference"
+    ],
+    "representation": "reference",
+    "routing_tags": [
+      "prompt-master",
+      "brief-engineering",
+      "clarification"
+    ],
+    "acquisition_method": "none",
+    "runtime_method": "reference_only",
+    "status": "REFERENCE",
+    "trigger_conditions": [
+      "refining ow-forge clarification prompts or generating complex media prompts"
+    ],
+    "avoid_conditions": [
+      "installing globally or creating a second conductor"
+    ],
+    "skip_conditions": [
+      "rewriting a user brief secretly without human review"
+    ],
+    "policy_verdict": "ADOPTED PATTERN (MIT)",
+    "rationale": "Domain-specific prompt sharpening patterns folded into ow-forge and ow-focus without adding extra skill overhead.",
+    "problem_solved": "Structure vague creative or technical prompts into crisp deliverables and constraints",
+    "preferred_harness": [
+      "antigravity",
+      "codex",
+      "claude"
+    ],
+    "fallback": "orchestra built-in skills",
+    "auth": "NONE",
+    "free_capability": "Full open-source or free web reference",
+    "cost_class": "free",
+    "maintenance_status": "active",
+    "verification_status": "unverified",
+    "usage_evidence": "none recorded in this registry",
+    "lifecycle_stage": "discovered"
+  },
+  {
+    "id": "conductor-oss",
+    "name": "Conductor Workflow Orchestration",
+    "canonical_url": "https://github.com/conductor-oss/conductor",
+    "source_repository": "https://github.com/conductor-oss/conductor.git",
+    "documentation_url": "https://conductor-oss.org/",
+    "license": "Apache-2.0",
+    "source_type": "github_repository",
+    "category": [
+      "orchestration",
+      "workflow_engine",
+      "architecture"
+    ],
+    "representation": "reference",
+    "routing_tags": [
+      "conductor-oss",
+      "dag",
+      "scheduler",
+      "retries"
+    ],
+    "acquisition_method": "none",
+    "runtime_method": "reference_only",
+    "status": "REFERENCE",
+    "trigger_conditions": [
+      "extending runtime/internal/scheduler DAG execution mechanics"
+    ],
+    "avoid_conditions": [
+      "installing globally or creating a second conductor"
+    ],
+    "skip_conditions": [
+      "deploying JVM microservices or a second conductor daemon alongside Orchestra"
+    ],
+    "policy_verdict": "ARCHITECTURAL REFERENCE (Apache-2.0)",
+    "rationale": "Durable DAG orchestration architecture reference behind Orchestra Go scheduler retry/timeout/gate semantics. Do not run external Conductor server.",
+    "problem_solved": "Reference production DAG scheduling, retry policies, and task state transitions",
+    "preferred_harness": [
+      "antigravity",
+      "codex",
+      "claude"
+    ],
+    "fallback": "orchestra built-in skills",
+    "auth": "NONE",
+    "free_capability": "Full open-source or free web reference",
+    "cost_class": "free",
+    "maintenance_status": "active",
+    "verification_status": "unverified",
+    "usage_evidence": "none recorded in this registry",
+    "lifecycle_stage": "discovered"
+  },
+  {
+    "id": "skillopt",
+    "name": "Microsoft SkillOpt",
+    "canonical_url": "https://github.com/microsoft/SkillOpt",
+    "source_repository": "https://github.com/microsoft/SkillOpt.git",
+    "documentation_url": "https://github.com/microsoft/SkillOpt",
+    "license": "MIT",
+    "source_type": "github_repository",
+    "category": [
+      "evaluation",
+      "skill_tuning",
+      "benchmarks"
+    ],
+    "representation": "reference",
+    "routing_tags": [
+      "skillopt",
+      "ow-eval",
+      "trajectory-eval"
+    ],
+    "acquisition_method": "none",
+    "runtime_method": "reference_only",
+    "status": "REFERENCE",
+    "trigger_conditions": [
+      "evaluating or optimizing skills via ow-eval or ow-benchmark"
+    ],
+    "avoid_conditions": [
+      "installing globally or creating a second conductor"
+    ],
+    "skip_conditions": [
+      "auto-editing promoted skills without paired trials"
+    ],
+    "policy_verdict": "REFERENCE (MIT)",
+    "rationale": "Trajectory-driven text-space optimization reference for validating and refining skill instructions under ow-eval.",
+    "problem_solved": "Measure whether a skill rewrite improves task pass rate without exceeding context budget",
+    "preferred_harness": [
+      "antigravity",
+      "codex",
+      "claude"
+    ],
+    "fallback": "orchestra built-in skills",
+    "auth": "NONE",
+    "free_capability": "Full open-source or free web reference",
+    "cost_class": "free",
+    "maintenance_status": "active",
+    "verification_status": "unverified",
+    "usage_evidence": "none recorded in this registry",
+    "lifecycle_stage": "discovered"
+  },
+  {
+    "id": "google-harness2",
+    "name": "Google Research Harness2",
+    "canonical_url": "https://github.com/google-research/harness2",
+    "source_repository": "https://github.com/google-research/harness2.git",
+    "documentation_url": "https://github.com/google-research/harness2",
+    "license": "Apache-2.0",
+    "source_type": "github_repository",
+    "category": [
+      "evaluation",
+      "benchmarks",
+      "research"
+    ],
+    "representation": "reference",
+    "routing_tags": [
+      "harness2",
+      "eval-harness",
+      "reproducibility"
+    ],
+    "acquisition_method": "none",
+    "runtime_method": "reference_only",
+    "status": "REFERENCE",
+    "trigger_conditions": [
+      "extending Orchestra benchmark harnesses under runtime/internal/benchmark"
+    ],
+    "avoid_conditions": [
+      "installing globally or creating a second conductor"
+    ],
+    "skip_conditions": [
+      "routine app coding"
+    ],
+    "policy_verdict": "REFERENCE (Apache-2.0)",
+    "rationale": "Experimental harness reference for reproducible agent benchmark trials under ow-benchmark.",
+    "problem_solved": "Structure deterministic multi-trial benchmark harnesses",
+    "preferred_harness": [
+      "antigravity",
+      "codex",
+      "claude"
+    ],
+    "fallback": "orchestra built-in skills",
+    "auth": "NONE",
+    "free_capability": "Full open-source or free web reference",
+    "cost_class": "free",
+    "maintenance_status": "active",
+    "verification_status": "unverified",
+    "usage_evidence": "none recorded in this registry",
+    "lifecycle_stage": "discovered"
+  },
+  {
+    "id": "pentagi",
+    "name": "PentAGI",
+    "canonical_url": "https://github.com/vxcontrol/pentagi",
+    "source_repository": "https://github.com/vxcontrol/pentagi.git",
+    "documentation_url": "https://github.com/vxcontrol/pentagi",
+    "license": "MIT",
+    "source_type": "github_repository",
+    "category": [
+      "security",
+      "pentesting"
+    ],
+    "representation": "reference",
+    "routing_tags": [
+      "pentagi",
+      "pentest"
+    ],
+    "acquisition_method": "none",
+    "runtime_method": "reference_only",
+    "status": "BOOKMARK",
+    "trigger_conditions": [
+      "comparing security agent pipelines on owned lab environments"
+    ],
+    "avoid_conditions": [
+      "installing globally or creating a second conductor"
+    ],
+    "skip_conditions": [
+      "third-party targets or replacing Strix"
+    ],
+    "policy_verdict": "BOOKMARK",
+    "rationale": "Autonomous pentesting agent system reference; Orchestra uses Strix and Cloudflare security-audit on owned targets.",
+    "problem_solved": "Compare autonomous security testing playbooks",
+    "preferred_harness": [
+      "antigravity",
+      "codex",
+      "claude"
+    ],
+    "fallback": "orchestra built-in skills",
+    "auth": "NONE",
+    "free_capability": "Full open-source or free web reference",
+    "cost_class": "free",
+    "maintenance_status": "active",
+    "verification_status": "unverified",
+    "usage_evidence": "none recorded in this registry",
+    "lifecycle_stage": "discovered"
+  },
+  {
+    "id": "google-artemis",
+    "name": "Google ARTEMIS Android Automation",
+    "canonical_url": "https://github.com/google/artemis",
+    "source_repository": "https://github.com/google/artemis.git",
+    "documentation_url": "https://github.com/google/artemis#readme",
+    "license": "Apache-2.0",
+    "source_type": "cli_tool",
+    "category": [
+      "mobile",
+      "android",
+      "qa"
+    ],
+    "representation": "cli",
+    "routing_tags": [
+      "artemis",
+      "android-qa",
+      "adb",
+      "ui-automation"
+    ],
+    "acquisition_method": "git_clone",
+    "runtime_method": "on_demand_cli",
+    "status": "CURATED_OPTIONAL",
+    "trigger_conditions": [
+      "testing multi-step Android app user journeys on emulator or device"
+    ],
+    "avoid_conditions": [
+      "installing globally or creating a second conductor"
+    ],
+    "skip_conditions": [
+      "web-only tasks or standard single-screen Compose previews"
+    ],
+    "policy_verdict": "CURATED OPTIONAL (Apache-2.0)",
+    "rationale": "Natural-language Android end-to-end automation and log capture harness complementing Android Device Hub.",
+    "problem_solved": "Automate natural-language QA flows on Android devices and emulators with log evidence",
+    "preferred_harness": [
+      "antigravity",
+      "codex",
+      "claude"
+    ],
+    "fallback": "orchestra built-in skills",
+    "auth": "NONE",
+    "free_capability": "Full open-source or free web reference",
+    "cost_class": "free",
+    "maintenance_status": "active",
+    "verification_status": "unverified",
+    "usage_evidence": "none recorded in this registry",
+    "lifecycle_stage": "discovered"
+  },
+  {
+    "id": "xtool",
+    "name": "xtool Cross-Platform iOS Builder",
+    "canonical_url": "https://github.com/xtool-org/xtool",
+    "source_repository": "https://github.com/xtool-org/xtool.git",
+    "documentation_url": "https://github.com/xtool-org/xtool#readme",
+    "license": "MIT",
+    "source_type": "cli_tool",
+    "category": [
+      "mobile",
+      "ios",
+      "swift"
+    ],
+    "representation": "cli",
+    "routing_tags": [
+      "xtool",
+      "ios",
+      "swiftpm",
+      "cross-platform"
+    ],
+    "acquisition_method": "manual",
+    "runtime_method": "on_demand_cli",
+    "status": "CURATED_OPTIONAL",
+    "trigger_conditions": [
+      "iOS SwiftPM work on Windows/Linux hosts when Xcode/macOS is unavailable"
+    ],
+    "avoid_conditions": [
+      "installing globally or creating a second conductor"
+    ],
+    "skip_conditions": [
+      "Expo Managed builds handled via EAS CLI or Android-only apps"
+    ],
+    "policy_verdict": "CURATED OPTIONAL (MIT)",
+    "rationale": "Builds and deploys SwiftPM iOS apps on Windows/Linux without requiring Xcode when developing native Swift components.",
+    "problem_solved": "Build/package SwiftPM iOS targets from Windows/Linux machines",
+    "preferred_harness": [
+      "antigravity",
+      "codex",
+      "claude"
+    ],
+    "fallback": "orchestra built-in skills",
+    "auth": "NONE",
+    "free_capability": "Full open-source or free web reference",
+    "cost_class": "free",
+    "maintenance_status": "active",
+    "verification_status": "unverified",
+    "usage_evidence": "none recorded in this registry",
+    "lifecycle_stage": "discovered"
+  },
+  {
+    "id": "apklab",
+    "name": "APKLab",
+    "canonical_url": "https://github.com/APKLab/APKLab",
+    "source_repository": "https://github.com/APKLab/APKLab.git",
+    "documentation_url": "https://github.com/APKLab/APKLab#readme",
+    "license": "MIT",
+    "source_type": "cli_tool",
+    "category": [
+      "mobile",
+      "android",
+      "reverse_engineering"
+    ],
+    "representation": "cli",
+    "routing_tags": [
+      "apklab",
+      "apk",
+      "decomp",
+      "android-recon"
+    ],
+    "acquisition_method": "manual",
+    "runtime_method": "on_demand_cli",
+    "status": "CURATED_OPTIONAL",
+    "trigger_conditions": [
+      "authorized Android binary/APK inspection under ow-app-recon"
+    ],
+    "avoid_conditions": [
+      "installing globally or creating a second conductor"
+    ],
+    "skip_conditions": [
+      "proprietary third-party APKs without authorization"
+    ],
+    "policy_verdict": "CURATED OPTIONAL (MIT)",
+    "rationale": "APK reverse-engineering workbench used solely on owned APKs, CTFs, or authorized client targets under ow-app-recon/rea.",
+    "problem_solved": "Inspect Android APK manifests, resources, and smali/Java structures for owned security reviews",
+    "preferred_harness": [
+      "antigravity",
+      "codex",
+      "claude"
+    ],
+    "fallback": "orchestra built-in skills",
+    "auth": "NONE",
+    "free_capability": "Full open-source or free web reference",
+    "cost_class": "free",
+    "maintenance_status": "active",
+    "verification_status": "unverified",
+    "usage_evidence": "none recorded in this registry",
+    "lifecycle_stage": "discovered"
+  },
+  {
+    "id": "phone-harness",
+    "name": "Phone Harness",
+    "canonical_url": "https://github.com/phone-harness/phone-harness",
+    "source_repository": "https://github.com/phone-harness/phone-harness.git",
+    "documentation_url": "https://github.com/phone-harness/phone-harness",
+    "license": "see-upstream",
+    "source_type": "cli_tool",
+    "category": [
+      "mobile",
+      "automation",
+      "qa"
+    ],
+    "representation": "cli",
+    "routing_tags": [
+      "phone-harness",
+      "mobile-qa",
+      "device-control"
+    ],
+    "acquisition_method": "git_clone",
+    "runtime_method": "on_demand_cli",
+    "status": "CURATED_OPTIONAL",
+    "trigger_conditions": [
+      "interactive device automation outside standard Android Device Hub CLI"
+    ],
+    "avoid_conditions": [
+      "installing globally or creating a second conductor"
+    ],
+    "skip_conditions": [
+      "web apps or Expo unit tests"
+    ],
+    "policy_verdict": "CURATED OPTIONAL",
+    "rationale": "Agent-driven mobile device harness reference for interactive mobile verification.",
+    "problem_solved": "Drive mobile UI interactions programmatically during end-to-end QA",
+    "preferred_harness": [
+      "antigravity",
+      "codex",
+      "claude"
+    ],
+    "fallback": "orchestra built-in skills",
+    "auth": "NONE",
+    "free_capability": "Full open-source or free web reference",
+    "cost_class": "free",
+    "maintenance_status": "active",
+    "verification_status": "unverified",
+    "usage_evidence": "none recorded in this registry",
+    "lifecycle_stage": "discovered"
+  },
+  {
+    "id": "appllama-skills",
+    "name": "Appllama Mobile UI Skills Reference",
+    "canonical_url": "https://github.com/Appllama/appllama-skills",
+    "source_repository": "https://github.com/Appllama/appllama-skills.git",
+    "documentation_url": "https://github.com/Appllama/appllama-skills",
+    "license": "see-upstream",
+    "source_type": "github_repository",
+    "category": [
+      "mobile",
+      "ui_design",
+      "reference"
+    ],
+    "representation": "reference",
+    "routing_tags": [
+      "appllama",
+      "mobile-ui",
+      "ios-patterns"
+    ],
+    "acquisition_method": "none",
+    "runtime_method": "reference_only",
+    "status": "BOOKMARK",
+    "trigger_conditions": [
+      "researching mobile onboarding or paywall ergonomics"
+    ],
+    "avoid_conditions": [
+      "installing globally or creating a second conductor"
+    ],
+    "skip_conditions": [
+      "overriding expo-native-ui conventions"
+    ],
+    "policy_verdict": "BOOKMARK",
+    "rationale": "Reference patterns for top-grossing mobile screen craft; Expo Router + Expo Native UI remain active mobile skills.",
+    "problem_solved": "Browse proven native mobile layout and onboarding heuristics",
+    "preferred_harness": [
+      "antigravity",
+      "codex",
+      "claude"
+    ],
+    "fallback": "orchestra built-in skills",
+    "auth": "NONE",
+    "free_capability": "Full open-source or free web reference",
+    "cost_class": "free",
+    "maintenance_status": "active",
+    "verification_status": "unverified",
+    "usage_evidence": "none recorded in this registry",
+    "lifecycle_stage": "discovered"
+  },
+  {
+    "id": "ppt-master",
+    "name": "PPT Master Native Deck Builder",
+    "canonical_url": "https://github.com/hugohe3/ppt-master",
+    "source_repository": "https://github.com/hugohe3/ppt-master.git",
+    "documentation_url": "https://github.com/hugohe3/ppt-master#readme",
+    "license": "MIT",
+    "source_type": "agent_skill",
+    "category": [
+      "presentations",
+      "docs",
+      "pptx"
+    ],
+    "representation": "skill",
+    "routing_tags": [
+      "ppt-master",
+      "pptx",
+      "slides",
+      "charts"
+    ],
+    "acquisition_method": "git_clone",
+    "runtime_method": "project_scoped_install",
+    "status": "CURATED_OPTIONAL",
+    "trigger_conditions": [
+      "user needs complex data-backed charts or animations in native PowerPoint beyond host pptx"
+    ],
+    "avoid_conditions": [
+      "installing globally or creating a second conductor"
+    ],
+    "skip_conditions": [
+      "simple Markdown decks or when host pptx already satisfies the brief"
+    ],
+    "policy_verdict": "CURATED OPTIONAL (MIT)",
+    "rationale": "Generates native OOXML shapes, charts, transitions, and speaker-note decks alongside ow-docs and ow-presentation.",
+    "problem_solved": "Generate rich native PowerPoint decks with real OOXML charts and custom .pptx template support",
+    "preferred_harness": [
+      "antigravity",
+      "codex",
+      "claude"
+    ],
+    "fallback": "orchestra built-in skills",
+    "auth": "NONE",
+    "free_capability": "Full open-source or free web reference",
+    "cost_class": "free",
+    "maintenance_status": "active",
+    "verification_status": "unverified",
+    "usage_evidence": "none recorded in this registry",
+    "lifecycle_stage": "discovered"
+  },
+  {
+    "id": "paperbanana",
+    "name": "PaperBanana Academic Illustration",
+    "canonical_url": "https://github.com/dwzhu-pku/PaperBanana",
+    "source_repository": "https://github.com/dwzhu-pku/PaperBanana.git",
+    "documentation_url": "https://github.com/dwzhu-pku/PaperBanana#readme",
+    "license": "MIT",
+    "source_type": "github_repository",
+    "category": [
+      "research_paper",
+      "illustrations",
+      "diagrams"
+    ],
+    "representation": "code_repo",
+    "routing_tags": [
+      "paperbanana",
+      "method-diagram",
+      "ieee",
+      "latex-figures"
+    ],
+    "acquisition_method": "git_clone",
+    "runtime_method": "project_scoped_install",
+    "status": "CURATED_OPTIONAL",
+    "trigger_conditions": [
+      "authoring an IEEE/LaTeX or conference research paper that needs publication diagrams"
+    ],
+    "avoid_conditions": [
+      "installing globally or creating a second conductor"
+    ],
+    "skip_conditions": [
+      "never fabricate metrics, ablations, or experimental plots"
+    ],
+    "policy_verdict": "CURATED OPTIONAL (MIT)",
+    "rationale": "Automates publication-ready architecture and pipeline diagrams for ML/academic manuscripts built with ow-research-paper.",
+    "problem_solved": "Generate structured scientific methodology illustrations grounded in real paper metrics",
+    "preferred_harness": [
+      "antigravity",
+      "codex",
+      "claude"
+    ],
+    "fallback": "orchestra built-in skills",
+    "auth": "NONE",
+    "free_capability": "Full open-source or free web reference",
+    "cost_class": "free",
+    "maintenance_status": "active",
+    "verification_status": "unverified",
+    "usage_evidence": "none recorded in this registry",
+    "lifecycle_stage": "discovered"
+  },
+  {
+    "id": "alphaxiv-openresearch",
+    "name": "alphaXiv OpenResearch",
+    "canonical_url": "https://github.com/alphaXiv/OpenResearch",
+    "source_repository": "https://github.com/alphaXiv/OpenResearch.git",
+    "documentation_url": "https://github.com/alphaXiv/OpenResearch#readme",
+    "license": "Apache-2.0",
+    "source_type": "github_repository",
+    "category": [
+      "research_paper",
+      "citations",
+      "arxiv"
+    ],
+    "representation": "code_repo",
+    "routing_tags": [
+      "alphaxiv",
+      "openresearch",
+      "arxiv",
+      "literature-review"
+    ],
+    "acquisition_method": "git_clone",
+    "runtime_method": "on_demand_research",
+    "status": "CURATED_OPTIONAL",
+    "trigger_conditions": [
+      "conducting deep academic literature review for a research paper or ML baseline"
+    ],
+    "avoid_conditions": [
+      "installing globally or creating a second conductor"
+    ],
+    "skip_conditions": [
+      "inventing DOIs or citing unverified summaries"
+    ],
+    "policy_verdict": "CURATED OPTIONAL (Apache-2.0)",
+    "rationale": "Cited arXiv search and literature synthesis pipeline supporting verified bibliographic checks in ow-research-paper.",
+    "problem_solved": "Discover and cite real preprints with verifiable titles, authors, and arXiv identifiers",
+    "preferred_harness": [
+      "antigravity",
+      "codex",
+      "claude"
+    ],
+    "fallback": "orchestra built-in skills",
+    "auth": "NONE",
+    "free_capability": "Full open-source or free web reference",
+    "cost_class": "free",
+    "maintenance_status": "active",
+    "verification_status": "unverified",
+    "usage_evidence": "none recorded in this registry",
+    "lifecycle_stage": "discovered"
+  },
+  {
+    "id": "unlimited-ocr",
+    "name": "Baidu Unlimited-OCR",
+    "canonical_url": "https://github.com/baidu/Unlimited-OCR",
+    "source_repository": "https://github.com/baidu/Unlimited-OCR.git",
+    "documentation_url": "https://github.com/baidu/Unlimited-OCR",
+    "license": "Apache-2.0",
+    "source_type": "github_repository",
+    "category": [
+      "ocr",
+      "pdf",
+      "ml"
+    ],
+    "representation": "code_repo",
+    "routing_tags": [
+      "ocr",
+      "long-document",
+      "pdf-parsing"
+    ],
+    "acquisition_method": "git_clone",
+    "runtime_method": "on_demand_cli",
+    "status": "BOOKMARK",
+    "trigger_conditions": [
+      "extracting text from scanned multi-page PDFs when host pdf tools need OCR"
+    ],
+    "avoid_conditions": [
+      "installing globally or creating a second conductor"
+    ],
+    "skip_conditions": [
+      "born-digital Markdown or selectable-text PDFs"
+    ],
+    "policy_verdict": "BOOKMARK",
+    "rationale": "Long-horizon document OCR engine reference when standard PDF extraction cannot read scanned tables or layouts.",
+    "problem_solved": "Parse long multi-page scanned PDFs and dense technical tables accurately",
+    "preferred_harness": [
+      "antigravity",
+      "codex",
+      "claude"
+    ],
+    "fallback": "orchestra built-in skills",
+    "auth": "NONE",
+    "free_capability": "Full open-source or free web reference",
+    "cost_class": "free",
+    "maintenance_status": "active",
+    "verification_status": "unverified",
+    "usage_evidence": "none recorded in this registry",
+    "lifecycle_stage": "discovered"
+  },
+  {
+    "id": "rag-anything",
+    "name": "RAG-Anything Multimodal Pipeline",
+    "canonical_url": "https://github.com/hkuds/RAG-Anything",
+    "source_repository": "https://github.com/hkuds/RAG-Anything.git",
+    "documentation_url": "https://github.com/hkuds/RAG-Anything",
+    "license": "MIT",
+    "source_type": "github_repository",
+    "category": [
+      "rag",
+      "multimodal",
+      "ai"
+    ],
+    "representation": "code_repo",
+    "routing_tags": [
+      "rag-anything",
+      "multimodal-rag",
+      "pdf-charts"
+    ],
+    "acquisition_method": "pip",
+    "runtime_method": "project_scoped_install",
+    "status": "BOOKMARK",
+    "trigger_conditions": [
+      "user builds an app needing multimodal document RAG"
+    ],
+    "avoid_conditions": [
+      "installing globally or creating a second conductor"
+    ],
+    "skip_conditions": [
+      "agent personal memory (Obsidian vault stays Brain)"
+    ],
+    "policy_verdict": "BOOKMARK (MIT)",
+    "rationale": "Project dependency option when an app requires multimodal PDF/table/equation retrieval.",
+    "problem_solved": "Index text, images, tables, and equations together inside an application RAG backend",
+    "preferred_harness": [
+      "antigravity",
+      "codex",
+      "claude"
+    ],
+    "fallback": "orchestra built-in skills",
+    "auth": "NONE",
+    "free_capability": "Full open-source or free web reference",
+    "cost_class": "free",
+    "maintenance_status": "active",
+    "verification_status": "unverified",
+    "usage_evidence": "none recorded in this registry",
+    "lifecycle_stage": "discovered"
+  },
+  {
+    "id": "digup",
+    "name": "DigUp Local Semantic Search",
+    "canonical_url": "https://github.com/ARahim3/DigUp",
+    "source_repository": "https://github.com/ARahim3/DigUp.git",
+    "documentation_url": "https://github.com/ARahim3/DigUp",
+    "license": "see-upstream",
+    "source_type": "desktop_application",
+    "category": [
+      "search",
+      "local_ai",
+      "media"
+    ],
+    "representation": "desktop_app",
+    "routing_tags": [
+      "digup",
+      "local-search",
+      "embeddinggemma"
+    ],
+    "acquisition_method": "manual",
+    "runtime_method": "desktop_exec",
+    "status": "BOOKMARK",
+    "trigger_conditions": [
+      "user wants offline semantic desktop search over personal media or document archives"
+    ],
+    "avoid_conditions": [
+      "installing globally or creating a second conductor"
+    ],
+    "skip_conditions": [
+      "repo code search handled cleanly by ripgrep"
+    ],
+    "policy_verdict": "BOOKMARK",
+    "rationale": "On-device multimodal file search powered by EmbeddingGemma 2 across local docs, media, and code.",
+    "problem_solved": "Search local archives, screenshots, and PDFs semantically offline",
+    "preferred_harness": [
+      "antigravity",
+      "codex",
+      "claude"
+    ],
+    "fallback": "orchestra built-in skills",
+    "auth": "NONE",
+    "free_capability": "Full open-source or free web reference",
+    "cost_class": "free",
+    "maintenance_status": "active",
+    "verification_status": "unverified",
+    "usage_evidence": "none recorded in this registry",
+    "lifecycle_stage": "discovered"
+  },
+  {
+    "id": "onyx-search",
+    "name": "Onyx Open Source AI Search",
+    "canonical_url": "https://github.com/onyx-dot-app/onyx",
+    "source_repository": "https://github.com/onyx-dot-app/onyx.git",
+    "documentation_url": "https://docs.onyx.app/",
+    "license": "MIT",
+    "source_type": "github_repository",
+    "category": [
+      "search",
+      "enterprise_ai",
+      "rag"
+    ],
+    "representation": "code_repo",
+    "routing_tags": [
+      "onyx",
+      "enterprise-search",
+      "connectors"
+    ],
+    "acquisition_method": "git_clone",
+    "runtime_method": "reference_only",
+    "status": "BOOKMARK",
+    "trigger_conditions": [
+      "architecting a self-hosted multi-connector search app"
+    ],
+    "avoid_conditions": [
+      "installing globally or creating a second conductor"
+    ],
+    "skip_conditions": [
+      "ordinary coding or Obsidian vault tasks"
+    ],
+    "policy_verdict": "BOOKMARK (MIT)",
+    "rationale": "Open-source self-hosted workplace search and connector architecture reference for SaaS knowledge apps.",
+    "problem_solved": "Reference self-hosted connector RAG UI and permissions architecture",
+    "preferred_harness": [
+      "antigravity",
+      "codex",
+      "claude"
+    ],
+    "fallback": "orchestra built-in skills",
+    "auth": "NONE",
+    "free_capability": "Full open-source or free web reference",
+    "cost_class": "free",
+    "maintenance_status": "active",
+    "verification_status": "unverified",
+    "usage_evidence": "none recorded in this registry",
+    "lifecycle_stage": "discovered"
+  },
+  {
+    "id": "alephdata",
+    "name": "Aleph Investigative Search",
+    "canonical_url": "https://github.com/alephdata/aleph",
+    "source_repository": "https://github.com/alephdata/aleph.git",
+    "documentation_url": "https://docs.alephdata.org/",
+    "license": "MIT",
+    "source_type": "github_repository",
+    "category": [
+      "osint",
+      "search",
+      "documents"
+    ],
+    "representation": "code_repo",
+    "routing_tags": [
+      "aleph",
+      "document-search",
+      "entity-graph"
+    ],
+    "acquisition_method": "none",
+    "runtime_method": "reference_only",
+    "status": "BOOKMARK",
+    "trigger_conditions": [
+      "building investigative public-records search software"
+    ],
+    "avoid_conditions": [
+      "installing globally or creating a second conductor"
+    ],
+    "skip_conditions": [
+      "unauthorized scraping"
+    ],
+    "policy_verdict": "BOOKMARK (MIT)",
+    "rationale": "Public-records and document cross-referencing architecture reference.",
+    "problem_solved": "Entity indexing across public corporate registries and document dumps",
+    "preferred_harness": [
+      "antigravity",
+      "codex",
+      "claude"
+    ],
+    "fallback": "orchestra built-in skills",
+    "auth": "NONE",
+    "free_capability": "Full open-source or free web reference",
+    "cost_class": "free",
+    "maintenance_status": "active",
+    "verification_status": "unverified",
+    "usage_evidence": "none recorded in this registry",
+    "lifecycle_stage": "discovered"
+  },
+  {
+    "id": "composio",
+    "name": "Composio Agent Toolkits",
+    "canonical_url": "https://github.com/ComposioHQ/composio",
+    "source_repository": "https://github.com/ComposioHQ/composio.git",
+    "documentation_url": "https://docs.composio.dev/",
+    "license": "Apache-2.0",
+    "source_type": "github_repository",
+    "category": [
+      "integrations",
+      "oauth",
+      "mcp"
+    ],
+    "representation": "dependency",
+    "routing_tags": [
+      "composio",
+      "oauth-tools",
+      "saas-integrations"
+    ],
+    "acquisition_method": "npm",
+    "runtime_method": "project_scoped_install",
+    "status": "CURATED_OPTIONAL",
+    "trigger_conditions": [
+      "building a SaaS product that needs multi-provider OAuth integrations"
+    ],
+    "avoid_conditions": [
+      "installing globally or creating a second conductor"
+    ],
+    "skip_conditions": [
+      "ordinary dev workflow where host MCPs already connect tools"
+    ],
+    "policy_verdict": "CURATED OPTIONAL (Apache-2.0)",
+    "rationale": "Project dependency option when an application needs managed OAuth toolkits across SaaS APIs; never replace Orchestra conductor.",
+    "problem_solved": "Wire managed OAuth integrations inside user-built SaaS apps cleanly",
+    "preferred_harness": [
+      "antigravity",
+      "codex",
+      "claude"
+    ],
+    "fallback": "orchestra built-in skills",
+    "auth": "NONE",
+    "free_capability": "Full open-source or free web reference",
+    "cost_class": "free",
+    "maintenance_status": "active",
+    "verification_status": "unverified",
+    "usage_evidence": "none recorded in this registry",
+    "lifecycle_stage": "discovered"
+  },
+  {
+    "id": "akshar-hindi-hinglish",
+    "name": "Akshar Hindi-Hinglish Toolkit",
+    "canonical_url": "https://github.com/AnshSinglaDev/Akshar-hindi-hinglish",
+    "source_repository": "https://github.com/AnshSinglaDev/Akshar-hindi-hinglish.git",
+    "documentation_url": "https://github.com/AnshSinglaDev/Akshar-hindi-hinglish",
+    "license": "MIT",
+    "source_type": "github_repository",
+    "category": [
+      "nlp",
+      "i18n",
+      "indic"
+    ],
+    "representation": "dependency",
+    "routing_tags": [
+      "hindi",
+      "hinglish",
+      "transliteration",
+      "indic-nlp"
+    ],
+    "acquisition_method": "pip",
+    "runtime_method": "project_scoped_install",
+    "status": "CURATED_OPTIONAL",
+    "trigger_conditions": [
+      "building applications or datasets involving Hindi/Hinglish text normalization"
+    ],
+    "avoid_conditions": [
+      "installing globally or creating a second conductor"
+    ],
+    "skip_conditions": [
+      "English-only software projects"
+    ],
+    "policy_verdict": "CURATED OPTIONAL (MIT)",
+    "rationale": "Open-source Hindi and Hinglish transliteration/normalization helper for multilingual Indic applications.",
+    "problem_solved": "Handle Romanized Hinglish to Devanagari text processing inside Python NLP apps",
+    "preferred_harness": [
+      "antigravity",
+      "codex",
+      "claude"
+    ],
+    "fallback": "orchestra built-in skills",
+    "auth": "NONE",
+    "free_capability": "Full open-source or free web reference",
+    "cost_class": "free",
+    "maintenance_status": "active",
+    "verification_status": "unverified",
+    "usage_evidence": "none recorded in this registry",
+    "lifecycle_stage": "discovered"
+  },
+  {
+    "id": "ai-job-search",
+    "name": "AI Job Search Local Framework",
+    "canonical_url": "https://github.com/MadsLorentzen/ai-job-search",
+    "source_repository": "https://github.com/MadsLorentzen/ai-job-search.git",
+    "documentation_url": "https://github.com/MadsLorentzen/ai-job-search",
+    "license": "see-upstream",
+    "source_type": "github_repository",
+    "category": [
+      "career",
+      "resume",
+      "reference"
+    ],
+    "representation": "reference",
+    "routing_tags": [
+      "career",
+      "cv-tailoring",
+      "interview-prep"
+    ],
+    "acquisition_method": "none",
+    "runtime_method": "reference_only",
+    "status": "BOOKMARK",
+    "trigger_conditions": [
+      "refining ow-career CV/interview workflows from saved role notes"
+    ],
+    "avoid_conditions": [
+      "installing globally or creating a second conductor"
+    ],
+    "skip_conditions": [
+      "automated job-board scraping or auto-applying"
+    ],
+    "policy_verdict": "BOOKMARK",
+    "rationale": "Structured CV evaluation and role brief workflow reference complementing ow-career; human always submits manually.",
+    "problem_solved": "Evaluate job descriptions and tailor resumes from user notes without scraping portals",
+    "preferred_harness": [
+      "antigravity",
+      "codex",
+      "claude"
+    ],
+    "fallback": "orchestra built-in skills",
+    "auth": "NONE",
+    "free_capability": "Full open-source or free web reference",
+    "cost_class": "free",
+    "maintenance_status": "active",
+    "verification_status": "unverified",
+    "usage_evidence": "none recorded in this registry",
+    "lifecycle_stage": "discovered"
+  },
+  {
+    "id": "avgn",
+    "name": "AVGN Vocalization Modeling",
+    "canonical_url": "https://github.com/timsainb/avgn",
+    "source_repository": "https://github.com/timsainb/avgn.git",
+    "documentation_url": "https://github.com/timsainb/avgn",
+    "license": "MIT",
+    "source_type": "github_repository",
+    "category": [
+      "ml",
+      "audio",
+      "research"
+    ],
+    "representation": "code_repo",
+    "routing_tags": [
+      "avgn",
+      "audio-clustering",
+      "bioacoustics"
+    ],
+    "acquisition_method": "pip",
+    "runtime_method": "project_scoped_install",
+    "status": "BOOKMARK",
+    "trigger_conditions": [
+      "audio ML or bioacoustic clustering experiment"
+    ],
+    "avoid_conditions": [
+      "installing globally or creating a second conductor"
+    ],
+    "skip_conditions": [
+      "app UI TTS or SFX generation"
+    ],
+    "policy_verdict": "BOOKMARK (MIT)",
+    "rationale": "ML dimensionality reduction and clustering toolkit for vocalization/audio datasets.",
+    "problem_solved": "Cluster and project sequential audio/spectrogram units in ML experiments",
+    "preferred_harness": [
+      "antigravity",
+      "codex",
+      "claude"
+    ],
+    "fallback": "orchestra built-in skills",
+    "auth": "NONE",
+    "free_capability": "Full open-source or free web reference",
+    "cost_class": "free",
+    "maintenance_status": "active",
+    "verification_status": "unverified",
+    "usage_evidence": "none recorded in this registry",
+    "lifecycle_stage": "discovered"
+  },
+  {
+    "id": "voicestudio",
+    "name": "VoiceStudio Local Voice Synthesis",
+    "canonical_url": "https://github.com/debpalash/voicestudio",
+    "source_repository": "https://github.com/debpalash/voicestudio.git",
+    "documentation_url": "https://github.com/debpalash/voicestudio",
+    "license": "AGPL-3.0",
+    "source_type": "github_repository",
+    "category": [
+      "voice",
+      "tts",
+      "audio"
+    ],
+    "representation": "code_repo",
+    "routing_tags": [
+      "voicestudio",
+      "tts",
+      "voice-cloning",
+      "dubbing",
+      "audio"
+    ],
+    "acquisition_method": "git_clone",
+    "runtime_method": "reference_only",
+    "status": "BOOKMARK",
+    "trigger_conditions": [
+      "user asks for local zero-cost voice generation or dubbing prototypes"
+    ],
+    "avoid_conditions": [
+      "installing globally or creating a second conductor"
+    ],
+    "skip_conditions": [
+      "proprietary SaaS distribution unless AGPL-3.0 terms are accepted or another MIT TTS model is chosen"
+    ],
+    "policy_verdict": "BOOKMARK (AGPL-3.0 CHECK)",
+    "rationale": "Local open-source voice cloning/TTS alternative to ElevenLabs. AGPL-3.0 licensed: verify license compatibility before embedding into SaaS products.",
+    "problem_solved": "Run local multilingual speech synthesis, dubbing, or voice prototyping offline without paid API quotas",
+    "preferred_harness": [
+      "antigravity",
+      "codex",
+      "claude"
+    ],
+    "fallback": "orchestra built-in skills",
+    "auth": "NONE",
+    "free_capability": "Full open-source or free web reference",
+    "cost_class": "free",
+    "maintenance_status": "active",
+    "verification_status": "unverified",
+    "usage_evidence": "none recorded in this registry",
+    "lifecycle_stage": "discovered"
+  },
+  {
+    "id": "vox-motion-graphics",
+    "name": "Vox AI Motion Graphics Generator",
+    "canonical_url": "https://github.com/Anil-matcha/vox-ai-motion-graphics-generator",
+    "source_repository": "https://github.com/Anil-matcha/vox-ai-motion-graphics-generator.git",
+    "documentation_url": "https://github.com/Anil-matcha/vox-ai-motion-graphics-generator",
+    "license": "see-upstream",
+    "source_type": "github_repository",
+    "category": [
+      "video",
+      "motion_graphics"
+    ],
+    "representation": "reference",
+    "routing_tags": [
+      "vox-motion",
+      "video-generation",
+      "kinetic-typography"
+    ],
+    "acquisition_method": "none",
+    "runtime_method": "reference_only",
+    "status": "BOOKMARK",
+    "trigger_conditions": [
+      "researching kinetic caption or product-demo motion pipelines"
+    ],
+    "avoid_conditions": [
+      "installing globally or creating a second conductor"
+    ],
+    "skip_conditions": [
+      "replacing HyperFrames in ow-video"
+    ],
+    "policy_verdict": "BOOKMARK",
+    "rationale": "Motion-graphics video generation reference alongside ow-video (HyperFrames stays primary renderer).",
+    "problem_solved": "Inspect prompt-to-motion-graphics pipeline patterns for launch reels",
+    "preferred_harness": [
+      "antigravity",
+      "codex",
+      "claude"
+    ],
+    "fallback": "orchestra built-in skills",
+    "auth": "NONE",
+    "free_capability": "Full open-source or free web reference",
+    "cost_class": "free",
+    "maintenance_status": "active",
+    "verification_status": "unverified",
+    "usage_evidence": "none recorded in this registry",
+    "lifecycle_stage": "discovered"
+  },
+  {
+    "id": "vox-director",
+    "name": "Vox Director",
+    "canonical_url": "https://github.com/Alisa0808/vox-director",
+    "source_repository": "https://github.com/Alisa0808/vox-director.git",
+    "documentation_url": "https://github.com/Alisa0808/vox-director",
+    "license": "see-upstream",
+    "source_type": "github_repository",
+    "category": [
+      "video",
+      "direction",
+      "automation"
+    ],
+    "representation": "reference",
+    "routing_tags": [
+      "vox-director",
+      "storyboard",
+      "video-script"
+    ],
+    "acquisition_method": "none",
+    "runtime_method": "reference_only",
+    "status": "BOOKMARK",
+    "trigger_conditions": [
+      "planning scene beats and narration timing for demo videos"
+    ],
+    "avoid_conditions": [
+      "installing globally or creating a second conductor"
+    ],
+    "skip_conditions": [
+      "web UI motion"
+    ],
+    "policy_verdict": "BOOKMARK",
+    "rationale": "Programmatic video storyboarding and shot-pacing reference for ow-video.",
+    "problem_solved": "Structure multi-shot demo video pacing and timing beats",
+    "preferred_harness": [
+      "antigravity",
+      "codex",
+      "claude"
+    ],
+    "fallback": "orchestra built-in skills",
+    "auth": "NONE",
+    "free_capability": "Full open-source or free web reference",
+    "cost_class": "free",
+    "maintenance_status": "active",
+    "verification_status": "unverified",
+    "usage_evidence": "none recorded in this registry",
+    "lifecycle_stage": "discovered"
+  },
+  {
+    "id": "lemo-opuscar",
+    "name": "Lemo Opuscar Code-Film Styles",
+    "canonical_url": "https://github.com/lemomo-ai/lemo-opuscar",
+    "source_repository": "https://github.com/lemomo-ai/lemo-opuscar.git",
+    "documentation_url": "https://github.com/lemomo-ai/lemo-opuscar",
+    "license": "see-upstream",
+    "source_type": "github_repository",
+    "category": [
+      "video",
+      "motion_graphics",
+      "prompts"
+    ],
+    "representation": "reference",
+    "routing_tags": [
+      "opuscar",
+      "code-film",
+      "video-styles"
+    ],
+    "acquisition_method": "none",
+    "runtime_method": "reference_only",
+    "status": "BOOKMARK",
+    "trigger_conditions": [
+      "selecting visual look/pacing styles before storyboarding an ow-video reel"
+    ],
+    "avoid_conditions": [
+      "installing globally or creating a second conductor"
+    ],
+    "skip_conditions": [
+      "copying unlicensed files into MIT repos"
+    ],
+    "policy_verdict": "BOOKMARK (NO SPDX LICENSE)",
+    "rationale": "Reference catalog of 66 code-rendered film style grammars; non-SPDX repo so keep as inspiration reference rather than vendoring code.",
+    "problem_solved": "Explore visual style grammars for code-rendered short launch films",
+    "preferred_harness": [
+      "antigravity",
+      "codex",
+      "claude"
+    ],
+    "fallback": "orchestra built-in skills",
+    "auth": "NONE",
+    "free_capability": "Full open-source or free web reference",
+    "cost_class": "free",
+    "maintenance_status": "active",
+    "verification_status": "unverified",
+    "usage_evidence": "none recorded in this registry",
+    "lifecycle_stage": "discovered"
+  },
+  {
+    "id": "onetake",
+    "name": "OneTake Continuous Motion Pattern",
+    "canonical_url": "https://github.com/feitangyuan/onetake",
+    "source_repository": "https://github.com/feitangyuan/onetake.git",
+    "documentation_url": "https://github.com/feitangyuan/onetake",
+    "license": "see-upstream",
+    "source_type": "github_repository",
+    "category": [
+      "video",
+      "motion_graphics",
+      "continuity"
+    ],
+    "representation": "reference",
+    "routing_tags": [
+      "onetake",
+      "continuous-camera",
+      "launch-film"
+    ],
+    "acquisition_method": "none",
+    "runtime_method": "reference_only",
+    "status": "BOOKMARK",
+    "trigger_conditions": [
+      "designing continuous camera motion for HyperFrames product demo renders"
+    ],
+    "avoid_conditions": [
+      "installing globally or creating a second conductor"
+    ],
+    "skip_conditions": [
+      "copying unlicensed upstream code"
+    ],
+    "policy_verdict": "BOOKMARK (NO SPDX LICENSE)",
+    "rationale": "Continuous single-camera product video composition reference with frame-continuity checking concepts.",
+    "problem_solved": "Design seamless continuous transitions between feature demos in launch videos",
+    "preferred_harness": [
+      "antigravity",
+      "codex",
+      "claude"
+    ],
+    "fallback": "orchestra built-in skills",
+    "auth": "NONE",
+    "free_capability": "Full open-source or free web reference",
+    "cost_class": "free",
+    "maintenance_status": "active",
+    "verification_status": "unverified",
+    "usage_evidence": "none recorded in this registry",
+    "lifecycle_stage": "discovered"
+  },
+  {
+    "id": "code-painter",
+    "name": "Code Painter Generative Canvas",
+    "canonical_url": "https://github.com/JasBlack/code-painter",
+    "source_repository": "https://github.com/JasBlack/code-painter.git",
+    "documentation_url": "https://github.com/JasBlack/code-painter",
+    "license": "see-upstream",
+    "source_type": "github_repository",
+    "category": [
+      "creative_coding",
+      "canvas",
+      "generative_art"
+    ],
+    "representation": "reference",
+    "routing_tags": [
+      "code-painter",
+      "stroke-rendering",
+      "canvas"
+    ],
+    "acquisition_method": "none",
+    "runtime_method": "reference_only",
+    "status": "BOOKMARK",
+    "trigger_conditions": [
+      "building artistic stroke-reveal canvas art experiments"
+    ],
+    "avoid_conditions": [
+      "installing globally or creating a second conductor"
+    ],
+    "skip_conditions": [
+      "standard UI layout or SaaS components"
+    ],
+    "policy_verdict": "BOOKMARK",
+    "rationale": "Generative stroke-by-stroke canvas rendering experiment reference.",
+    "problem_solved": "Reference progressive stroke painting algorithms for creative hero visuals",
+    "preferred_harness": [
+      "antigravity",
+      "codex",
+      "claude"
+    ],
+    "fallback": "orchestra built-in skills",
+    "auth": "NONE",
+    "free_capability": "Full open-source or free web reference",
+    "cost_class": "free",
+    "maintenance_status": "active",
+    "verification_status": "unverified",
+    "usage_evidence": "none recorded in this registry",
+    "lifecycle_stage": "discovered"
+  },
+  {
+    "id": "open-design",
+    "name": "OpenDesign AI Design Workspace",
+    "canonical_url": "https://open-design.ai/",
+    "source_repository": "https://github.com/nexu-io/open-design.git",
+    "documentation_url": "https://github.com/nexu-io/open-design",
+    "license": "MIT",
+    "source_type": "github_repository",
+    "category": [
+      "design_lab",
+      "prototypes",
+      "workspace"
+    ],
+    "representation": "code_repo",
+    "routing_tags": [
+      "open-design",
+      "design-canvas",
+      "prototypes"
+    ],
+    "acquisition_method": "git_clone",
+    "runtime_method": "project_scoped_install",
+    "status": "CURATED_OPTIONAL",
+    "trigger_conditions": [
+      "user requests a local open-source visual design canvas alongside Stitch MCP"
+    ],
+    "avoid_conditions": [
+      "installing globally or creating a second conductor"
+    ],
+    "skip_conditions": [
+      "CLI-only backend tasks"
+    ],
+    "policy_verdict": "CURATED OPTIONAL (MIT)",
+    "rationale": "Local-first open-source collaborative AI design workspace for multi-asset visual exploration.",
+    "problem_solved": "Explore visual mockups and interactive prototypes locally before locking tokens",
+    "preferred_harness": [
+      "antigravity",
+      "codex",
+      "claude"
+    ],
+    "fallback": "orchestra built-in skills",
+    "auth": "NONE",
+    "free_capability": "Full open-source or free web reference",
+    "cost_class": "free",
+    "maintenance_status": "active",
+    "verification_status": "unverified",
+    "usage_evidence": "none recorded in this registry",
+    "lifecycle_stage": "discovered"
+  },
+  {
+    "id": "collidingscopes-liquid-logo",
+    "name": "CollidingScopes Liquid Logo",
+    "canonical_url": "https://github.com/collidingScopes/liquid-logo",
+    "source_repository": "https://github.com/collidingScopes/liquid-logo.git",
+    "documentation_url": "https://github.com/collidingScopes/liquid-logo",
+    "license": "MIT",
+    "source_type": "github_repository",
+    "category": [
+      "webgl",
+      "shaders",
+      "branding"
+    ],
+    "representation": "code_repo",
+    "routing_tags": [
+      "liquid-logo",
+      "webgl-shader",
+      "metallic"
+    ],
+    "acquisition_method": "git_clone",
+    "runtime_method": "project_scoped_install",
+    "status": "BOOKMARK",
+    "trigger_conditions": [
+      "approved brand hero calls for a kinetic metallic liquid logo treatment"
+    ],
+    "avoid_conditions": [
+      "installing globally or creating a second conductor"
+    ],
+    "skip_conditions": [
+      "ordinary dashboards or unapproved decorative WebGL"
+    ],
+    "policy_verdict": "BOOKMARK (MIT)",
+    "rationale": "Interactive liquid metal SVG/logo shader effect for approved hero branding surfaces.",
+    "problem_solved": "Render interactive fluid metallic distortions on vector marks in WebGL",
+    "preferred_harness": [
+      "antigravity",
+      "codex",
+      "claude"
+    ],
+    "fallback": "orchestra built-in skills",
+    "auth": "NONE",
+    "free_capability": "Full open-source or free web reference",
+    "cost_class": "free",
+    "maintenance_status": "active",
+    "verification_status": "unverified",
+    "usage_evidence": "none recorded in this registry",
+    "lifecycle_stage": "discovered"
+  },
+  {
+    "id": "planes-ui",
+    "name": "Planes Animated React UI",
+    "canonical_url": "https://useplanes.com/",
+    "documentation_url": "https://useplanes.com/",
+    "license": "site-terms",
+    "source_type": "component_gallery",
+    "category": [
+      "ui_components",
+      "react",
+      "motion"
+    ],
+    "representation": "reference",
+    "routing_tags": [
+      "planes",
+      "shadcn",
+      "motion-components"
+    ],
+    "acquisition_method": "web_fetch",
+    "runtime_method": "reference_only",
+    "status": "BOOKMARK",
+    "trigger_conditions": [
+      "evaluating animated shadcn component patterns during ow-component-discovery"
+    ],
+    "avoid_conditions": [
+      "installing globally or creating a second conductor"
+    ],
+    "skip_conditions": [
+      "stacking multiple animation libraries on one surface"
+    ],
+    "policy_verdict": "BOOKMARK",
+    "rationale": "Animated React & shadcn primitives gallery inspected under ow-component-discovery.",
+    "problem_solved": "Find polished animated shadcn primitives before custom-coding UI controls",
+    "preferred_harness": [
+      "antigravity",
+      "codex",
+      "claude"
+    ],
+    "fallback": "orchestra built-in skills",
+    "auth": "NONE",
+    "free_capability": "Full open-source or free web reference",
+    "cost_class": "free",
+    "maintenance_status": "active",
+    "verification_status": "unverified",
+    "usage_evidence": "none recorded in this registry",
+    "lifecycle_stage": "discovered"
+  },
+  {
+    "id": "space-ui",
+    "name": "Space UI Components",
+    "canonical_url": "https://www.spaceui.one/",
+    "documentation_url": "https://www.spaceui.one/",
+    "license": "site-terms",
+    "source_type": "component_gallery",
+    "category": [
+      "ui_components",
+      "react"
+    ],
+    "representation": "reference",
+    "routing_tags": [
+      "space-ui",
+      "react-components",
+      "tailwind"
+    ],
+    "acquisition_method": "web_fetch",
+    "runtime_method": "reference_only",
+    "status": "BOOKMARK",
+    "trigger_conditions": [
+      "scouting React UI patterns under ow-ui-assembly"
+    ],
+    "avoid_conditions": [
+      "installing globally or creating a second conductor"
+    ],
+    "skip_conditions": [
+      "copying an entire generic template"
+    ],
+    "policy_verdict": "BOOKMARK",
+    "rationale": "Modern React/Tailwind UI section gallery for rapid frontend assembly.",
+    "problem_solved": "Inspect curated React landing and app components for adaptation",
+    "preferred_harness": [
+      "antigravity",
+      "codex",
+      "claude"
+    ],
+    "fallback": "orchestra built-in skills",
+    "auth": "NONE",
+    "free_capability": "Full open-source or free web reference",
+    "cost_class": "free",
+    "maintenance_status": "active",
+    "verification_status": "unverified",
+    "usage_evidence": "none recorded in this registry",
+    "lifecycle_stage": "discovered"
+  },
+  {
+    "id": "skecher-ui",
+    "name": "Skecher UI Motion Components",
+    "canonical_url": "https://skecher-ui.com/",
+    "documentation_url": "https://skecher-ui.com/",
+    "license": "site-terms",
+    "source_type": "component_gallery",
+    "category": [
+      "ui_components",
+      "motion",
+      "react"
+    ],
+    "representation": "reference",
+    "routing_tags": [
+      "skecher-ui",
+      "micro-interactions",
+      "motion"
+    ],
+    "acquisition_method": "web_fetch",
+    "runtime_method": "reference_only",
+    "status": "BOOKMARK",
+    "trigger_conditions": [
+      "refining micro-interactions when Emil/ow-motion-engineering fits"
+    ],
+    "avoid_conditions": [
+      "installing globally or creating a second conductor"
+    ],
+    "skip_conditions": [
+      "backend jobs or reduced-motion violations"
+    ],
+    "policy_verdict": "BOOKMARK",
+    "rationale": "Interactive motion component gallery useful for micro-interaction ideas.",
+    "problem_solved": "Explore subtle React motion states for cards, toggles, and controls",
+    "preferred_harness": [
+      "antigravity",
+      "codex",
+      "claude"
+    ],
+    "fallback": "orchestra built-in skills",
+    "auth": "NONE",
+    "free_capability": "Full open-source or free web reference",
+    "cost_class": "free",
+    "maintenance_status": "active",
+    "verification_status": "unverified",
+    "usage_evidence": "none recorded in this registry",
+    "lifecycle_stage": "discovered"
+  },
+  {
+    "id": "arc-ui",
+    "name": "Arc UI React Library",
+    "canonical_url": "https://uiarc.dev/",
+    "documentation_url": "https://uiarc.dev/",
+    "license": "site-terms",
+    "source_type": "component_gallery",
+    "category": [
+      "ui_components",
+      "react"
+    ],
+    "representation": "reference",
+    "routing_tags": [
+      "arc-ui",
+      "react-components"
+    ],
+    "acquisition_method": "web_fetch",
+    "runtime_method": "reference_only",
+    "status": "BOOKMARK",
+    "trigger_conditions": [
+      "component research in ow-component-discovery"
+    ],
+    "avoid_conditions": [
+      "installing globally or creating a second conductor"
+    ],
+    "skip_conditions": [
+      "duplicating shadcn primitives already in the repo"
+    ],
+    "policy_verdict": "BOOKMARK",
+    "rationale": "Agent-friendly React component reference library.",
+    "problem_solved": "Source clean React UI patterns without adding extra runtime kits",
+    "preferred_harness": [
+      "antigravity",
+      "codex",
+      "claude"
+    ],
+    "fallback": "orchestra built-in skills",
+    "auth": "NONE",
+    "free_capability": "Full open-source or free web reference",
+    "cost_class": "free",
+    "maintenance_status": "active",
+    "verification_status": "unverified",
+    "usage_evidence": "none recorded in this registry",
+    "lifecycle_stage": "discovered"
+  },
+  {
+    "id": "componentry",
+    "name": "Componentry React Gallery",
+    "canonical_url": "https://componentry.dev/",
+    "documentation_url": "https://componentry.dev/",
+    "license": "site-terms",
+    "source_type": "component_gallery",
+    "category": [
+      "ui_components",
+      "react"
+    ],
+    "representation": "reference",
+    "routing_tags": [
+      "componentry",
+      "react-ui"
+    ],
+    "acquisition_method": "web_fetch",
+    "runtime_method": "reference_only",
+    "status": "BOOKMARK",
+    "trigger_conditions": [
+      "browsing component ergonomics during UI architecture"
+    ],
+    "avoid_conditions": [
+      "installing globally or creating a second conductor"
+    ],
+    "skip_conditions": [
+      "installing full paid suites"
+    ],
+    "policy_verdict": "BOOKMARK",
+    "rationale": "Premium React UI component reference catalog.",
+    "problem_solved": "Review polished SaaS and product component ergonomics",
+    "preferred_harness": [
+      "antigravity",
+      "codex",
+      "claude"
+    ],
+    "fallback": "orchestra built-in skills",
+    "auth": "NONE",
+    "free_capability": "Full open-source or free web reference",
+    "cost_class": "free",
+    "maintenance_status": "active",
+    "verification_status": "unverified",
+    "usage_evidence": "none recorded in this registry",
+    "lifecycle_stage": "discovered"
+  },
+  {
+    "id": "gradientdeck-ui",
+    "name": "GradientDeck UI",
+    "canonical_url": "http://ui.gradientdeck.com",
+    "documentation_url": "http://ui.gradientdeck.com",
+    "license": "site-terms",
+    "source_type": "component_gallery",
+    "category": [
+      "ui_components",
+      "gradients",
+      "visual_design"
+    ],
+    "representation": "reference",
+    "routing_tags": [
+      "gradientdeck",
+      "gradients",
+      "surfaces"
+    ],
+    "acquisition_method": "web_fetch",
+    "runtime_method": "reference_only",
+    "status": "BOOKMARK",
+    "trigger_conditions": [
+      "designing calibrated atmospheric surface gradients under DESIGN.md"
+    ],
+    "avoid_conditions": [
+      "installing globally or creating a second conductor"
+    ],
+    "skip_conditions": [
+      "editorial paper themes or anti-slop minimalism"
+    ],
+    "policy_verdict": "BOOKMARK",
+    "rationale": "Gradient surface and dark-mode card styling gallery (avoid AI rainbow/purple slop).",
+    "problem_solved": "Reference restrained multi-stop lighting surfaces when dark mode calls for depth",
+    "preferred_harness": [
+      "antigravity",
+      "codex",
+      "claude"
+    ],
+    "fallback": "orchestra built-in skills",
+    "auth": "NONE",
+    "free_capability": "Full open-source or free web reference",
+    "cost_class": "free",
+    "maintenance_status": "active",
+    "verification_status": "unverified",
+    "usage_evidence": "none recorded in this registry",
+    "lifecycle_stage": "discovered"
+  },
+  {
+    "id": "cursor-lab-ui",
+    "name": "Cursor Lab Interactions",
+    "canonical_url": "https://cursor-lab-ui.vercel.app/",
+    "documentation_url": "https://cursor-lab-ui.vercel.app/",
+    "license": "site-terms",
+    "source_type": "component_gallery",
+    "category": [
+      "interactions",
+      "cursor",
+      "motion"
+    ],
+    "representation": "reference",
+    "routing_tags": [
+      "cursor-lab",
+      "pointer-physics",
+      "custom-cursor"
+    ],
+    "acquisition_method": "web_fetch",
+    "runtime_method": "reference_only",
+    "status": "BOOKMARK",
+    "trigger_conditions": [
+      "designing optional pointer interactions on desktop creative showcases"
+    ],
+    "avoid_conditions": [
+      "installing globally or creating a second conductor"
+    ],
+    "skip_conditions": [
+      "touch/mobile viewports or utility SaaS forms"
+    ],
+    "policy_verdict": "BOOKMARK",
+    "rationale": "Interactive pointer and custom-cursor study gallery for creative showcase sites.",
+    "problem_solved": "Benchmark cursor tracking inertia and hover affordances cleanly",
+    "preferred_harness": [
+      "antigravity",
+      "codex",
+      "claude"
+    ],
+    "fallback": "orchestra built-in skills",
+    "auth": "NONE",
+    "free_capability": "Full open-source or free web reference",
+    "cost_class": "free",
+    "maintenance_status": "active",
+    "verification_status": "unverified",
+    "usage_evidence": "none recorded in this registry",
+    "lifecycle_stage": "discovered"
+  },
+  {
+    "id": "animmasterlib",
+    "name": "AnimMasterLib",
+    "canonical_url": "https://animmasterlib.dev/",
+    "documentation_url": "https://animmasterlib.dev/",
+    "license": "site-terms",
+    "source_type": "component_gallery",
+    "category": [
+      "motion",
+      "animation",
+      "reference"
+    ],
+    "representation": "reference",
+    "routing_tags": [
+      "animmasterlib",
+      "easings",
+      "animation-patterns"
+    ],
+    "acquisition_method": "web_fetch",
+    "runtime_method": "reference_only",
+    "status": "BOOKMARK",
+    "trigger_conditions": [
+      "selecting animation rhythm before implementing GSAP or Motion"
+    ],
+    "avoid_conditions": [
+      "installing globally or creating a second conductor"
+    ],
+    "skip_conditions": [
+      "stacking multiple runtime animation engines"
+    ],
+    "policy_verdict": "BOOKMARK",
+    "rationale": "Animation showcase and easing library gallery complementary to anime.js/Motion/GSAP.",
+    "problem_solved": "Inspect curated animation choreography examples across UI triggers",
+    "preferred_harness": [
+      "antigravity",
+      "codex",
+      "claude"
+    ],
+    "fallback": "orchestra built-in skills",
+    "auth": "NONE",
+    "free_capability": "Full open-source or free web reference",
+    "cost_class": "free",
+    "maintenance_status": "active",
+    "verification_status": "unverified",
+    "usage_evidence": "none recorded in this registry",
+    "lifecycle_stage": "discovered"
+  },
+  {
+    "id": "wall-of-portfolios",
+    "name": "Wall of Portfolios",
+    "canonical_url": "https://www.wallofportfolios.in/",
+    "documentation_url": "https://www.wallofportfolios.in/",
+    "license": "site-terms",
+    "source_type": "web_reference",
+    "category": [
+      "visual_research",
+      "portfolio",
+      "inspiration"
+    ],
+    "representation": "reference",
+    "routing_tags": [
+      "portfolios",
+      "editorial",
+      "visual-research"
+    ],
+    "acquisition_method": "web_fetch",
+    "runtime_method": "reference_only",
+    "status": "BOOKMARK",
+    "trigger_conditions": [
+      "conducting initial research for a portfolio or personal brand website"
+    ],
+    "avoid_conditions": [
+      "installing globally or creating a second conductor"
+    ],
+    "skip_conditions": [
+      "SaaS dashboards or copying layout directly"
+    ],
+    "policy_verdict": "BOOKMARK",
+    "rationale": "Curated directory of designer and engineer personal portfolios.",
+    "problem_solved": "Study real portfolio information architecture, pacing, and case-study framing",
+    "preferred_harness": [
+      "antigravity",
+      "codex",
+      "claude"
+    ],
+    "fallback": "orchestra built-in skills",
+    "auth": "NONE",
+    "free_capability": "Full open-source or free web reference",
+    "cost_class": "free",
+    "maintenance_status": "active",
+    "verification_status": "unverified",
+    "usage_evidence": "none recorded in this registry",
+    "lifecycle_stage": "discovered"
+  },
+  {
+    "id": "details-so",
+    "name": "Details.so Design Inspiration",
+    "canonical_url": "https://www.details.so/inspo",
+    "documentation_url": "https://www.details.so/inspo",
+    "license": "site-terms",
+    "source_type": "web_reference",
+    "category": [
+      "visual_research",
+      "micro_details",
+      "inspiration"
+    ],
+    "representation": "reference",
+    "routing_tags": [
+      "details-so",
+      "ui-craft",
+      "sections"
+    ],
+    "acquisition_method": "web_fetch",
+    "runtime_method": "reference_only",
+    "status": "BOOKMARK",
+    "trigger_conditions": [
+      "refining visual details and craftsmanship during ow-design-intelligence"
+    ],
+    "avoid_conditions": [
+      "installing globally or creating a second conductor"
+    ],
+    "skip_conditions": [
+      "copying proprietary brand identity"
+    ],
+    "policy_verdict": "BOOKMARK",
+    "rationale": "High-craft UI section and typographic detail inspiration archive.",
+    "problem_solved": "Examine crisp borders, hairlines, footers, and hover details from shipped sites",
+    "preferred_harness": [
+      "antigravity",
+      "codex",
+      "claude"
+    ],
+    "fallback": "orchestra built-in skills",
+    "auth": "NONE",
+    "free_capability": "Full open-source or free web reference",
+    "cost_class": "free",
+    "maintenance_status": "active",
+    "verification_status": "unverified",
+    "usage_evidence": "none recorded in this registry",
+    "lifecycle_stage": "discovered"
+  },
+  {
+    "id": "onepagelove",
+    "name": "One Page Love",
+    "canonical_url": "https://onepagelove.com/",
+    "documentation_url": "https://onepagelove.com/",
+    "license": "site-terms",
+    "source_type": "web_reference",
+    "category": [
+      "visual_research",
+      "landing_pages",
+      "inspiration"
+    ],
+    "representation": "reference",
+    "routing_tags": [
+      "onepagelove",
+      "single-page",
+      "portfolio"
+    ],
+    "acquisition_method": "web_fetch",
+    "runtime_method": "reference_only",
+    "status": "BOOKMARK",
+    "trigger_conditions": [
+      "designing single-page launches or editorial portfolios"
+    ],
+    "avoid_conditions": [
+      "installing globally or creating a second conductor"
+    ],
+    "skip_conditions": [
+      "multi-route enterprise apps"
+    ],
+    "policy_verdict": "BOOKMARK",
+    "rationale": "Canonical index of strong single-page portfolios and product launches.",
+    "problem_solved": "Benchmark single-page narrative structure and section transitions",
+    "preferred_harness": [
+      "antigravity",
+      "codex",
+      "claude"
+    ],
+    "fallback": "orchestra built-in skills",
+    "auth": "NONE",
+    "free_capability": "Full open-source or free web reference",
+    "cost_class": "free",
+    "maintenance_status": "active",
+    "verification_status": "unverified",
+    "usage_evidence": "none recorded in this registry",
+    "lifecycle_stage": "discovered"
+  },
+  {
+    "id": "reelfolio",
+    "name": "ReelFolio",
+    "canonical_url": "https://reelfolio.io/",
+    "documentation_url": "https://reelfolio.io/",
+    "license": "site-terms",
+    "source_type": "web_reference",
+    "category": [
+      "visual_research",
+      "portfolio",
+      "showreel"
+    ],
+    "representation": "reference",
+    "routing_tags": [
+      "reelfolio",
+      "portfolio-reel",
+      "motion"
+    ],
+    "acquisition_method": "web_fetch",
+    "runtime_method": "reference_only",
+    "status": "BOOKMARK",
+    "trigger_conditions": [
+      "researching interactive portfolio case studies"
+    ],
+    "avoid_conditions": [
+      "installing globally or creating a second conductor"
+    ],
+    "skip_conditions": [
+      "text-only docs sites"
+    ],
+    "policy_verdict": "BOOKMARK",
+    "rationale": "Motion-forward portfolio and showreel reference archive.",
+    "problem_solved": "Study interactive case-study reels and video-led hero pacing",
+    "preferred_harness": [
+      "antigravity",
+      "codex",
+      "claude"
+    ],
+    "fallback": "orchestra built-in skills",
+    "auth": "NONE",
+    "free_capability": "Full open-source or free web reference",
+    "cost_class": "free",
+    "maintenance_status": "active",
+    "verification_status": "unverified",
+    "usage_evidence": "none recorded in this registry",
+    "lifecycle_stage": "discovered"
+  },
+  {
+    "id": "dribbble",
+    "name": "Dribbble Design Showcase",
+    "canonical_url": "https://dribbble.com/",
+    "documentation_url": "https://dribbble.com/",
+    "license": "site-terms",
+    "source_type": "web_reference",
+    "category": [
+      "visual_research",
+      "illustration",
+      "inspiration"
+    ],
+    "representation": "reference",
+    "routing_tags": [
+      "dribbble",
+      "illustration",
+      "visual-direction"
+    ],
+    "acquisition_method": "web_fetch",
+    "runtime_method": "reference_only",
+    "status": "BOOKMARK",
+    "trigger_conditions": [
+      "early visual moodboarding when balanced by production usability checks"
+    ],
+    "avoid_conditions": [
+      "installing globally or creating a second conductor"
+    ],
+    "skip_conditions": [
+      "treating non-functional Dribbble shots as UI architecture"
+    ],
+    "policy_verdict": "BOOKMARK (CHECK ERGONOMICS)",
+    "rationale": "Broad visual/illustration direction reference; enforce hallmark + readability gates so static concepts never compromise real UX.",
+    "problem_solved": "Gather art direction and illustration mood references",
+    "preferred_harness": [
+      "antigravity",
+      "codex",
+      "claude"
+    ],
+    "fallback": "orchestra built-in skills",
+    "auth": "NONE",
+    "free_capability": "Full open-source or free web reference",
+    "cost_class": "free",
+    "maintenance_status": "active",
+    "verification_status": "unverified",
+    "usage_evidence": "none recorded in this registry",
+    "lifecycle_stage": "discovered"
+  },
+  {
+    "id": "oversight-supply",
+    "name": "Oversight Supply",
+    "canonical_url": "https://supply.madebyoversight.com/",
+    "documentation_url": "https://supply.madebyoversight.com/sections",
+    "license": "site-terms",
+    "source_type": "web_reference",
+    "category": [
+      "visual_research",
+      "sections",
+      "editorial"
+    ],
+    "representation": "reference",
+    "routing_tags": [
+      "oversight-supply",
+      "editorial-sections",
+      "layout"
+    ],
+    "acquisition_method": "web_fetch",
+    "runtime_method": "reference_only",
+    "status": "BOOKMARK",
+    "trigger_conditions": [
+      "sketching section layouts during ow-design-intelligence"
+    ],
+    "avoid_conditions": [
+      "installing globally or creating a second conductor"
+    ],
+    "skip_conditions": [
+      "importing Webflow runtime wrappers"
+    ],
+    "policy_verdict": "BOOKMARK",
+    "rationale": "Curated editorial section compositions (heroes, proof grids, footers) for structural layout inspiration.",
+    "problem_solved": "Compare editorial section proportions and whitespace balance",
+    "preferred_harness": [
+      "antigravity",
+      "codex",
+      "claude"
+    ],
+    "fallback": "orchestra built-in skills",
+    "auth": "NONE",
+    "free_capability": "Full open-source or free web reference",
+    "cost_class": "free",
+    "maintenance_status": "active",
+    "verification_status": "unverified",
+    "usage_evidence": "none recorded in this registry",
+    "lifecycle_stage": "discovered"
+  },
+  {
+    "id": "playgrnd-tools",
+    "name": "Playgrnd Creative Tools",
+    "canonical_url": "https://www.playgrnd.tools/",
+    "documentation_url": "https://www.playgrnd.tools/",
+    "license": "site-terms",
+    "source_type": "web_reference",
+    "category": [
+      "creative_tools",
+      "generators",
+      "textures"
+    ],
+    "representation": "reference",
+    "routing_tags": [
+      "playgrnd",
+      "grain",
+      "dither",
+      "visual-tools"
+    ],
+    "acquisition_method": "web_fetch",
+    "runtime_method": "reference_only",
+    "status": "BOOKMARK",
+    "trigger_conditions": [
+      "needing bespoke geometric/dithered textures or visual experiments"
+    ],
+    "avoid_conditions": [
+      "installing globally or creating a second conductor"
+    ],
+    "skip_conditions": [
+      "ordinary CRUD SaaS"
+    ],
+    "policy_verdict": "BOOKMARK",
+    "rationale": "Tiny browser utilities for dithering, grain, ASCII, and generative SVG/canvas textures.",
+    "problem_solved": "Craft organic paper grain, dithering, or geometric SVG accents when assets are scarce",
+    "preferred_harness": [
+      "antigravity",
+      "codex",
+      "claude"
+    ],
+    "fallback": "orchestra built-in skills",
+    "auth": "NONE",
+    "free_capability": "Full open-source or free web reference",
+    "cost_class": "free",
+    "maintenance_status": "active",
+    "verification_status": "unverified",
+    "usage_evidence": "none recorded in this registry",
+    "lifecycle_stage": "discovered"
+  },
+  {
+    "id": "sketch-design-tools",
+    "name": "SketchDesign Club Tools",
+    "canonical_url": "https://tools.sketchdesign.club/",
+    "documentation_url": "https://tools.sketchdesign.club/",
+    "license": "site-terms",
+    "source_type": "web_reference",
+    "category": [
+      "creative_tools",
+      "visual_design"
+    ],
+    "representation": "reference",
+    "routing_tags": [
+      "sketchdesign",
+      "visual-utilities"
+    ],
+    "acquisition_method": "web_fetch",
+    "runtime_method": "reference_only",
+    "status": "BOOKMARK",
+    "trigger_conditions": [
+      "creative visual prototyping for hero art or editorial posters"
+    ],
+    "avoid_conditions": [
+      "installing globally or creating a second conductor"
+    ],
+    "skip_conditions": [
+      "backend or data pipelines"
+    ],
+    "policy_verdict": "BOOKMARK",
+    "rationale": "Browser-based visual generation utility suite for experimental editorial/hero treatments.",
+    "problem_solved": "Generate quick procedural visual textures or typographic treatments",
+    "preferred_harness": [
+      "antigravity",
+      "codex",
+      "claude"
+    ],
+    "fallback": "orchestra built-in skills",
+    "auth": "NONE",
+    "free_capability": "Full open-source or free web reference",
+    "cost_class": "free",
+    "maintenance_status": "active",
+    "verification_status": "unverified",
+    "usage_evidence": "none recorded in this registry",
+    "lifecycle_stage": "discovered"
+  },
+  {
+    "id": "thepromptmania",
+    "name": "ThePromptMania Coding Prompts",
+    "canonical_url": "https://thepromptmania.com/categories/coding/",
+    "documentation_url": "https://thepromptmania.com/categories/coding/",
+    "license": "site-terms",
+    "source_type": "web_reference",
+    "category": [
+      "prompt_references",
+      "coding"
+    ],
+    "representation": "prompt_library",
+    "routing_tags": [
+      "promptmania",
+      "coding-prompts"
+    ],
+    "acquisition_method": "web_fetch",
+    "runtime_method": "reference_only",
+    "status": "BOOKMARK",
+    "trigger_conditions": [
+      "researching prompt patterns via ow-resource-scout"
+    ],
+    "avoid_conditions": [
+      "installing globally or creating a second conductor"
+    ],
+    "skip_conditions": [
+      "replacing Orchestra structured worker capsules"
+    ],
+    "policy_verdict": "BOOKMARK",
+    "rationale": "Structured coding prompt reference archive.",
+    "problem_solved": "Consult reusable coding prompt structures",
+    "preferred_harness": [
+      "antigravity",
+      "codex",
+      "claude"
+    ],
+    "fallback": "orchestra built-in skills",
+    "auth": "NONE",
+    "free_capability": "Full open-source or free web reference",
+    "cost_class": "free",
+    "maintenance_status": "active",
+    "verification_status": "unverified",
+    "usage_evidence": "none recorded in this registry",
+    "lifecycle_stage": "discovered"
+  },
+  {
+    "id": "motion-site-prompts",
+    "name": "26 Free Motion Site Prompts",
+    "canonical_url": "https://app.notion.com/p/3b9b7dda6ca48026acd1c43af8a5e96a",
+    "documentation_url": "https://app.notion.com/p/3b9b7dda6ca48026acd1c43af8a5e96a",
+    "license": "site-terms",
+    "source_type": "web_reference",
+    "category": [
+      "prompt_references",
+      "motion",
+      "frontend_design"
+    ],
+    "representation": "prompt_library",
+    "routing_tags": [
+      "motion-prompts",
+      "hero-motion",
+      "storytelling"
+    ],
+    "acquisition_method": "web_fetch",
+    "runtime_method": "reference_only",
+    "status": "BOOKMARK",
+    "trigger_conditions": [
+      "brainstorming distinctive motion choreography before locking DESIGN.md"
+    ],
+    "avoid_conditions": [
+      "installing globally or creating a second conductor"
+    ],
+    "skip_conditions": [
+      "stacking multiple motion engines"
+    ],
+    "policy_verdict": "BOOKMARK",
+    "rationale": "Reference catalog of 26 motion site prompt concepts; filter every concept through DESIGN.md + ow-motion-engineering.",
+    "problem_solved": "Spark bespoke motion concepts during Design Lab ideation",
+    "preferred_harness": [
+      "antigravity",
+      "codex",
+      "claude"
+    ],
+    "fallback": "orchestra built-in skills",
+    "auth": "NONE",
+    "free_capability": "Full open-source or free web reference",
+    "cost_class": "free",
+    "maintenance_status": "active",
+    "verification_status": "unverified",
+    "usage_evidence": "none recorded in this registry",
+    "lifecycle_stage": "discovered"
+  },
+  {
+    "id": "designmd-app",
+    "name": "DesignMD App",
+    "canonical_url": "https://designmd.app/",
+    "documentation_url": "https://designmd.app/",
+    "license": "site-terms",
+    "source_type": "web_reference",
+    "category": [
+      "design_systems",
+      "design_md",
+      "tokens"
+    ],
+    "representation": "reference",
+    "routing_tags": [
+      "designmd",
+      "design-tokens",
+      "stitch"
+    ],
+    "acquisition_method": "web_fetch",
+    "runtime_method": "reference_only",
+    "status": "BOOKMARK",
+    "trigger_conditions": [
+      "formatting DESIGN.md token grammars for a web product"
+    ],
+    "avoid_conditions": [
+      "installing globally or creating a second conductor"
+    ],
+    "skip_conditions": [
+      "bypassing human design approval"
+    ],
+    "policy_verdict": "BOOKMARK",
+    "rationale": "Interactive DESIGN.md extractor and gallery compatible with Stitch and Orchestra design contracts.",
+    "problem_solved": "Inspect or draft structured DESIGN.md design token specs quickly",
+    "preferred_harness": [
+      "antigravity",
+      "codex",
+      "claude"
+    ],
+    "fallback": "orchestra built-in skills",
+    "auth": "NONE",
+    "free_capability": "Full open-source or free web reference",
+    "cost_class": "free",
+    "maintenance_status": "active",
+    "verification_status": "unverified",
+    "usage_evidence": "none recorded in this registry",
+    "lifecycle_stage": "discovered"
+  },
+  {
+    "id": "designmd-co",
+    "name": "DesignMD Directory",
+    "canonical_url": "https://www.designmd.co/",
+    "documentation_url": "https://www.designmd.co/",
+    "license": "site-terms",
+    "source_type": "web_reference",
+    "category": [
+      "design_systems",
+      "design_md",
+      "tokens"
+    ],
+    "representation": "reference",
+    "routing_tags": [
+      "designmd",
+      "tokens",
+      "palettes"
+    ],
+    "acquisition_method": "web_fetch",
+    "runtime_method": "reference_only",
+    "status": "BOOKMARK",
+    "trigger_conditions": [
+      "evaluating token hierarchy examples in Design Lab"
+    ],
+    "avoid_conditions": [
+      "installing globally or creating a second conductor"
+    ],
+    "skip_conditions": [
+      "copying an unrelated site palette verbatim"
+    ],
+    "policy_verdict": "BOOKMARK",
+    "rationale": "Community directory of structured DESIGN.md visual specifications.",
+    "problem_solved": "Compare token conventions across editorial and SaaS DESIGN.md examples",
+    "preferred_harness": [
+      "antigravity",
+      "codex",
+      "claude"
+    ],
+    "fallback": "orchestra built-in skills",
+    "auth": "NONE",
+    "free_capability": "Full open-source or free web reference",
+    "cost_class": "free",
+    "maintenance_status": "active",
+    "verification_status": "unverified",
+    "usage_evidence": "none recorded in this registry",
+    "lifecycle_stage": "discovered"
+  },
+  {
+    "id": "jiro-build",
+    "name": "Jiro.build Design System Reference",
+    "canonical_url": "https://jiro.build/",
+    "documentation_url": "https://jiro.build/",
+    "license": "site-terms",
+    "source_type": "web_reference",
+    "category": [
+      "visual_research",
+      "design_systems"
+    ],
+    "representation": "reference",
+    "routing_tags": [
+      "jiro-build",
+      "ui-craft",
+      "systems"
+    ],
+    "acquisition_method": "web_fetch",
+    "runtime_method": "reference_only",
+    "status": "BOOKMARK",
+    "trigger_conditions": [
+      "researching minimalist Swiss/editorial system design"
+    ],
+    "avoid_conditions": [
+      "installing globally or creating a second conductor"
+    ],
+    "skip_conditions": [
+      "Playful/3D arcade styles"
+    ],
+    "policy_verdict": "BOOKMARK",
+    "rationale": "High-craft design engineering system reference companion to jiro-design.",
+    "problem_solved": "Study editorial layout grids and disciplined monochrome/accent palettes",
+    "preferred_harness": [
+      "antigravity",
+      "codex",
+      "claude"
+    ],
+    "fallback": "orchestra built-in skills",
+    "auth": "NONE",
+    "free_capability": "Full open-source or free web reference",
+    "cost_class": "free",
+    "maintenance_status": "active",
+    "verification_status": "unverified",
+    "usage_evidence": "none recorded in this registry",
+    "lifecycle_stage": "discovered"
+  },
+  {
+    "id": "koi-login-study",
+    "name": "Koi WebGL Interaction Study",
+    "canonical_url": "https://madebysourasith-sudo.github.io/koi-login/",
+    "documentation_url": "https://madebysourasith-sudo.github.io/koi-login/",
+    "license": "site-terms",
+    "source_type": "web_reference",
+    "category": [
+      "interactions",
+      "canvas",
+      "study"
+    ],
+    "representation": "reference",
+    "routing_tags": [
+      "koi-login",
+      "reactive-canvas",
+      "micro-study"
+    ],
+    "acquisition_method": "web_fetch",
+    "runtime_method": "reference_only",
+    "status": "BOOKMARK",
+    "trigger_conditions": [
+      "designing reactive stateful form/canvas interactions"
+    ],
+    "avoid_conditions": [
+      "installing globally or creating a second conductor"
+    ],
+    "skip_conditions": [
+      "copying assets or adding distracting motion to B2B logins"
+    ],
+    "policy_verdict": "BOOKMARK",
+    "rationale": "Reactive organic creature/cursor login state study demonstrating playful micro-feedback.",
+    "problem_solved": "Study stateful reactive visuals tied directly to user input focus/privacy",
+    "preferred_harness": [
+      "antigravity",
+      "codex",
+      "claude"
+    ],
+    "fallback": "orchestra built-in skills",
+    "auth": "NONE",
+    "free_capability": "Full open-source or free web reference",
+    "cost_class": "free",
+    "maintenance_status": "active",
+    "verification_status": "unverified",
+    "usage_evidence": "none recorded in this registry",
+    "lifecycle_stage": "discovered"
+  },
+  {
+    "id": "lathe-blueprint-study",
+    "name": "Lathe Blueprint 3D Experiment",
+    "canonical_url": "https://experiments.thisiswhitespace.com/lathe-blueprint",
+    "documentation_url": "https://experiments.thisiswhitespace.com/lathe-blueprint",
+    "license": "site-terms",
+    "source_type": "web_reference",
+    "category": [
+      "webgl",
+      "blueprint",
+      "study"
+    ],
+    "representation": "reference",
+    "routing_tags": [
+      "lathe-blueprint",
+      "wireframe",
+      "technical-3d"
+    ],
+    "acquisition_method": "web_fetch",
+    "runtime_method": "reference_only",
+    "status": "BOOKMARK",
+    "trigger_conditions": [
+      "designing blueprint/drafting visual metaphors or technical 3D diagrams"
+    ],
+    "avoid_conditions": [
+      "installing globally or creating a second conductor"
+    ],
+    "skip_conditions": [
+      "unrelated business apps"
+    ],
+    "policy_verdict": "BOOKMARK",
+    "rationale": "Architectural CAD/blueprint interactive lathe rendering study.",
+    "problem_solved": "Study drafting-table blueprint aesthetics and clean wireframe projection in WebGL",
+    "preferred_harness": [
+      "antigravity",
+      "codex",
+      "claude"
+    ],
+    "fallback": "orchestra built-in skills",
+    "auth": "NONE",
+    "free_capability": "Full open-source or free web reference",
+    "cost_class": "free",
+    "maintenance_status": "active",
+    "verification_status": "unverified",
+    "usage_evidence": "none recorded in this registry",
+    "lifecycle_stage": "discovered"
+  },
+  {
+    "id": "effortless",
+    "name": "HeyCubit Effortless",
+    "canonical_url": "https://github.com/HeyCubit/effortless",
+    "source_repository": "https://github.com/HeyCubit/effortless.git",
+    "documentation_url": "https://github.com/HeyCubit/effortless",
+    "license": "MIT",
+    "source_type": "github_repository",
+    "category": [
+      "developer_tools",
+      "ux",
+      "reference"
+    ],
+    "representation": "reference",
+    "routing_tags": [
+      "effortless",
+      "reasoning-budget",
+      "host-ux"
+    ],
+    "acquisition_method": "none",
+    "runtime_method": "reference_only",
+    "status": "BOOKMARK",
+    "trigger_conditions": [
+      "comparing dynamic effort selection UX for coding agents"
+    ],
+    "avoid_conditions": [
+      "installing globally or creating a second conductor"
+    ],
+    "skip_conditions": [
+      "modifying managed IDE binaries"
+    ],
+    "policy_verdict": "BOOKMARK (MIT)",
+    "rationale": "Prompt-level reasoning effort tuning and cache timer utilities for local coding CLIs; concept mirrored in Orchestra reasoning budgets.",
+    "problem_solved": "Adjust model reasoning budget per prompt complexity cleanly",
+    "preferred_harness": [
+      "antigravity",
+      "codex",
+      "claude"
+    ],
+    "fallback": "orchestra built-in skills",
+    "auth": "NONE",
+    "free_capability": "Full open-source or free web reference",
+    "cost_class": "free",
+    "maintenance_status": "active",
+    "verification_status": "unverified",
+    "usage_evidence": "none recorded in this registry",
+    "lifecycle_stage": "discovered"
+  },
+  {
+    "id": "paseo",
+    "name": "Paseo Agent Runner Reference",
+    "canonical_url": "https://github.com/getpaseo/paseo",
+    "source_repository": "https://github.com/getpaseo/paseo.git",
+    "documentation_url": "https://github.com/getpaseo/paseo",
+    "license": "MIT",
+    "source_type": "github_repository",
+    "category": [
+      "orchestration",
+      "reference"
+    ],
+    "representation": "reference",
+    "routing_tags": [
+      "paseo",
+      "multi-agent"
+    ],
+    "acquisition_method": "none",
+    "runtime_method": "reference_only",
+    "status": "BOOKMARK",
+    "trigger_conditions": [
+      "researching external agent runner UIs"
+    ],
+    "avoid_conditions": [
+      "installing globally or creating a second conductor"
+    ],
+    "skip_conditions": [
+      "running a second orchestrator alongside Orchestra"
+    ],
+    "policy_verdict": "BOOKMARK (MIT)",
+    "rationale": "Desktop/mobile coding agent runner bookmark; Orchestra internal/dispatch + internal/scheduler remain our single control plane.",
+    "problem_solved": "Inspect mobile/remote session notification patterns across local agents",
+    "preferred_harness": [
+      "antigravity",
+      "codex",
+      "claude"
+    ],
+    "fallback": "orchestra built-in skills",
+    "auth": "NONE",
+    "free_capability": "Full open-source or free web reference",
+    "cost_class": "free",
+    "maintenance_status": "active",
+    "verification_status": "unverified",
+    "usage_evidence": "none recorded in this registry",
+    "lifecycle_stage": "discovered"
+  },
+  {
+    "id": "google-research-repo",
+    "name": "Google Research Public Code",
+    "canonical_url": "https://github.com/google-research/google-research",
+    "source_repository": "https://github.com/google-research/google-research.git",
+    "documentation_url": "https://github.com/google-research/google-research",
+    "license": "Apache-2.0",
+    "source_type": "github_repository",
+    "category": [
+      "ml",
+      "research"
+    ],
+    "representation": "reference",
+    "routing_tags": [
+      "google-research",
+      "ml-baselines"
+    ],
+    "acquisition_method": "none",
+    "runtime_method": "reference_only",
+    "status": "REFERENCE",
+    "trigger_conditions": [
+      "reproducing or referencing a published Google Research paper under ow-ml-experiment"
+    ],
+    "avoid_conditions": [
+      "installing globally or creating a second conductor"
+    ],
+    "skip_conditions": [
+      "cloning the entire multi-gigabyte monorepo"
+    ],
+    "policy_verdict": "REFERENCE (Apache-2.0)",
+    "rationale": "Canonical reference archive of open-source Google Research implementations and benchmarks (never shallow-clone wholesale).",
+    "problem_solved": "Look up verified research baseline implementations per paper subfolder",
+    "preferred_harness": [
+      "antigravity",
+      "codex",
+      "claude"
+    ],
+    "fallback": "orchestra built-in skills",
+    "auth": "NONE",
+    "free_capability": "Full open-source or free web reference",
+    "cost_class": "free",
+    "maintenance_status": "active",
+    "verification_status": "unverified",
+    "usage_evidence": "none recorded in this registry",
+    "lifecycle_stage": "discovered"
+  },
+  {
+    "id": "crewai",
+    "name": "CrewAI Framework",
+    "canonical_url": "https://github.com/crewaiinc/crewai",
+    "source_repository": "https://github.com/crewaiinc/crewai.git",
+    "documentation_url": "https://docs.crewai.com/",
+    "license": "MIT",
+    "source_type": "github_repository",
+    "category": [
+      "orchestration",
+      "rejected"
+    ],
+    "representation": "quarantined_reference",
+    "routing_tags": [
+      "crewai",
+      "second-conductor"
+    ],
+    "acquisition_method": "none",
+    "runtime_method": "reference_only",
+    "status": "REJECTED",
+    "trigger_conditions": [
+      "operator asks whether CrewAI should orchestrate Orchestra workers"
+    ],
+    "avoid_conditions": [
+      "installing globally or creating a second conductor"
+    ],
+    "skip_conditions": [
+      "never install globally as coding conductor"
+    ],
+    "policy_verdict": "REJECTED (SECOND CONDUCTOR)",
+    "rationale": "External Python agent framework that conflicts with Orchestra single-conductor runtime, worker capsules, and design gates.",
+    "problem_solved": "Quarantined entry recording why CrewAI is not installed as Orchestra harness",
+    "preferred_harness": [
+      "antigravity",
+      "codex",
+      "claude"
+    ],
+    "fallback": "orchestra built-in skills",
+    "auth": "NONE",
+    "free_capability": "Full open-source or free web reference",
+    "cost_class": "free",
+    "maintenance_status": "active",
+    "verification_status": "unverified",
+    "usage_evidence": "none recorded in this registry",
+    "lifecycle_stage": "discovered"
+  },
+  {
+    "id": "mem0",
+    "name": "Mem0 Memory Layer",
+    "canonical_url": "https://github.com/mem0ai/mem0",
+    "source_repository": "https://github.com/mem0ai/mem0.git",
+    "documentation_url": "https://docs.mem0.ai/",
+    "license": "Apache-2.0",
+    "source_type": "github_repository",
+    "category": [
+      "memory",
+      "rejected"
+    ],
+    "representation": "quarantined_reference",
+    "routing_tags": [
+      "mem0",
+      "second-brain"
+    ],
+    "acquisition_method": "none",
+    "runtime_method": "reference_only",
+    "status": "REJECTED",
+    "trigger_conditions": [
+      "evaluating persistent agent memory vs Obsidian Brain"
+    ],
+    "avoid_conditions": [
+      "installing globally or creating a second conductor"
+    ],
+    "skip_conditions": [
+      "never install alongside Orchestra Brain; use project-scoped only inside third-party apps"
+    ],
+    "policy_verdict": "REJECTED (SECOND BRAIN)",
+    "rationale": "Vector-cloud agent memory store conflicts with Orchestra rule that the human-owned Obsidian Brain Markdown vault is the single durable memory.",
+    "problem_solved": "Quarantined entry recording why Mem0 stays off Orchestra agent memory",
+    "preferred_harness": [
+      "antigravity",
+      "codex",
+      "claude"
+    ],
+    "fallback": "orchestra built-in skills",
+    "auth": "NONE",
+    "free_capability": "Full open-source or free web reference",
+    "cost_class": "free",
+    "maintenance_status": "active",
+    "verification_status": "unverified",
+    "usage_evidence": "none recorded in this registry",
+    "lifecycle_stage": "discovered"
+  },
+  {
+    "id": "ruflo",
+    "name": "Ruflo Agent Orchestrator",
+    "canonical_url": "https://github.com/ruvnet/ruflo",
+    "source_repository": "https://github.com/ruvnet/ruflo.git",
+    "documentation_url": "https://github.com/ruvnet/ruflo",
+    "license": "MIT",
+    "source_type": "github_repository",
+    "category": [
+      "orchestration",
+      "rejected"
+    ],
+    "representation": "quarantined_reference",
+    "routing_tags": [
+      "ruflo",
+      "second-conductor"
+    ],
+    "acquisition_method": "none",
+    "runtime_method": "reference_only",
+    "status": "REJECTED",
+    "trigger_conditions": [
+      "operator compares external swarm runners against Orchestra Go scheduler"
+    ],
+    "avoid_conditions": [
+      "installing globally or creating a second conductor"
+    ],
+    "skip_conditions": [
+      "never run as a second conductor over Orchestra"
+    ],
+    "policy_verdict": "REJECTED (SECOND CONDUCTOR)",
+    "rationale": "External multi-agent orchestration framework that conflicts with Orchestra single control plane.",
+    "problem_solved": "Quarantined entry recording why Ruflo is not installed as Orchestra runtime",
+    "preferred_harness": [
+      "antigravity",
+      "codex",
+      "claude"
+    ],
+    "fallback": "orchestra built-in skills",
+    "auth": "NONE",
+    "free_capability": "Full open-source or free web reference",
+    "cost_class": "free",
+    "maintenance_status": "active",
+    "verification_status": "unverified",
+    "usage_evidence": "none recorded in this registry",
+    "lifecycle_stage": "discovered"
+  },
+  {
+    "id": "mirofish",
+    "name": "MiroFish Swarm Prediction Engine",
+    "canonical_url": "https://github.com/666ghj/MiroFish",
+    "source_repository": "https://github.com/666ghj/MiroFish.git",
+    "documentation_url": "https://github.com/666ghj/MiroFish",
+    "license": "MIT",
+    "source_type": "github_repository",
+    "category": [
+      "simulation",
+      "ai_research"
+    ],
+    "representation": "reference",
+    "routing_tags": [
+      "mirofish",
+      "swarm-simulation"
+    ],
+    "acquisition_method": "none",
+    "runtime_method": "reference_only",
+    "status": "BOOKMARK",
+    "trigger_conditions": [
+      "user builds a forecasting simulation project under ow-ml-experiment"
+    ],
+    "avoid_conditions": [
+      "installing globally or creating a second conductor"
+    ],
+    "skip_conditions": [
+      "orchestrating software builds"
+    ],
+    "policy_verdict": "BOOKMARK (NOT CODING CONDUCTOR)",
+    "rationale": "Experimental forecasting/simulation engine; useful as an isolated ML experiment subject, never as software-engineering conductor.",
+    "problem_solved": "Explore agent-based simulation experiments",
+    "preferred_harness": [
+      "antigravity",
+      "codex",
+      "claude"
+    ],
+    "fallback": "orchestra built-in skills",
+    "auth": "NONE",
+    "free_capability": "Full open-source or free web reference",
+    "cost_class": "free",
+    "maintenance_status": "active",
+    "verification_status": "unverified",
+    "usage_evidence": "none recorded in this registry",
+    "lifecycle_stage": "discovered"
+  },
+  {
+    "id": "multipath",
+    "name": "MultiPath Network Bonding App",
+    "canonical_url": "https://github.com/uditya-kumar/MultiPath",
+    "source_repository": "https://github.com/uditya-kumar/MultiPath.git",
+    "documentation_url": "https://github.com/uditya-kumar/MultiPath",
+    "license": "MIT",
+    "source_type": "desktop_application",
+    "category": [
+      "networking",
+      "utility"
+    ],
+    "representation": "desktop_app",
+    "routing_tags": [
+      "multipath",
+      "network-utility"
+    ],
+    "acquisition_method": "none",
+    "runtime_method": "reference_only",
+    "status": "REJECTED",
+    "trigger_conditions": [
+      "explicitly looking up Tauri multi-interface network tray app examples"
+    ],
+    "avoid_conditions": [
+      "installing globally or creating a second conductor"
+    ],
+    "skip_conditions": [
+      "never load into Orchestra agent routing"
+    ],
+    "policy_verdict": "REJECTED (OUT OF SCOPE)",
+    "rationale": "Desktop tray utility for Wi-Fi/Ethernet bonding; unrelated to agentic coding orchestration.",
+    "problem_solved": "Local multi-NIC bonding desktop utility (not part of Orchestra coding stack)",
+    "preferred_harness": [
+      "antigravity",
+      "codex",
+      "claude"
+    ],
+    "fallback": "orchestra built-in skills",
+    "auth": "NONE",
+    "free_capability": "Full open-source or free web reference",
+    "cost_class": "free",
+    "maintenance_status": "active",
+    "verification_status": "unverified",
+    "usage_evidence": "none recorded in this registry",
+    "lifecycle_stage": "discovered"
+  }
 ]

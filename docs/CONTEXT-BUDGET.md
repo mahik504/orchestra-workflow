@@ -5,9 +5,9 @@ Measured by `node runtime/tools/measure-context.mjs` on this tree.
 | What | Characters |
 | --- | ---: |
 | AGENTS.md | 2047 |
-| Routing rows as JSON | 4380 |
-| Skill descriptions, all canonical skills | 25614 |
-| Skill descriptions, ow-* only | 7303 |
+| Routing rows as JSON | 4785 |
+| Skill descriptions, all canonical skills | 26267 |
+| Skill descriptions, ow-* only | 6993 |
 | ow-* descriptions over 300 | 0 |
 
 The 4.2.0 tree had 78 canonical skills. This tree's count is in `registries/skills.json`. The slot cap of 80 is gone. The budget is the description length: 300 characters for an `ow-*` skill.
@@ -28,7 +28,7 @@ A STANDARD job that names the file stays at L0. The conductor fast path does not
 
 | Route | Skills | SKILL.md bytes |
 | --- | ---: | ---: |
-| Award-style site | 7 | 56621 |
+| Award-style site | 7 | 57115 |
 | Full-stack app | 4 | 18698 |
 | Mobile app | 5 | 39661 |
 

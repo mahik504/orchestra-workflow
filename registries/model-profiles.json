@@ -1,0 +1,106 @@
+{
+  "version": "1.0.0",
+  "default_profile": "subscription-first",
+  "max_concurrent_writers": 2,
+  "allow_paid_overage": false,
+  "executors": {
+    "antigravity": {
+      "host": "antigravity",
+      "dispatch_mode": "hybrid",
+      "binary": "agy",
+      "supports_readonly_sandbox": true,
+      "supports_worktrees": false,
+      "notes": "Supports -p/--print, --model, --effort, --mode plan|accept-edits, --output-format json, and acp when authenticated; falls back to manual handoff."
+    },
+    "codex": {
+      "host": "codex",
+      "dispatch_mode": "cli",
+      "binary": "codex",
+      "supports_readonly_sandbox": true,
+      "supports_worktrees": true,
+      "notes": "Uses codex exec --sandbox read-only|workspace-write via operator ChatGPT/Codex subscription."
+    },
+    "claude": {
+      "host": "claude",
+      "dispatch_mode": "cli",
+      "binary": "claude",
+      "supports_readonly_sandbox": true,
+      "supports_worktrees": true,
+      "notes": "Optional Claude Code CLI worktree & review executor."
+    },
+    "cursor": {
+      "host": "cursor",
+      "dispatch_mode": "manual",
+      "binary": "cursor",
+      "supports_readonly_sandbox": false,
+      "supports_worktrees": true,
+      "notes": "Interactive IDE conductor & composer surface."
+    },
+    "manual": {
+      "host": "manual",
+      "dispatch_mode": "manual",
+      "binary": "",
+      "supports_readonly_sandbox": true,
+      "supports_worktrees": false,
+      "notes": "Always available structured handoff packet fallback."
+    }
+  },
+  "routes": [
+    {
+      "model_class": "research-web",
+      "specializations": ["research-specialist"],
+      "preferred_executors": ["antigravity", "codex", "manual"],
+      "fallback_mode": "manual",
+      "readonly_required": true
+    },
+    {
+      "model_class": "frontend-design-high",
+      "specializations": ["creative-director", "frontend-engineer"],
+      "preferred_executors": ["antigravity", "cursor", "claude", "manual"],
+      "fallback_mode": "manual",
+      "readonly_required": false
+    },
+    {
+      "model_class": "reasoning-high",
+      "specializations": ["technical-architect"],
+      "preferred_executors": ["codex", "antigravity", "claude", "manual"],
+      "fallback_mode": "manual",
+      "readonly_required": true
+    },
+    {
+      "model_class": "coding-precise",
+      "specializations": ["frontend-engineer", "backend-engineer"],
+      "preferred_executors": ["antigravity", "codex", "claude", "cursor", "manual"],
+      "fallback_mode": "manual",
+      "readonly_required": false
+    },
+    {
+      "model_class": "coding-fast",
+      "specializations": ["rapid-executor"],
+      "preferred_executors": ["antigravity", "codex", "cursor", "manual"],
+      "fallback_mode": "manual",
+      "readonly_required": false
+    },
+    {
+      "model_class": "security-high",
+      "specializations": ["security-auditor", "engineering-auditor"],
+      "preferred_executors": ["codex", "claude", "manual"],
+      "fallback_mode": "manual",
+      "readonly_required": true
+    },
+    {
+      "model_class": "review",
+      "specializations": ["visual-qa", "engineering-auditor", "simplifier"],
+      "preferred_executors": ["codex", "antigravity", "claude", "manual"],
+      "fallback_mode": "manual",
+      "readonly_required": true
+    },
+    {
+      "model_class": "documentation",
+      "specializations": ["research-specialist"],
+      "preferred_executors": ["antigravity", "codex", "manual"],
+      "fallback_mode": "manual",
+      "readonly_required": false
+    }
+  ]
+}

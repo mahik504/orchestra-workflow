@@ -1,22 +1,33 @@
 ---
-stub: true
-stub_reason: Short pointer. See docs/audit/STUB-TRIAGE.md.
 name: ow-onboard
-description: Open a product repo onto Orchestra. Stamp adapters between markers, sync skills without deleting local edits, and write the project passport. Do not overwrite an unmarked AGENTS.md.
+description: Open a product repo onto Orchestra. Stamp marked adapters, sync canonical skills cleanly, add stack .gitignore, and initialize the project passport.
 ---
 
 # Onboard
 
-Use this when a repository should start using Orchestra.
+Safely wires any new or existing product repository into Orchestra without overwriting personal rules or global configurations.
 
-## Steps
+## Preconditions
 
-1. `kit/bootstrap.ps1` or `kit/bootstrap.sh` with the hosts the human named.
-2. Adapters land between `<!-- orchestra:start -->` and `<!-- orchestra:end -->`. An unmarked file is left alone.
-3. Skill sync is `runtime/tools/ow-sync.mjs`. Dry-run first. A local edit is a conflict, not a delete.
-4. Copy `templates/passport/project.json` to `.orchestra/project.json` and fill the name, the owner lane, and `owned_files`.
-5. Run `kit/orchestra-doctor.ps1`. Vault and heartbeat run only with `-Private`.
+- Target repository path is open and git-initialized (or approved to initialize).
+- Target host directories (`cursor`, `claude`, `antigravity`, `codex`, `agents`, `jcode`) are verified locally.
+
+## Procedure
+
+1. Detect stack (`Node/Next`, `Go`, `Python`, `Expo/Android`, `Swift/iOS`) and ensure stack-appropriate `.gitignore` entries exist so secrets, build artifacts, and `.orchestra/handoff/` scratch never leak.
+2. Run dry-run sync first (`node runtime/tools/ow-sync.mjs`) and inspect unmarked adapter files; stamp Orchestra contracts strictly between `<!-- orchestra:start -->` and `<!-- orchestra:end -->`.
+3. Verify host MCP parity (JSON hosts + Codex `config.toml`) via `kit/sync-mcp.ps1` without echoing API keys.
+4. Initialize `.orchestra/project.json` from `templates/passport/project.json` defining owner lane, writable `owned_files`, and test command.
+5. Run `kit/orchestra-doctor.ps1` (pass `-Private` when vault exists) and confirm zero unresolved conflicts.
+
+## Output
+
+Marked repo adapter, `.orchestra/project.json`, stack `.gitignore`, and doctor parity receipt.
+
+## Verify
+
+`node runtime/tools/ow-sync.mjs` shows `unchanged` and `orchestra doctor` passes on active hosts (`missing=0`).
 
 ## Skip
 
-Do not copy this method repo's skills into the product by hand. Do not prune user-installed skills. Do not commit MCP keys.
+Never run `npx skills add --all`, overwrite unmarked `AGENTS.md`, or copy `skills-local` proprietary files into public git repos.

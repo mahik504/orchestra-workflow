@@ -4,6 +4,8 @@ Use on a TypeScript or JavaScript repo when lint is not enough.
 
 ## Members
 
-- react-best-practices
+- `ow-typescript`
+- `react-best-practices`
+- `ow-review-panel`
 
-fallow is a shelf CLI. Compare its findings with the existing lint and typecheck. Do not add its MCP unless the CLI wins.
+Shelf CLIs/skills (`project_scoped_install` only): `fallow` (`npx fallow` for dead exports, circular deps, hotspots, and design-drift checks) and `coderabbitai/skills` when repo uses CodeRabbit reviews. Do not add an MCP unless the CLI check wins.

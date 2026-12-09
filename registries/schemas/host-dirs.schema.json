@@ -15,7 +15,8 @@
         "antigravity": { "$ref": "#/definitions/parts" },
         "agents": { "$ref": "#/definitions/parts" },
         "jcode": { "$ref": "#/definitions/parts" },
-        "codex": { "$ref": "#/definitions/parts" }
+        "codex": { "$ref": "#/definitions/parts" },
+        "claude-desktop": { "$ref": "#/definitions/parts" }
       }
     },
     "optional": {

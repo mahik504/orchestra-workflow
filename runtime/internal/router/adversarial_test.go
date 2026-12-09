@@ -342,7 +342,7 @@ func TestAdversarial_Router_NilCatalogAndGraphFallback(t *testing.T) {
 
 	// Manifest generation without panicking
 	manifest := planMixed.GenerateExecutionManifest()
-	if !strings.Contains(manifest, "Orchestra V3 Capability Execution Manifest") {
+	if !strings.Contains(manifest, "Orchestra Capability Execution Manifest") {
 		t.Errorf("Failed to generate valid execution manifest in fallback mode")
 	}
 }

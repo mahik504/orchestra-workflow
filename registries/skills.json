@@ -652,6 +652,27 @@
       "invocation": "model"
     },
     {
+      "id": "json-canvas",
+      "rename_to": "",
+      "owner": "upstream",
+      "tier": "vendored",
+      "source": "vendored",
+      "license": "MIT",
+      "license_file": "LICENSE",
+      "hosts": [
+        "cursor",
+        "claude",
+        "antigravity",
+        "codex",
+        "jcode",
+        "agents"
+      ],
+      "description_chars": 225,
+      "triggers": "Create and edit JSON Canvas files (.canvas) with nodes, edges, groups, and connections. Use when working with .canvas files, creating visual canvases, mind maps, flowcharts, or when the user mentions Canvas files in Obsidian.",
+      "context_chars": 9001,
+      "invocation": "model"
+    },
+    {
       "id": "mcp-builder",
       "rename_to": "",
       "owner": "upstream",
@@ -670,6 +691,48 @@
       "description_chars": 277,
       "triggers": "Guide for creating high-quality MCP (Model Context Protocol) servers that enable LLMs to interact with external services through well-designed tools. Use when building MCP servers to integrate external APIs or services, whether in Python (FastMCP) or Node/TypeScript (MCP SDK).",
       "context_chars": 11381,
+      "invocation": "model"
+    },
+    {
+      "id": "obsidian-bases",
+      "rename_to": "",
+      "owner": "upstream",
+      "tier": "vendored",
+      "source": "vendored",
+      "license": "MIT",
+      "license_file": "LICENSE",
+      "hosts": [
+        "cursor",
+        "claude",
+        "antigravity",
+        "codex",
+        "jcode",
+        "agents"
+      ],
+      "description_chars": 271,
+      "triggers": "Create and edit Obsidian Bases (.base files) with views, filters, formulas, and summaries. Use when working with .base files, creating database-like views of notes, or when the user mentions Bases, table views, card views, kanban boards, filters, or formulas in Obsidian.",
+      "context_chars": 17722,
+      "invocation": "model"
+    },
+    {
+      "id": "obsidian-cli",
+      "rename_to": "",
+      "owner": "upstream",
+      "tier": "vendored",
+      "source": "vendored",
+      "license": "MIT",
+      "license_file": "LICENSE",
+      "hosts": [
+        "cursor",
+        "claude",
+        "antigravity",
+        "codex",
+        "jcode",
+        "agents"
+      ],
+      "description_chars": 467,
+      "triggers": "Interact with Obsidian vaults using the Obsidian CLI to read, create, search, and manage notes, tasks, properties, and more. Also supports plugin and theme development with commands to reload plugins, run JavaScript, capture errors, take screenshots, and inspect the DOM. Use when the user asks to in",
+      "context_chars": 6553,
       "invocation": "model"
     },
     {
@@ -711,7 +774,7 @@
       ],
       "description_chars": 137,
       "triggers": "Build one React Three Fiber scene with a still fallback and a frame budget. Use for 3D, shaders, or WebGL. Skip for ordinary page layout.",
-      "context_chars": 2673,
+      "context_chars": 3227,
       "invocation": "model"
     },
     {
@@ -774,7 +837,7 @@
       ],
       "description_chars": 131,
       "triggers": "Shape a SaaS or API before code. Routes, auth, schema, migrations, errors, and logs. Use for a backend or API. Skip the design lab.",
-      "context_chars": 3179,
+      "context_chars": 3547,
       "invocation": "model"
     },
     {
@@ -793,9 +856,9 @@
         "jcode",
         "agents"
       ],
-      "description_chars": 192,
-      "triggers": "Compare Orchestra to a raw agent on a fixture. Same model, three trials, Layer A when the page is visual. Record the numbers you measured. Leave the claim disabled when the run did not happen.",
-      "context_chars": 1134,
+      "description_chars": 158,
+      "triggers": "Compare Orchestra to a raw agent on a fixture. Same model, three trials, Layer A when visual. Record measured numbers only; claims stay disabled without data.",
+      "context_chars": 1504,
       "invocation": "model"
     },
     {
@@ -814,9 +877,9 @@
         "jcode",
         "agents"
       ],
-      "description_chars": 160,
-      "triggers": "Pressure-test one idea before anyone builds it. Name the user, the job, the constraint, and the reason not to build it. File a note. Do not start four products.",
-      "context_chars": 1013,
+      "description_chars": 151,
+      "triggers": "Pressure-test one idea before building. Name the user, job, constraint, and strongest reason not to build it. File one note; never spawn four products.",
+      "context_chars": 1438,
       "invocation": "model"
     },
     {
@@ -858,7 +921,7 @@
       ],
       "description_chars": 129,
       "triggers": "Tailor a CV or a role brief from notes the operator already has. The operator submits. No job-board scraping and no applications.",
-      "context_chars": 746,
+      "context_chars": 1179,
       "invocation": "model"
     },
     {
@@ -877,9 +940,9 @@
         "jcode",
         "agents"
       ],
-      "description_chars": 162,
-      "triggers": "Teach the next step of a workflow the operator is already in. One concept, one command, one check. No course, no quiz, no extra tools installed to explain a tool.",
-      "context_chars": 897,
+      "description_chars": 131,
+      "triggers": "Teach the next step of an active workflow. One concept, one command, one check. No course dumps, no quizzes, and no extra installs.",
+      "context_chars": 1011,
       "invocation": "model"
     },
     {
@@ -898,9 +961,9 @@
         "jcode",
         "agents"
       ],
-      "description_chars": 186,
-      "triggers": "Find an existing component before building one. Search the product, then shadcn, Magic UI, and React Bits. Adapt the pattern. Do not add a second component kit or leave an always-on MCP.",
-      "context_chars": 1174,
+      "description_chars": 146,
+      "triggers": "Find an existing component before building one. Search the product, then shadcn, Magic UI, React Bits, or cataloged UI kits. Adapt tokens cleanly.",
+      "context_chars": 1564,
       "invocation": "model"
     },
     {
@@ -920,8 +983,8 @@
         "agents"
       ],
       "description_chars": 182,
-      "triggers": "Orchestra 5.5.0 control plane. Classify the task, print the receipt, hold the design gate, verify on the running app, and review twice. Stand down when the human says skip orchestra.",
-      "context_chars": 1390,
+      "triggers": "Orchestra 5.5.1 control plane. Classify the task, print the receipt, hold the design gate, verify on the running app, and review twice. Stand down when the human says skip orchestra.",
+      "context_chars": 1905,
       "invocation": "model"
     },
     {
@@ -940,9 +1003,9 @@
         "jcode",
         "agents"
       ],
-      "description_chars": 182,
-      "triggers": "Ship the app the product already builds. Pick the host from the project note, run its preview, then production. No new platform, no invented URL, no global CLI login from this skill.",
-      "context_chars": 1188,
+      "description_chars": 143,
+      "triggers": "Ship an already-built app cleanly. Pick the host from project notes, run preview verification first, then production. Secrets stay in host env.",
+      "context_chars": 1488,
       "invocation": "model"
     },
     {
@@ -963,7 +1026,7 @@
       ],
       "description_chars": 198,
       "triggers": "Choose type, color, layout, and motion before taste-design writes DESIGN.md. One direction, named references, and a short rationale. Feeds taste-design. Does not replace it and does not copy a site.",
-      "context_chars": 1438,
+      "context_chars": 1805,
       "invocation": "model"
     },
     {
@@ -984,7 +1047,7 @@
       ],
       "description_chars": 170,
       "triggers": "Grounded Mermaid architecture diagrams from the real repo. Use for README and docs. Not a second orchestration system. Prefer a small diagram bundle, not one giant chart.",
-      "context_chars": 1019,
+      "context_chars": 1559,
       "invocation": "model"
     },
     {
@@ -1005,7 +1068,7 @@
       ],
       "description_chars": 183,
       "triggers": "College/product slides, reports, and papers. Use when the user needs a PPTX, PDF report, README, or academic paper. Not for app UI. Prefer markdown then export. Do not fake citations.",
-      "context_chars": 1487,
+      "context_chars": 1988,
       "invocation": "model"
     },
     {
@@ -1045,9 +1108,9 @@
         "jcode",
         "agents"
       ],
-      "description_chars": 126,
-      "triggers": "Start of a job, with ow-forge. One next action, no repeated questions, no thinner engineering. Not a substitute for the brief.",
-      "context_chars": 873,
+      "description_chars": 133,
+      "triggers": "Start of a job alongside ow-forge. Restates one clear objective, preserves technical invariants, avoids re-asking answered questions.",
+      "context_chars": 1130,
       "invocation": "model"
     },
     {
@@ -1068,7 +1131,7 @@
       ],
       "description_chars": 138,
       "triggers": "Turn a plain request into a short brief before any other skill runs. Use at the start of a job. Do not rewrite the user's words in secret.",
-      "context_chars": 1517,
+      "context_chars": 2321,
       "invocation": "model"
     },
     {
@@ -1087,9 +1150,9 @@
         "jcode",
         "agents"
       ],
-      "description_chars": 172,
-      "triggers": "Independent review of a completed phase from a clean context. Ask what is wrong that the builder cannot see. Load only on the ow-fresh-review route. Not a second conductor.",
-      "context_chars": 1013,
+      "description_chars": 118,
+      "triggers": "Independent review of a completed milestone from a clean context. Hunts blind spots in read-only mode before shipping.",
+      "context_chars": 1504,
       "invocation": "model"
     },
     {
@@ -1110,7 +1173,7 @@
       ],
       "description_chars": 129,
       "triggers": "Representative desktop and mobile stills. PASS/FAIL only. Load only on the ow-golden-still route. Does not implement the product.",
-      "context_chars": 1006,
+      "context_chars": 1500,
       "invocation": "model"
     },
     {
@@ -1131,7 +1194,7 @@
       ],
       "description_chars": 123,
       "triggers": "Positioning, a page title, and on-page copy for a product that is shipping. humanizer edits the voice. No invented metrics.",
-      "context_chars": 821,
+      "context_chars": 1299,
       "invocation": "model"
     },
     {
@@ -1152,7 +1215,7 @@
       ],
       "description_chars": 128,
       "triggers": "Scan local MCP configs and record a baseline of tool names. Snyk runs only when SNYK_TOKEN is already set. Do not print secrets.",
-      "context_chars": 1132,
+      "context_chars": 1393,
       "invocation": "model"
     },
     {
@@ -1173,7 +1236,7 @@
       ],
       "description_chars": 127,
       "triggers": "Run or report a model experiment with an honest eval. Use for training, fine-tuning, or a dataset gate. Do not invent accuracy.",
-      "context_chars": 719,
+      "context_chars": 1166,
       "invocation": "model"
     },
     {
@@ -1192,9 +1255,9 @@
         "jcode",
         "agents"
       ],
-      "description_chars": 185,
-      "triggers": "Decide whether something should move, which runtime owns it, and how it respects reduced motion. GSAP owns scroll. Cursor, transitions, and exits get durations. One runtime per surface.",
-      "context_chars": 1527,
+      "description_chars": 152,
+      "triggers": "Decide whether something should move, which runtime owns it, and reduced-motion fallbacks. One motion runtime per surface; measure 60fps on running app.",
+      "context_chars": 1625,
       "invocation": "model"
     },
     {
@@ -1215,7 +1278,7 @@
       ],
       "description_chars": 168,
       "triggers": "Error tracking, traces, and dependency or image scans inside a product repo that is actually deployed. Not a global Sentry install. Not a scan of a site you do not own.",
-      "context_chars": 1200,
+      "context_chars": 1717,
       "invocation": "model"
     },
     {
@@ -1234,9 +1297,9 @@
         "jcode",
         "agents"
       ],
-      "description_chars": 181,
-      "triggers": "Open a product repo onto Orchestra. Stamp adapters between markers, sync skills without deleting local edits, and write the project passport. Do not overwrite an unmarked AGENTS.md.",
-      "context_chars": 1004,
+      "description_chars": 148,
+      "triggers": "Open a product repo onto Orchestra. Stamp marked adapters, sync canonical skills cleanly, add stack .gitignore, and initialize the project passport.",
+      "context_chars": 1690,
       "invocation": "model"
     },
     {
@@ -1257,7 +1320,7 @@
       ],
       "description_chars": 137,
       "triggers": "Slide story, hierarchy, type, speaker notes, and slide QA. Use with ow-docs for a deck. Host pptx builds the file. Not a purple template.",
-      "context_chars": 1248,
+      "context_chars": 1719,
       "invocation": "model"
     },
     {
@@ -1299,7 +1362,7 @@
       ],
       "description_chars": 194,
       "triggers": "Named live site or screenshot recreation. Measure composition, separate mechanism from identity, write REFERENCE_BENCHMARK.md. Load only on the ow-reference-forensics route. Not a clone factory.",
-      "context_chars": 2292,
+      "context_chars": 2981,
       "invocation": "model"
     },
     {
@@ -1320,7 +1383,7 @@
       ],
       "description_chars": 128,
       "triggers": "Dated public research with a citation. Use when the question depends on what people said recently. No scraping, posting, or DMs.",
-      "context_chars": 1077,
+      "context_chars": 1419,
       "invocation": "model"
     },
     {
@@ -1341,7 +1404,7 @@
       ],
       "description_chars": 132,
       "triggers": "Draft or polish a research paper with real citations. Use for IEEE, LaTeX, or a professor manuscript. Do not invent metrics or DOIs.",
-      "context_chars": 1038,
+      "context_chars": 1484,
       "invocation": "model"
     },
     {
@@ -1360,9 +1423,9 @@
         "jcode",
         "agents"
       ],
-      "description_chars": 125,
-      "triggers": "Look up one to three resources for the current job. Use when the user names a tool, a style, or asks what we have for a task.",
-      "context_chars": 1307,
+      "description_chars": 152,
+      "triggers": "Look up one to three vetted resources for a task from registries/resources.json. Verify license and maintenance before recommending; never bulk-install.",
+      "context_chars": 1511,
       "invocation": "model"
     },
     {
@@ -1383,7 +1446,7 @@
       ],
       "description_chars": 162,
       "triggers": "Run two reviews in order. Correctness first, from a clean context. Simplify second, on the diff only. Findings need a file and a failure. No score, no style nits.",
-      "context_chars": 952,
+      "context_chars": 1340,
       "invocation": "model"
     },
     {
@@ -1446,7 +1509,7 @@
       ],
       "description_chars": 95,
       "triggers": "End of a showable project. Remind git push and a real post. Public repos get real commits only.",
-      "context_chars": 1227,
+      "context_chars": 1683,
       "invocation": "model"
     },
     {
@@ -1467,7 +1530,7 @@
       ],
       "description_chars": 206,
       "triggers": "Defensive security and CI/CD baseline for the user's own apps. Use when adding auth, APIs, env vars, GitHub Actions, deploy, or when they ask to harden, scan, or ship. Not for attacking third-party systems.",
-      "context_chars": 2817,
+      "context_chars": 3812,
       "invocation": "model"
     },
     {
@@ -1486,9 +1549,9 @@
         "jcode",
         "agents"
       ],
-      "description_chars": 177,
-      "triggers": "Record a walkthrough and capture ship assets after human approval, production readiness, and a green ledger. Load only on the ow-showcase route. Never influences implementation.",
-      "context_chars": 790,
+      "description_chars": 154,
+      "triggers": "Record walkthrough and launch assets strictly after human approval, production readiness, and a green verification ledger. Never shapes UI implementation.",
+      "context_chars": 1456,
       "invocation": "model"
     },
     {
@@ -1528,9 +1591,9 @@
         "jcode",
         "agents"
       ],
-      "description_chars": 246,
-      "triggers": "Decide whether a task needs a new skill. Check skills/ first, then skills.sh and GitHub. Recommend use-existing, install-upstream, write ow-*, or install because the human insisted. Record that install. Do not run a global skills add on your own.",
-      "context_chars": 1687,
+      "description_chars": 163,
+      "triggers": "Decide whether a task needs a new skill. Search skills/ and registries first, check SPDX license and safety, and recommend use-existing, install-upstream, or ow-*.",
+      "context_chars": 1568,
       "invocation": "model"
     },
     {
@@ -1549,9 +1612,9 @@
         "jcode",
         "agents"
       ],
-      "description_chars": 128,
-      "triggers": "Admission audit for a new third-party skill. Use before promoting an internet skill into Orchestra. Not a per-turn coding skill.",
-      "context_chars": 757,
+      "description_chars": 154,
+      "triggers": "Admission security audit for third-party skills and MCPs before vendoring or running. Detects injection, exfiltration, secret harvest, and tool poisoning.",
+      "context_chars": 1705,
       "invocation": "model"
     },
     {
@@ -1570,9 +1633,9 @@
         "jcode",
         "agents"
       ],
-      "description_chars": 149,
-      "triggers": "Checklist for shipping a mobile or desktop app to a store. Use for Play, the App Store, or a Microsoft Store package. Do not claim the app is listed.",
-      "context_chars": 697,
+      "description_chars": 158,
+      "triggers": "Store submission checklist for Google Play, Apple App Store, and Microsoft Store packages. Verifies signing, manifests, assets, and review compliance cleanly.",
+      "context_chars": 1737,
       "invocation": "model"
     },
     {
@@ -1593,7 +1656,7 @@
       ],
       "description_chars": 146,
       "triggers": "TypeScript boundaries and checks before an edit. Use when the repo is TypeScript and the job is not only a React waterfall. Not a visual redesign.",
-      "context_chars": 938,
+      "context_chars": 1677,
       "invocation": "model"
     },
     {
@@ -1635,7 +1698,7 @@
       ],
       "description_chars": 147,
       "triggers": "Maintain the private Orchestra workspace and its memory. Jump one note. Lasting files only. Record real outcomes, never synthetic ones. No secrets.",
-      "context_chars": 3764,
+      "context_chars": 4717,
       "invocation": "model"
     },
     {
@@ -1656,7 +1719,7 @@
       ],
       "description_chars": 157,
       "triggers": "A rendered mp4 in the product repo that needs one. HyperFrames is the verified tool. Does not load GSAP. Does not install a video suite into the method repo.",
-      "context_chars": 869,
+      "context_chars": 1716,
       "invocation": "model"
     },
     {
@@ -1677,7 +1740,7 @@
       ],
       "description_chars": 134,
       "triggers": "Run a multi-session job as phases in worktrees. The chat stays the conductor. A failed verify writes a fix note and a reflection line.",
-      "context_chars": 1024,
+      "context_chars": 1402,
       "invocation": "model"
     },
     {

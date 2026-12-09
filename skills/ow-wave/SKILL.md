@@ -14,10 +14,10 @@ For work that does not fit one session. The conductor does not hand the plan to 
 
 ## Procedure
 
-1. Write `.orchestra/STATE.md`, `.orchestra/ROADMAP.md`, and `.orchestra/phases/NN-PLAN.md`.
-2. Run one ticket in a fresh worktree. The worker sees that phase file, not the whole chat.
-3. Verify the phase. On failure, write `NN-FIX.md` and append one line to `.orchestra/reflections.jsonl`.
-4. The conductor integrates. Do not open a second plan.
+1. Write `.orchestra/STATE.md`, `.orchestra/ROADMAP.md`, and `.orchestra/phases/NN-PLAN.md` (`tasks.json` DAG if multi-host).
+2. Run each ticket via bounded **Ralph iteration** in a clean worktree/fresh context (`using-git-worktrees`; max `2` concurrent write workers, `orchestra executors` checks live CLI hosts `agy` / `codex`).
+3. Run deterministic backpressure verify (`build`, `test`, `tsc`/`fallow`, `playwright`) after each iteration; on failure log `NN-FIX.md`, feed failure output to next attempt up to `retry_budget`, and append one line to `.orchestra/reflections.jsonl`.
+4. Integrate approved diffs via the single conductor and trigger `ow-vault` distillation after green verification. Do not open a second plan.
 
 ## Output
 

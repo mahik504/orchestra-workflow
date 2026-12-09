@@ -1,5 +1,9 @@
 # Changelog
 
+## [5.5.1]
+
+The pin in `VERSION` is 5.5.1. Hardened `runtime/internal/mission` with `TaskID`/`WorkerID`, orthogonal `Specialization`, separate readable/writable file scopes, strict read-only `RoleJudge` boundaries, same-mission worker ownership conflict checks, and atomic file state persistence. Added `registries/model-profiles.json`, `runtime/internal/dispatch` (`CodexExecutor`, `AntigravityExecutor`, `ManualExecutor`), `runtime/internal/scheduler` (DAG dependencies, `max_concurrent_writers: 2`, human gates, bounded retries), and `orchestra executors`. Added Codex hook (`--host codex`) and TOML MCP parity alongside Claude Desktop, Cursor, and Antigravity sync. Vendored MIT `obsidian-cli`, `obsidian-bases`, and `json-canvas`, removed all 14 `ow-*` stubs, expanded `registries/resources.json` to 290 entries (`54` verified, `236` unverified) with generated `docs/RESOURCES_INDEX.md`, added `workspace-template/WIKI/` (Karpathy-style wiki + templates + `.gitignore` presets), and updated CI/test baselines (`28` Go packages passing, `6` opt-in live-host tests skipped; paired benchmark eval disabled).
+
 ## [5.5.0]
 
 The pin in `VERSION` is 5.5.0. The 5.0.0 tag stays on `24ad53c`. A miss scores confidence 0. Doctor and verify print NOT_RUN when the check did not run. Memory rows store a sha256, and `orchestra memory scrub` rewrites an older raw task field. Codex is a default host. The Antigravity CLI skill directory is opt-in. Browser regression loads `ow-qa`. Browserize and author stay commands. Thirty unspecified licenses were named from the file or the upstream repository. The Go suite after these edits was 795 passed in 26 packages. Route agreement reported 47 routed and 11 off the graph. The paired eval was not run. The claim stays none.

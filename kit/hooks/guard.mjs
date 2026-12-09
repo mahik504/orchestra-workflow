@@ -6,7 +6,19 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-const id = process.argv[2] || 'shell';
+const rawArgs = process.argv.slice(2);
+let id = 'shell';
+let hostMode = 'default';
+for (let i = 0; i < rawArgs.length; i++) {
+  if (rawArgs[i] === '--host') {
+    hostMode = rawArgs[++i] || 'default';
+  } else if (!rawArgs[i].startsWith('-') && id === 'shell' && rawArgs[i] !== rawArgs[0]) {
+    id = rawArgs[i];
+  } else if (i === 0 && !rawArgs[i].startsWith('-')) {
+    id = rawArgs[i];
+  }
+}
+const isCodex = hostMode === 'codex';
 const profile = process.env.ORCHESTRA_HOOK_PROFILE || 'standard';
 const disabled = new Set(
   (process.env.ORCHESTRA_DISABLED_HOOKS || '').split(',').map((s) => s.trim()).filter(Boolean),
@@ -24,6 +36,27 @@ function allow() {
 function decide(permission, message) {
   if (profile === 'minimal' && permission === 'ask') permission = 'allow';
   if (profile === 'strict' && permission === 'ask') permission = 'deny';
+  if (isCodex && (permission === 'deny' || permission === 'ask')) {
+    if (permission === 'deny') {
+      process.stderr.write(`${message}\n`);
+      emit({
+        permission,
+        hookSpecificOutput: {
+          hookEventName: 'PreToolUse',
+          permissionDecision: 'deny',
+          permissionDecisionReason: message,
+        },
+      }, 2);
+    }
+    emit({
+      permission,
+      hookSpecificOutput: {
+        hookEventName: 'PreToolUse',
+        permissionDecision: 'ask',
+        permissionDecisionReason: message,
+      },
+    });
+  }
   emit({
     permission,
     user_message: message,

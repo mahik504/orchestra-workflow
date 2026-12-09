@@ -46,4 +46,7 @@ Name the skills, MCPs, plugins, and libraries this task loads. Omit that line wh
 | UI assembly | ow-ui-assembly | a second motion stack; loading every component kit | <!-- single -->
 | Waves | ow-wave | a one-file fix; a second conductor | <!-- multi -->
 | MCP audit | ow-mcp-audit | uploading tool descriptions without a token | <!-- tiny -->
+| Obsidian vault | ow-vault, obsidian-cli, obsidian-markdown | external cloud memory layers like Mem0; unrequested canvas dumps |
+| Bases and Canvas | obsidian-bases, json-canvas | plain prose Markdown notes; README Mermaid diagrams |
+| Codebase health | ow-typescript, ow-review-panel | a visual redesign; installing global linters |
 <!-- routing:end -->

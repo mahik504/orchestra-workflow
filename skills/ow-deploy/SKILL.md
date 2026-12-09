@@ -1,24 +1,34 @@
 ---
-stub: true
-stub_reason: Short pointer. See docs/audit/STUB-TRIAGE.md.
 name: ow-deploy
-description: Ship the app the product already builds. Pick the host from the project note, run its preview, then production. No new platform, no invented URL, no global CLI login from this skill.
+description: Ship an already-built app cleanly. Pick the host from project notes, run preview verification first, then production. Secrets stay in host env.
 ---
 
 # Deploy
 
-Use this with `ow-ship-safe` when the task is to put a build where people can open it.
+Pair with `ow-ship-safe` before exposing any build publicly. Never add unapproved hosting platforms or leak secrets into git.
 
-`vercel-labs/agent-skills` has deploy notes and no SPDX license on the GitHub API, so this file is original. It does not copy that repo.
+## Preconditions
 
-## Steps
+- Build, typecheck, tests, and Playwright/`ow-qa` checks pass locally on clean code.
+- Target host (Vercel, Cloudflare Workers/Pages, Expo EAS, or VPS) is confirmed in the project brief or `.orchestra/project.json`.
 
-1. Read the project note for the host (Vercel, Cloudflare, a VPS, Expo). If it names one, use that.
-2. Confirm the build command and the output directory from the repo, not from memory.
-3. Preview first. Production only after the preview URL loads and the human says to promote it.
-4. Secrets stay in the host's env UI. Do not write them into the repo or the vault.
-5. Record the real URL in the ship note. If the deploy did not happen, say so.
+## Procedure
+
+1. Read the project's exact build command, output folder, and required environment variables from repo config.
+2. Run pre-deploy safety scan (`ow-ship-safe` + secret check on tracked diffs).
+3. Trigger a **preview** deployment first using the verified host CLI or GitHub Action without mutating secrets in git.
+4. Smoke-test the preview URL (`HTTP 200`, console errors `0`, critical routes/auth checks).
+5. Promote to production only after preview verification passes and the human confirms release.
+6. Log the real deployed URL and timestamp in the project release note or Obsidian Vault.
+
+## Output
+
+Preview/production URLs, exit status of pre-flight build/security checks, and confirmation that secrets stay host-side.
+
+## Verify
+
+Live URL inspected (`NOT_RUN` if network/CLI blocked); zero invented live URLs.
 
 ## Skip
 
-Do not add a second host to "be safe." Do not install a global CLI with a token flag. Do not scan a third-party URL. Observability stays `ow-observability`, and it is not a global Sentry install.
+Skip deploying broken builds, skipping preview verification, or writing tokens into `.env`/git.

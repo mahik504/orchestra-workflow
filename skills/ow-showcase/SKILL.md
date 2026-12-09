@@ -1,24 +1,32 @@
 ---
-stub: true
-stub_reason: Short pointer. See docs/audit/STUB-TRIAGE.md.
 name: ow-showcase
-description: Record a walkthrough and capture ship assets after human approval, production readiness, and a green ledger. Load only on the ow-showcase route. Never influences implementation.
+description: Record walkthrough and launch assets strictly after human approval, production readiness, and a green verification ledger. Never shapes UI implementation.
 ---
 
 # Final showcase
 
-Job-loaded. **Skip unless** all of: human-approved, production-ready, verification ledger green.
+Post-ship presentation generator only. Produces walkthrough videos, cropped viewport stills, or release media without altering product behavior or styles.
+
+## Preconditions
+
+- Human confirmed production readiness and visual sign-off on the running app.
+- Build, tests, accessibility (`axe`), and verification ledger (`ow-qa`) are 100% green.
+
+## Procedure
+
+1. Select lightweight capture mode (`Playwright` multi-viewport stills, code-rendered demo via `ow-video` / `onetake` / `lemo-opuscar`, or project-scoped `brag` / `reelfolio` reel).
+2. Capture clean light/dark, desktop (`1440px`), tablet, and mobile (`390px`) walkthrough sequences from real running URLs.
+3. Add voiceover or UI SFX captions strictly when requested (`VoiceStudio` or explicit narration track), verified against real build output.
+4. Save ship assets under `dist/showcase/` or the project showcase folder without touching product `src/`.
+
+## Output
+
+Verified screenshots, video MP4/WebM paths, and concise launch asset manifest.
+
+## Verify
+
+All output media files exist on disk, `git diff src/` is empty, and all metrics/captions match real measured behavior.
 
 ## Skip
 
-- Design Lab or golden stills unpaid
-- Implementation in progress
-- Ledger not green
-- Human has not approved production readiness
-- The request is to change product behaviour or visuals
-
-## Produce
-
-Walkthrough recording, showcase stills, README or social assets. Brag (if present) is project-only on this route.
-
-Never use a demo video to decide how the product should look.
+Skip during active development or whenever visual QA / verification ledger has unresolved failures.

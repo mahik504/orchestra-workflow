@@ -1,0 +1,45 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "OrchestraModelProfiles",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "default_profile", "max_concurrent_writers", "allow_paid_overage", "routes", "executors"],
+  "properties": {
+    "version": { "type": "string", "minLength": 1 },
+    "default_profile": { "type": "string", "minLength": 1 },
+    "max_concurrent_writers": { "type": "integer", "minimum": 1, "maximum": 8 },
+    "allow_paid_overage": { "type": "boolean" },
+    "executors": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["host", "dispatch_mode", "binary", "supports_readonly_sandbox"],
+        "properties": {
+          "host": { "type": "string", "minLength": 1 },
+          "dispatch_mode": { "type": "string", "enum": ["cli", "hybrid", "manual"] },
+          "binary": { "type": "string" },
+          "supports_readonly_sandbox": { "type": "boolean" },
+          "supports_worktrees": { "type": "boolean" },
+          "notes": { "type": "string" }
+        }
+      }
+    },
+    "routes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["model_class", "preferred_executors", "fallback_mode", "readonly_required"],
+        "properties": {
+          "model_class": { "type": "string", "minLength": 1 },
+          "specializations": { "type": "array", "items": { "type": "string" } },
+          "preferred_executors": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+          "fallback_mode": { "type": "string", "enum": ["manual", "host-default"] },
+          "readonly_required": { "type": "boolean" }
+        }
+      }
+    }
+  }
+}

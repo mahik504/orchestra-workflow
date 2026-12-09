@@ -1,26 +1,31 @@
 ---
-stub: true
-stub_reason: Short pointer. See docs/audit/STUB-TRIAGE.md.
 name: ow-brainstorm
-description: Pressure-test one idea before anyone builds it. Name the user, the job, the constraint, and the reason not to build it. File a note. Do not start four products.
+description: Pressure-test one idea before building. Name the user, job, constraint, and strongest reason not to build it. File one note; never spawn four products.
 ---
 
 # Brainstorm
 
-Use this when the human brings a product idea and has not asked for code yet. `grilling` still asks the hard questions. This skill writes the outcome down.
+Use this when the user proposes a new product or feature idea without requesting immediate implementation. Pairs with `grilling` to resolve ambiguities before `ow-forge` locks a build.
 
-## Write
+## Preconditions
 
-| Line | Content |
-| --- | --- |
-| User | Who has the problem |
-| Job | What they are trying to finish |
-| Constraint | Time, platform, or a thing that must not change |
-| Why not | The honest reason this might be a bad build |
-| Next | One next action, or "do not build" |
+- User presented an unshaped idea or asks whether an idea is worth building.
 
-One idea per pass. A second idea goes in the parking line, not a second repository.
+## Procedure
 
-## Where it lives
+1. Run targeted `grilling` questions on ambiguous users, monetization, technical bottlenecks, and existing alternatives (`find-skills` / OSS check).
+2. Search workspace vault or public repos first so existing code is reused instead of rebuilt from scratch.
+3. Distill one structured evaluation table covering **User**, **Job**, **Hard Constraint**, **Why Not Build**, and **Single Next Action** (`build-prototype`, `park`, or `drop`).
+4. On approval, file `projects/<slug>/idea.md` in the private Obsidian vault without placing private product data in the public method repo.
 
-A product idea that should last goes in the vault under `projects/<slug>/idea.md`. Do not paste the vault path into the public repo. Do not start the Design Lab from a brainstorm.
+## Output
+
+Crisp decision summary + `projects/<slug>/idea.md` (when approved).
+
+## Verify
+
+Idea has explicit acceptance criteria or an explicit kill/park reason; zero production files written prematurely.
+
+## Skip
+
+Skip when the specification is already locked or the user wants a small fix on existing code. Do not launch the Design Lab during brainstorm.

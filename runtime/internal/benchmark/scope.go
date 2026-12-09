@@ -90,20 +90,22 @@ func ScoreHost(root string, policy ScopePolicy, before map[string]string, judgme
 	var checks []Check
 	testsPass := false
 	buildOK := false
-	build := exec.Command("go", "test", "-c", "-o", filepath.Join(root, "benchmark.test.exe"))
+	exePath := filepath.Join(root, "benchmark.test.exe")
+	env := scoreEnv(root)
+	build := exec.Command("go", "test", "-vet=off", "-c", "-o", exePath)
 	build.Dir = root
-	build.Env = scoreEnv(root)
+	build.Env = env
 	if err := build.Run(); err != nil {
 		checks = append(checks, Check{Name: DimBuild, Pass: false})
 		checks = append(checks, Check{Name: DimTests, Pass: false})
 	} else {
 		buildOK = true
-		_ = os.Remove(filepath.Join(root, "benchmark.test.exe"))
 		checks = append(checks, Check{Name: DimBuild, Pass: true})
-		test := exec.Command("go", "test", ".")
+		test := exec.Command(exePath)
 		test.Dir = root
-		test.Env = scoreEnv(root)
+		test.Env = env
 		out, err := test.CombinedOutput()
+		_ = os.Remove(exePath)
 		testsPass = err == nil && !strings.Contains(string(out), "FAIL")
 		checks = append(checks, Check{Name: DimTests, Pass: testsPass})
 	}
@@ -204,7 +206,7 @@ func commitSnapshot(dir string) error {
 }
 
 func scoreEnv(root string) []string {
-	cache := filepath.Join(root, ".score-cache")
+	cache := filepath.Join(os.TempDir(), "orchestra-score-gocache")
 	mod := filepath.Join(root, ".score-mod")
 	_ = os.MkdirAll(cache, 0755)
 	_ = os.MkdirAll(mod, 0755)

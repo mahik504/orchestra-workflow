@@ -32,17 +32,27 @@ export function inspectHost(expected, destRoot) {
 }
 
 function mcpServerNames(file) {
-  const json = JSON.parse(fs.readFileSync(file, 'utf8'));
+  const json = JSON.parse(fs.readFileSync(file, 'utf8').replace(/^\uFEFF/, ''));
   return Object.keys(json.mcpServers || json.servers || {}).sort();
 }
 
-function printMcpNames(label, file, required, problems) {
+function tomlMcpServerNames(file) {
+  const text = fs.readFileSync(file, 'utf8');
+  const names = new Set();
+  for (const line of text.split(/\r?\n/)) {
+    const match = line.match(/^\s*\[mcp_servers\.([A-Za-z0-9_-]+)\]\s*$/);
+    if (match) names.add(match[1]);
+  }
+  return [...names].sort();
+}
+
+function printMcpNames(label, file, required, problems, reader = mcpServerNames) {
   if (!fs.existsSync(file)) {
     console.log(`mcp ${label} absent`);
     return;
   }
   try {
-    const names = mcpServerNames(file);
+    const names = reader(file);
     console.log(`mcp ${label} ${names.join(',') || 'none'}`);
     for (const name of required) {
       if (!names.includes(name)) problems.push(`${label} missing mcp ${name}`);
@@ -77,7 +87,7 @@ function credentialReport(file) {
   if (!fs.existsSync(file)) return [{ file, state: 'absent' }];
   let json;
   try {
-    json = JSON.parse(fs.readFileSync(file, 'utf8'));
+    json = JSON.parse(fs.readFileSync(file, 'utf8').replace(/^\uFEFF/, ''));
   } catch {
     return [{ file, state: 'unreadable' }];
   }
@@ -172,17 +182,19 @@ function run(argv) {
   const appData = process.env.APPDATA || '';
   const localApp = process.env.LOCALAPPDATA || '';
   const mcpFiles = [
-    ['cursor', mcpFile],
-    ['claude-code', path.join(home, '.claude.json')],
-    ['antigravity', path.join(home, '.gemini', 'config', 'mcp_config.json')],
+    ['cursor', mcpFile, mcpServerNames],
+    ['claude-code', path.join(home, '.claude.json'), mcpServerNames],
+    ['antigravity', path.join(home, '.gemini', 'config', 'mcp_config.json'), mcpServerNames],
+    ['codex', path.join(home, '.codex', 'config.toml'), tomlMcpServerNames],
   ];
-  if (appData) mcpFiles.push(['claude-desktop', path.join(appData, 'Claude', 'claude_desktop_config.json')]);
-  if (localApp) mcpFiles.push(['claude-desktop-3p', path.join(localApp, 'Claude-3p', 'claude_desktop_config.json')]);
+  if (appData) mcpFiles.push(['claude-desktop', path.join(appData, 'Claude', 'claude_desktop_config.json'), mcpServerNames]);
+  if (localApp) mcpFiles.push(['claude-desktop-3p', path.join(localApp, 'Claude-3p', 'claude_desktop_config.json'), mcpServerNames]);
   const required = ['shadcn', 'magic-ui'];
-  for (const [label, file] of mcpFiles) printMcpNames(label, file, required, problems);
+  for (const [label, file, reader] of mcpFiles) printMcpNames(label, file, required, problems, reader);
   if (argv.includes('--recon')) reconReport();
   if (priv) {
-    for (const problem of privateChecks(process.env.ORCHESTRA_VAULT || '')) problems.push(problem);
+    const vaultPath = process.env.ORCHESTRA_VAULT || process.env.ORCHESTRA_HOME || '';
+    for (const problem of privateChecks(vaultPath)) problems.push(problem);
   } else {
     console.log('private checks skipped (pass --private)');
   }

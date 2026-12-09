@@ -1,9 +1,10 @@
-# Pack — Android (Expo)
+# Pack — Android (Expo & Native)
 
-Load when the job is an Android Expo app. Same Expo family as iOS; Material 3 type and vibration APIs instead of HIG.
+Load when the job is an Android app. Material 3 type and haptic conventions apply.
 
 - Graph: `mobile-app`.
-- Skills: expo-router, expo-native-ui, expo-data-fetching, expo-dev-client, eas-app-stores when shipping.
+- Skills: `expo-project-structure`, `expo-router`, `expo-native-ui`, `expo-data-fetching`, `expo-dev-client`, `eas-app-stores` when shipping.
+- Native / automation candidates (project-scoped): `google/artemis` (natural-language Android workflow/log automation integrated with Antigravity & Codex), `android-cli`, `android-device-hub`, `APKLab` (authorized binary recon only).
 - One visual world. Do not collage iOS chrome onto Android.
 
-Playwright / Maestro on the running app. Source reading is not verification.
+Playwright / Maestro / `artemis` / device-hub verification on the running app. Source reading is not verification.

@@ -1,24 +1,33 @@
 ---
-stub: true
-stub_reason: Short pointer. See docs/audit/STUB-TRIAGE.md.
 name: ow-fresh-review
-description: Independent review of a completed phase from a clean context. Ask what is wrong that the builder cannot see. Load only on the ow-fresh-review route. Not a second conductor.
+description: Independent review of a completed milestone from a clean context. Hunts blind spots in read-only mode before shipping.
 ---
 
 # Fresh-context review
 
-Job-loaded. Skip unless the human said a milestone is ready for review, pre-release, or named `ow-fresh-review`.
+Role critic (never a builder). Must run with read-only sandbox boundaries (`RoleJudge` / `codex exec --sandbox read-only` or fresh session without builder bias).
 
-This is a critic, not a planner. The conductor remains the chat the human is talking to. gstack's review roles inform this pass. gstack is not installed and does not open a plan.
+## Preconditions
+
+- Implementation milestone is marked feature-complete by the builder.
+- Clean context / isolated subagent or cross-host judge (`codex`, `claude`, `agy --mode plan`) is available.
+
+## Procedure
+
+1. Compile a read-only judge capsule containing ONLY `DESIGN.md`/`SPEC.md`, changed file paths, and verification outputs (no builder persuasions).
+2. Inspect code against security trust boundaries, data integrity, error handling, edge cases, and requirement compliance.
+3. For UI work, inspect live screenshots across desktop and mobile against approved golden stills.
+4. Classify each finding with exact `file:line`, concrete failure mode, and **Verdict** (`Keep`, `Rework`, `Kill`, or `Park`).
+5. Route `Rework` defects back to the responsible builder; the judge never edits product code itself.
+
+## Output
+
+Verification ledger + itemized defects with file/line citations and binary Keep/Rework verdict.
+
+## Verify
+
+Zero source edits made by reviewer (`git status` clean from judge side) and every finding grounded in inspected code/artifacts.
 
 ## Skip
 
-- The phase is not complete
-- The request is to build or redesign from scratch
-- The same chat that built the work is asked to rubber-stamp it without a fresh context
-
-## Ask
-
-What is wrong that the builder can no longer see?
-
-Use a clean context. For visual work, require a running app or golden stills. Fill the verification ledger. Issue Keep / Rework / Kill / Park. Do not invent a second plan.
+Skip when building from scratch or when the builder has not yet finished self-checks.

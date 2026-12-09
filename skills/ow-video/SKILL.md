@@ -10,8 +10,9 @@ Use this only when the deliverable is a rendered video file. Source method: Hype
 ## Do
 
 1. Keep the composition in the product repo that needs the file.
-2. One scene list, one output size, one caption track if the piece has speech.
-3. A still frame is the fallback when the render is heavy.
+2. Prefer deterministic code-rendered motion (`HyperFrames`, `lemo-opuscar`, or continuous-camera `onetake` patterns via HTML/GSAP/Canvas + `ffmpeg`, and post-ship `brag`/`reelfolio`) over diffusion video models when typography/UI clarity matters.
+3. Pair local voiceover/SFX cleanly only when requested (`VoiceStudio`, checking AGPL/license boundary on redistribution).
+4. One scene list, one output size, one caption track if the piece has speech; keep a still frame fallback when heavy.
 
 ## Do not
 

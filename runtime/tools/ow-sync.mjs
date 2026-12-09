@@ -432,7 +432,7 @@ export function claudeMcpPath(home) {
 
 export function planClaudeMcp(file) {
   if (!fs.existsSync(file)) return { action: 'add', added: Object.keys(CLAUDE_MCP) };
-  const json = JSON.parse(fs.readFileSync(file, 'utf8'));
+  const json = JSON.parse(fs.readFileSync(file, 'utf8').replace(/^\uFEFF/, ''));
   const servers = json.mcpServers || {};
   const added = Object.keys(CLAUDE_MCP).filter((name) => !servers[name]);
   return { action: added.length ? 'add' : 'unchanged', added };
@@ -442,7 +442,7 @@ export function applyClaudeMcp({ file, backupRoot }) {
   const decision = planClaudeMcp(file);
   if (decision.action !== 'add') return decision;
   const existed = fs.existsSync(file);
-  const json = existed ? JSON.parse(fs.readFileSync(file, 'utf8')) : {};
+  const json = existed ? JSON.parse(fs.readFileSync(file, 'utf8').replace(/^\uFEFF/, '')) : {};
   json.mcpServers = json.mcpServers || {};
   for (const name of decision.added) json.mcpServers[name] = CLAUDE_MCP[name];
   if (existed) {

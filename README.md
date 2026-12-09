@@ -1,258 +1,245 @@
 # Orchestra Workflow
 
-Orchestra 5.5.0 is the control plane for Cursor, Claude Code, Antigravity, Codex, jcode, and the agents host. One chat conducts. Skills, MCPs, plugins, and libraries are capabilities. Agents execute. A private vault remembers. The registries say what exists. Host files are adapters.
+Orchestra 5.5.1 is the control plane for Cursor, Claude Code, Antigravity, Codex, jcode, and the agents host. One chat conducts. Skills, MCPs, plugins, and libraries are capabilities. Agents execute. A private Obsidian vault remembers. Registries catalog what exists. Host configs act only as adapters.
 
-The pin in [`VERSION`](VERSION) is **5.5.0**. Tag `v5.5.0` is commit `f13f17e`. Tags `v5.0.0` (`24ad53c`), `v4.7.0` (`62b58d8`), and `v4.6.0` (`6d05e43`) stay where they were.
+The pin in [`VERSION`](VERSION) is **5.5.1**. Previous tags `v5.5.0` (`f13f17e`), `v5.0.0` (`24ad53c`), `v4.7.0` (`62b58d8`), and `v4.6.0` (`6d05e43`) stay anchored to their commits.
 
 ```
 ORCHESTRA  = CONTROL PLANE
 SKILLS / MCPs / PLUGINS / LIBRARIES = CAPABILITIES
 AGENTS     = EXECUTORS
-BRAIN      = MEMORY
+BRAIN      = MEMORY (OBS VAULT)
 REGISTRY   = RESOURCE KNOWLEDGE
 ```
 
-This repository is the method. Products, keys, and taste stay in a private workspace.
+This repository is the method. Product code, API keys, and personal taste stay in your private vault (`workspace-template/`).
 
-[CI](https://github.com/mahik504/orchestra-workflow/actions/workflows/ci.yml) run [43292132146](https://github.com/mahik504/orchestra-workflow/actions/runs/43292132146) and [Hygiene](https://github.com/mahik504/orchestra-workflow/actions/workflows/hygiene.yml) run [43292132536](https://github.com/mahik504/orchestra-workflow/actions/runs/43292132536) succeeded on `f13f17e`. A badge is a link. The run page is the result.
+[CI](https://github.com/mahik504/orchestra-workflow/actions/workflows/ci.yml) run [43292132146](https://github.com/mahik504/orchestra-workflow/actions/runs/43292132146) and [Hygiene](https://github.com/mahik504/orchestra-workflow/actions/workflows/hygiene.yml) run [43292132536](https://github.com/mahik504/orchestra-workflow/actions/runs/43292132536) passed on `v5.5.0` (`f13f17e`).
 
-## What's new
+---
 
-5.5.0 stops a skipped check from reading as a pass.
+## Why This Exists
 
-A route with no keyword hit scores confidence 0. A unique hit stays at 1. On a split, confidence is the winner's score divided by the two top scores. `orchestra doctor` prints ABSENT when the quarantine directory is missing and does not invent a file count. Zero hosts, and a missing memory file, print NOT_RUN. A visual check that does not apply is `NOT_APPLICABLE`, and that result is not stored as a successful iteration. An empty `orchestra plan` exits 1.
+Most AI coding setups stack skills, slash commands, MCP servers, and workflow plugins together until five bootstrap hooks fight inside one chat window. Every prompt loads unrelated instructions, frontend jobs pick up mobile packages, unverified commands get reported as passes, and agents write hundreds of lines of unapproved UI code before anyone checks typography or layout.
 
-Resource memory stores a sha256 of the task text, redacts secret-shaped notes, keeps the last 500 rows, and refuses a symlink. `orchestra memory scrub` rewrites an older row that still holds the raw task. Codex is on the default host map. The Antigravity desktop skills stay in `~/.gemini/config/skills`. The CLI path is opt-in. Browser regression loads `ow-qa`. `ow-browserize` and `ow-author` stay commands.
+Orchestra stops that by keeping **one conductor**, classifying every task into a scored route, loading only the narrow capability slice that job needs (`L0`–`L4` progressive disclosure), holding a design approval gate before UI implementation begins, and refusing to mark work complete until an actual command or browser check passes.
 
-Thirty vendored rows that said `unspecified` now name a license read from the skill file or the upstream repository. No skill was added. Before these edits, `go test -count=1 ./...` from `runtime/` reported 776 passed in 26 packages. After the edits, the same command reported 795 passed. Route agreement reported 36 skills, 47 routed, 11 off the graph, and 0 problems. Heavy-route skill bytes, measured and not a cap: award-style site 56621, full-stack app 18698, mobile app 39661. `AGENTS.md` is 2047 characters. Skill descriptions total 25614.
+## What's New in 5.5.1 (Why & How)
 
-The paired eval was not run. `compare.go` stays disabled. The claim stays none.
+`5.5.1` turns Orchestra from a single-host prompt router into a hardened multi-worker control plane with zero stub skills and a universal Obsidian second-brain starter:
 
-Older pins are in the version table below and in [`CHANGELOG.md`](CHANGELOG.md).
+- **Worker Capsule & Permission Hardening (`runtime/internal/mission`):** Added unique `TaskID` and `WorkerID` identities plus orthogonal `Specialization` types under `planner`, `builder`, and `judge`. Separated read-only `ReadableFiles` from writable `OwnedFiles`, enforced zero mutating tools and zero owned write paths for `judge` workers, caught same-mission inter-worker file collisions, and switched mission/run state writes (`state.go`) to atomic temp-file renames.
+- **Cross-Host Dispatch & Bounded DAG Scheduler (`dispatch` + `scheduler`):** Added [`registries/model-profiles.json`](registries/model-profiles.json), provider adapters in [`runtime/internal/dispatch`](runtime/internal/dispatch/dispatch.go) (`CodexExecutor`, `AntigravityExecutor`, `ManualExecutor`), a dependency-validating DAG runner in [`runtime/internal/scheduler`](runtime/internal/scheduler/scheduler.go) with `max_concurrent_writers: 2`, human gates, and bounded Ralph retry loops, plus `orchestra executors` on the rebuilt Go CLI.
+- **Zero Stub Skills (`112` Canonical Skills):** Replaced all 14 remaining `stub: true` `ow-*` skills (`ow-benchmark`, `ow-brainstorm`, `ow-coach`, `ow-component-discovery`, `ow-deploy`, `ow-focus`, `ow-fresh-review`, `ow-motion-engineering`, `ow-onboard`, `ow-resource-scout`, `ow-showcase`, `ow-skill-advisor`, `ow-skill-security-check`, `ow-store-release`) with concrete procedures, consolidated `ow-ship-safe`, and vendored MIT `obsidian-cli`, `obsidian-bases`, and `json-canvas`.
+- **Searchable Resource Catalog (`290` Resources):** Updated [`registries/resources.json`](registries/resources.json) (`54` verified dated entries, `236` unverified catalog rows with `UsageNoneRecorded`), expanded [`registries/design-resource-graph.json`](registries/design-resource-graph.json) to `35` capabilities and `49` domains across `40` routes, and generated [`docs/RESOURCES_INDEX.md`](docs/RESOURCES_INDEX.md) so agents find vetted UI kits, 3D/shader tools, voice/SFX/video pipelines, security analyzers, and mobile harnesses without reading raw JSON.
+- **Universal Obsidian Second Brain (`workspace-template/`):** Added a Karpathy `llm-wiki` starter layout (`WIKI/index.md`, `concepts/`, `patterns/`, `postmortems/`), clean `ADR`/`PROJECT_BRIEF`/`LESSON`/`SESSION_HANDOFF` templates, and multi-stack `.gitignore` presets (`workspace-template/gitignore-presets.md`) so anyone cloning this repo gets a clean self-reinforcing memory vault.
+- **Host Parity Across 7 Hosts:** Added `--host codex` hook enforcement (`guard.mjs`), BOM-free TOML MCP synchronization (`sync-mcp.ps1`), `Claude-3p` / Claude Desktop indexing (`122` skills), and clean verification across `check-versions`, `check-skills`, `check-schemas`, `check-registry`, `check-route-agreement`, `check-41`, `check-mermaid`, `hygiene`, `measure-context`, and `orchestra-doctor`.
 
-## Why this exists
+Paired multi-model benchmarks (`runtime/internal/benchmark/compare.go`) remain intentionally disabled (`claim: none`) until `6.0` runs real isolated-`HOME` trials across live hosts.
 
-The hosts already had skills, MCP servers, and plugins. Installing another pack on top of them opened a second plan in the same chat. A website prompt could load a mobile stack. A missing tool could be fetched mid-task. A command could print PASS for a check that never ran.
+---
 
-Orchestra is the layer that decides which of those capabilities load for one task, and which stay unloaded. Mahaveer Singh Gehlot built it as the method for his own hosts. The public repo is that method. The private vault is the memory.
+## System Architecture
 
-## What it is for
+### Control Plane Overview
 
-One person describes a job. The conductor names the route, the skills, and the reason to leave other skills unloaded. Then the host agent builds, and the work is done only after a check that actually ran.
+```mermaid
+flowchart TB
+  human[Human Request]
+  chat[One Conductor Chat]
+  plane[Orchestra Control Plane]
+  caps[Scoped Capabilities: Skills MCPs Libraries]
+  exec[Host Executors: Antigravity Codex Cursor Claude]
+  brain[Private Obsidian Vault + WIKI]
+  reg[Registries: 290 Resources and 35 Capabilities]
+  app[Running App + Verifiers]
 
-The route table is [`docs/ROUTING.md`](docs/ROUTING.md). A named skill wins unless it is unsafe. A missing tool stops. It does not install itself. `skip orchestra` stands the conductor down for that chat. Plain text, not a slash command.
+  human --> chat --> plane
+  plane --> caps
+  plane --> exec
+  plane --> brain
+  plane --> reg
+  exec --> app
+  app --> chat
+```
 
-The jobs the table already names: an award-style site, a site to echo, scroll, one 3D scene, a SaaS or API, a bug, a browser regression, a paper, a deck, an architecture diagram, one control, Next.js speed, a TypeScript review, shipping a deployed app, recent public research, marketing copy, a rendered video, career notes, a README, app recon, a hackathon, a spec, unslop, a codebase map, an isometric explainer, a full-stack app, an MCP server, an ML experiment, an essay, a mobile app, site recon, a scrape, UI assembly, waves, and an MCP audit.
+### Eight-Stage Task Loop & Progressive Disclosure
 
-## How a task moves
-
-`ow-forge` writes a short brief when the job is open. A fix that already names the file skips the brief and the spec gate. The conductor classifies one row from the route table. `orchestra compile` prints the route, the skills, the model class, and the disclosure level. Premium UI still waits for a human yes on the contract and the stills. The agent builds. Verify runs on the running app. Two reviews follow. A like, a hate, or a decision is written the same turn into the private vault, and the next task reads the matching note.
+`ow-forge` turns an open request into a concrete brief and acceptance line (`STANDARD` bug fixes naming files skip straight to build). `orchestra compile` selects one route from [`docs/ROUTING.md`](docs/ROUTING.md) and loads files in strict order: **task & acceptance (`L0`) → route row (`L1`) → selected `SKILL.md` (`L2`) → `references/` (`L3`) → tool output (`L4`)**. Unrelated skills never enter context.
 
 ```mermaid
 flowchart TD
-  brief[Brief unless the task names the file]
-  classify[Classify one route]
+  brief[Forge brief or fast path]
+  classify[Classify single route in docs/ROUTING.md]
   gate{Premium UI}
-  stills[Human approves the contract and the stills]
-  build[Build]
-  verify[Verify on the running app]
-  review[Two reviews]
-  remember[Write the note the next task will read]
+  lab[Design Lab: DESIGN.md + Golden Stills]
+  stills[Human approves contract and stills]
+  build[Scoped build on owned files]
+  verify[Exercise running app + tests + static checks]
+  review[Separate correctness and simplify passes]
+  remember[Distill lesson into Obsidian Brain and WIKI]
 
   brief --> classify --> gate
-  gate -->|yes| stills --> build
+  gate -->|yes| lab --> stills --> build
   gate -->|no| build
   build --> verify --> review --> remember
 ```
 
-`orchestra compile --task "..." --host cursor --json` is the command. Keyword length scores the route. A tie above zero is ambiguous. A miss has confidence 0.
-
-A STANDARD fix that names the file goes straight to the build. Anything else that needs a spec goes through `egm-draft`, `egm-review`, and `egm-resolve`. The human still approves the spec. Goldfish review wants a fresh subagent. The reviewer prompts live inside each `egm-*` skill.
-
-`taste-design` writes `DESIGN.md`. One builder runs in a pass. `impeccable` reviews a surface that already exists. `unslop` polishes a screen that already exists. An award-style site loads `build-awwwards-quality-sites`, `taste-design`, `impeccable`, `ow-golden-still`, and the three GSAP scroll skills. GSAP owns scroll. One 3D scene, and that scene is `ow-3d-engineering`.
-
-Disclosure loads in order: the task and the acceptance line, the route row, the selected skill, its references, then tool output. Leave the rest unloaded.
-
-The engine around that loop keeps a mission, a worker capsule, a budget, and a browser check. The eight stages are Discover, Classify, Research, Synthesize, Design system, Implement, Visual QA, and Iterate. They are drawn in [`ARCHITECTURE.md`](ARCHITECTURE.md). A backend, a paper, or a bug uses the same spine with the design stages collapsed and visual QA replaced by tests.
-
-## Architecture
+### Cross-Host Worker Dispatch & Bounded Retries (`5.5.1` Runtime Layer)
 
 ```mermaid
-flowchart TB
-  human[Human]
-  chat[Conductor chat]
-  plane[Control plane]
-  caps[Skills MCPs plugins libraries]
-  agents[Host agents]
-  memory[Private vault]
-  registry[Registries]
-  app[Running app]
+flowchart LR
+  plan[DAG Task Nodes + model-profiles.json]
+  dispatch[Cross-Host Dispatcher]
+  agy[Antigravity Executor]
+  cdx[Codex Executor]
+  man[Manual Handoff Executor]
+  loop[Bounded Ralph Iteration Loop]
+  judge[Read-Only Judge: zero write ownership]
 
-  human --> chat --> plane
-  plane --> caps
-  plane --> agents
-  plane --> memory
-  plane --> registry
-  agents --> app
-  app --> chat
+  plan --> dispatch
+  dispatch --> agy
+  dispatch --> cdx
+  dispatch --> man
+  agy --> loop
+  cdx --> loop
+  man --> loop
+  loop --> judge
+  judge -->|defect routed to owner| dispatch
 ```
 
-The graph in `registries/design-resource-graph.json` has 33 capabilities and 42 domains. Each has a trigger and a skip. Host rules are adapters. They do not carry a second orchestration policy. The model the host chooses does not pick the skill. The route does.
+---
 
-Resource telemetry is a JSON ledger of resource id, outcome, and a sha256 of the task text. It is not the vault. The vault holds taste, decisions, and one note per product. `LoadDurable` can read eight facts. The main pipeline does not call it.
+## Version Comparison (`4.2` -> `5.5.1`)
 
-Sync hashes the source tree and the destination. Equal hashes stay. A destination that matches a known release hash is backed up and replaced. A file you edited, whose hash matches none of those, stays. An old Orchestra folder name moves to a backup. A symlink inside a skill is refused.
+| Version | Key Architectural Change | What Was Measured |
+| --- | --- | --- |
+| **5.5.1** | Worker `TaskID`/`WorkerID`/`Specialization`, strict read-only `judge`, atomic mission state, `dispatch` + `scheduler` + `model-profiles.json` + `orchestra executors`, Codex `--host codex` hooks/TOML MCPs, zero `ow-*` stubs (`112` skills), MIT Obsidian skills + `workspace-template/WIKI/`, `290` resources + `RESOURCES_INDEX.md` | 28 Go packages (`802` tests passed, `6` opt-in live-host skips); `32/32` Node tests; 13/13 repo checks & `orchestra-doctor -Private` clean (`0` warnings/problems) |
+| **5.5.0** (`f13f17e`) | Miss confidence `0`, `NOT_RUN` for unexecuted checks, SHA-256 hashed memory ledger + `orchestra memory scrub`, Codex default map, `ow-qa` browser regression route, 30 licenses resolved | Go suite `795` passed in `26` packages; paired eval not run (`claim: none`) |
+| **5.0.0** (`24ad53c`) | Site recon, app recon, scrape, UI assembly, waves, and MCP audit routes; `orchestra mcp-serve` added; shrunk bloated conductor docs | Eval fixtures `not_run` |
+| **4.7.0** (`62b58d8`) | `PREPARED` vs real build status, strict `orchestra verify` exit codes, shared [`docs/ROUTING.md`](docs/ROUTING.md), hooks warn-before-strict, adapters under `3 KB` | No host comparison study |
+| **4.6.0** (`6d05e43`) | EGM 3-pass spec review (`egm-draft`/`review`/`resolve`), hash-safe sync & backup restores, Mermaid CI validation, root plugin manifests | C1 landing rerun recorded (`claim: none`) |
+| **4.2.0 – 4.5.0** | Standardized `ow-*` prefix, vendored curated Pocock/Addy/Superpowers skills (`<=4` selective skills), refused multi-conductor packs | `composer-2.5-fast` c1/c6 exploratory runs (`claim: none`) |
 
-```mermaid
-flowchart TD
-  hash[Hash source and destination] --> same{Hashes equal}
-  same -->|yes| keep[Unchanged]
-  same -->|no| owned{Manifest or a known release hash}
-  owned -->|yes| backup[Backup then replace]
-  owned -->|no| conflict[Leave the local edit]
-  alias[Old Orchestra folder name] --> moved[Move that folder to a backup]
-```
+---
 
-## Version history
+## Competitor & Harness Comparison
 
-| Version | Commit | What changed | What was measured |
-| --- | --- | --- | --- |
-| 5.5.0 | `f13f17e`, tag `v5.5.0` | Miss confidence 0. NOT_RUN when a check did not run. Hashed memory and `orchestra memory scrub`. Codex on the default host map. Browser regression loads `ow-qa`. Thirty licenses named from the file or the upstream repo | Go suite 795 passed in 26 packages. Paired eval not run. Claim none |
-| 5.0.0 | `24ad53c`, tag `v5.0.0` | Site recon, app recon, scrape, UI assembly, waves, and MCP audit are routes. `orchestra mcp-serve` is experimental | Eval fixtures stayed `not_run`. Claim none |
-| 4.7.0 | `62b58d8`, tag `v4.7.0` | A handoff is `PREPARED` until a real build runs. `orchestra verify` exits non-zero on FAIL, BLOCKED, or NOT_RUN. The route table is `docs/ROUTING.md`. Hooks warn before strict mode | No study of success rate against a raw host |
-| 4.6.0 | `6d05e43`, tag `v4.6.0` | Spec review is `egm-draft`, `egm-review`, `egm-resolve`. Upstream skills keep their names. Sync writes adapters when the file is already Orchestra. Plugin manifests at the repo root. Mermaid fences parsed in CI | Landing rerun recorded below. Claim none |
-| 4.5.0 | `f4208a3`, tag `v4.5.0` | Orchestra-owned skills renamed to `ow-*`. Hash sync. `orchestra compile`. No skill-count cap | Three bugfix trials and three landing trials on `composer-2.5-fast`. Claim none |
-| 4.2.0 | `60cf9e7`, no tag | `grilling`, `domain-modeling`, `to-tickets`, `constraint-driven-development`, `receiving-code-review`. Packs that would open a second plan stay off | Landing comparison not run |
+Most teams try to chain separate frameworks (`GSD Core` for phase state + `gstack` for review personas + `Superpowers` for TDD + `taste`/`impeccable` for visual craft), which introduces overlapping session-start instructions and token waste. Orchestra unifies routing, design gates, cross-host capsules, and Obsidian memory under one contract.
 
-4.0.0 put the routes in one table the hosts share. 4.1.0 made the receipt name what a task loaded. 1.0.0 through 3.3.6 are the earlier control plane, the design gate, and the host adapters. The long notes are in [`CHANGELOG.md`](CHANGELOG.md).
+> [!NOTE]
+> Capabilities below reflect verified inspection of source repositories (see [`docs/evaluations/harnesses.md`](docs/evaluations/harnesses.md) and [`docs/audit/COMPETITOR-MATRIX-5.5.md`](docs/audit/COMPETITOR-MATRIX-5.5.md)) alongside Orchestra `5.5.1`. Where automated live-host head-to-head trials have not run yet, cells stay explicit rather than claiming an unmeasured benchmark win.
 
-## Other harnesses
+| Capability | Orchestra `5.5.1` | Superpowers (`obra`) | Matt Pocock (`skills`) | ECC (`affaan-m`) | GStack (`garrytan`) | GSD Core (`open-gsd`) | Karpathy (`llm-wiki` / `autoresearch`) | Spec Kit / BMAD |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| **Conductor Role** | Single control plane (`skip orchestra` opt-out) | Session-start skill framework & TDD loop | Standalone workflow skill pack | Plugin pack + instincts/hooks overlay | Role slash-command overlay (`CLAUDE.md` edits) | Standalone multi-phase loop (`/gsd-*`) | Research loop & Markdown wiki discipline | Spec/persona workflow scaffolders |
+| **Task Classification & Progressive Disclosure** | `40`-job scored table (`docs/ROUTING.md`), `L0–L4` progressive loading, `AGENTS.md` `2047` chars | Skill triggers from frontmatter | Explicit skill selection | Heavy pack surface across hosts | Slash commands per role | Phase loop router | None | Heavy spec templates / multi-persona chatter |
+| **Pre-Code Visual & Design Lab Gate** | Hard gate (`DESIGN.md` + Desktop/Mobile Golden Stills before `PREMIUM` UI code; `unslop`/`impeccable`/`taste-design`) | Absent | Absent | Absent | Design review commands | Absent | Absent | Absent |
+| **Cross-Host Dispatch & Worktrees** | `Antigravity` + `Codex` + `Claude` + `Cursor` (`dispatch` + `scheduler` + `model-profiles.json`; worktree CLI wire next in `5.6`) | Claude-first subagent patterns (adapter shims) | Plugin manifests | Multi-host folders | Claude Code centered | Node installer across CLI harnesses | Standalone scripts | Prompt packs |
+| **Durable Second Brain Memory** | Local human-owned Obsidian Vault + `workspace-template/WIKI/` + vendored `obsidian-cli`/`bases`/`canvas` + SHA-256 ledger | Absent | Absent | Memory/instinct guides | `gbrain` (requires Postgres + pgvector) | Disk `.planning/` (`STATE.md` / `CONTEXT.md`) | Plain Markdown `llm-wiki` pattern | Repo spec files |
+| **Security & Static Verification** | `guard.mjs` (`--host codex`/Cursor), read-only `judge` enforcement, Strix/Semgrep/Cloudflare Audit/`fallow` catalog + real-app `verify` | Verification before completion (vendored into Orchestra) | TDD workflows | Security guides | Destructive command guard + browser QA | Verification gates | Metric check inside training loop | Review roles (`agents/` in Orchestra) |
+| **Zero-Slop / Anti-Fabrication Policy** | Explicit `NOT_RUN` states; `compare.go` stays `disabled` until isolated-`HOME` trials pass `PromoteSkill` | Honest test gating | Engineering rigor | Self-reported docs | Self-reported productivity docs | Self-reported `200k` claims | Experiment metric discipline | N/A |
 
-Stars below are `stargazers_count` from the GitHub API on 2026-11-13. A star count is popularity. It is not a task score, and it is not adoption of Orchestra. `karpathy/autoresearch` returned no SPDX license id.
+### Popularity Reference (Not a Task Score)
 
-| Repository | Stars | License | Pushed | What it is here |
+Star counts below were recorded via the GitHub API on `2026-11-13` (more notes in [`docs/evaluations/harnesses.md`](docs/evaluations/harnesses.md)):
+
+| Repository | Stars | License | Pushed | How Orchestra Treats It |
 | --- | ---: | --- | --- | --- |
-| [mattpocock/skills](https://github.com/mattpocock/skills) | 322894 | MIT | 2026-11-12 | Four skills copied. The rest, and the setup command, stay out |
-| [obra/superpowers](https://github.com/obra/superpowers) | 316701 | MIT | 2026-11-03 | Skills vendored. The plugin stays off |
-| [affaan-m/ECC](https://github.com/affaan-m/ECC) | 301909 | MIT | 2026-11-09 | Not installed |
-| [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) | 262932 | MIT | 2026-11-12 | Not installed. Its installer is a remote script |
-| [github/spec-kit](https://github.com/github/spec-kit) | 149521 | MIT | 2026-11-12 | Acceptance line stays in `ow-forge`. The framework stays out |
-| [garrytan/gstack](https://github.com/garrytan/gstack) | 141364 | MIT | 2026-11-12 | Not installed |
-| [karpathy/autoresearch](https://github.com/karpathy/autoresearch) | 99937 | API returned none | 2026-03-26 | A training experiment. Not a coding harness |
-| [OpenHands/OpenHands](https://github.com/OpenHands/OpenHands) | 93340 | MIT | 2026-11-12 | A coding agent. Not installed |
-| [cline/cline](https://github.com/cline/cline) | 71563 | Apache-2.0 | 2026-11-12 | A coding agent. Not installed |
-| [bmad-code-org/BMAD-METHOD](https://github.com/bmad-code-org/BMAD-METHOD) | 55304 | API returned no SPDX id | 2026-11-12 | Reviewer roles are two agent files. The method stays out |
-| [Aider-AI/aider](https://github.com/Aider-AI/aider) | 50092 | Apache-2.0 | 2026-05-22 | A coding agent. Not installed |
-| [EveryInc/compound-engineering-plugin](https://github.com/EveryInc/compound-engineering-plugin) | 26050 | MIT | 2026-11-12 | Read as a method source. Not installed |
-| [SWE-agent/SWE-agent](https://github.com/SWE-agent/SWE-agent) | 20786 | MIT | 2026-11-09 | A coding agent. Not installed |
-| [open-gsd/gsd-core](https://github.com/open-gsd/gsd-core) | 11486 | MIT | 2026-11-12 | Not installed. The active Get Shit Done repo. Progress here is the receipt |
+| [mattpocock/skills](https://github.com/mattpocock/skills) | 322894 | MIT | 2026-11-12 | Four focused skills vendored (`grilling`, `domain-modeling`, `to-tickets`); setup command stays out |
+| [obra/superpowers](https://github.com/obra/superpowers) | 316701 | MIT | 2026-11-03 | Disciplined TDD/debug/review skills vendored; competing plugin stays off |
+| [affaan-m/ECC](https://github.com/affaan-m/ECC) | 301909 | MIT | 2026-11-09 | Reference patterns studied; pack stays out to prevent bloat |
+| [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) | 262932 | MIT | 2026-11-12 | Reference only; remote installer stays out |
+| [github/spec-kit](https://github.com/github/spec-kit) | 149521 | MIT | 2026-11-12 | Acceptance rules folded into `ow-forge`; separate CLI stays out |
+| [garrytan/gstack](https://github.com/garrytan/gstack) | 141364 | MIT | 2026-11-12 | Role rigor studied; `CLAUDE.md` rewriting stays out |
+| [karpathy/autoresearch](https://github.com/karpathy/autoresearch) | 99937 | see-upstream | 2026-03-26 | Iteration budget loop adapted into `ow-ml-experiment`; `llm-wiki` adapted into `workspace-template/WIKI/` |
+| [bmad-code-org/BMAD-METHOD](https://github.com/bmad-code-org/BMAD-METHOD) | 55304 | see-upstream | 2026-11-12 | Two clean reviewer role files kept (`correctness` + `simplifier`) |
+| [EveryInc/compound-engineering-plugin](https://github.com/EveryInc/compound-engineering-plugin) | 26050 | MIT | 2026-11-12 | Compounding lesson loop adapted into `ow-vault` + `WIKI/` |
+| [open-gsd/gsd-core](https://github.com/open-gsd/gsd-core) | 11486 | MIT | 2026-11-12 | Persistent `STATE.md` checkpointing adapted cleanly into `internal/scheduler`; external installer stays out |
 
-The commits we opened are in [`docs/evaluations/harnesses.md`](docs/evaluations/harnesses.md). The 2026-11-12 reading, including cells that 5.5.0 later changed, is [`docs/audit/COMPETITOR-MATRIX-5.5.md`](docs/audit/COMPETITOR-MATRIX-5.5.md).
+---
 
-| | Orchestra 5.5.0 | Superpowers | ECC | gstack | GSD Core | Pocock skills | Karpathy |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| Role | The only conductor | A skill pack plus a session-start plugin | Host trees, hooks, and install scripts | Role commands for review and ship | A phase loop with its own executors | Procedure skills for engineering | `autoresearch` trains a small model. Gist `442a6bf555914893e9891c11519de94f` is a markdown wiki |
-| What this repo took | The method | Vendored skills, plugin off | Nothing | Nothing | The idea of progress you can point at. Their conductor stays out | `grilling`, `domain-modeling`, `to-tickets`, `constraint-driven-development` | Short context and one next action. No skill named after a person |
-| Second plan | `skip orchestra` stands this down | The plugin would open one | Installing the pack would | Their README tells the agent to rewrite `CLAUDE.md` | Their installer injects its own commands | Their setup command was left out | Not a conductor |
-| Routing | [`docs/ROUTING.md`](docs/ROUTING.md). A miss scores 0 | Skills trigger from their own text, at the commit we opened | Not used as a scored table here | Slash commands | Named phases | Named skills | None |
-| Check that did not run | NOT_RUN. `compare.go` disabled | Not in a paired trial on this pin | Not in a paired trial on this pin | Not in a paired trial on this pin | Their README states reliability. That sentence was not a trial against Orchestra | Not in a paired trial on this pin | Not a trial |
-| Memory | Private vault, plus a hashed ledger of the last 500 resource rows | Not the memory this method runs | Their docs describe a vault. Not installed | A gbrain note exists. Not installed | `STATE.md` and `CONTEXT.md` in their README | Not opened for this table | Wiki schema. Not installed |
-| Where their tree is ahead of this one | Hot-path `ow-*` skills now have a procedure. Many other `ow-*` files are still stubs | A required brainstorm, plan, TDD, and review loop, with skill bodies for that loop | Host trees and security guides we did not install | Browser review commands we did not run | A file-state loop and a clean context per executor, described in their README | A longer engineering list than the four skills copied here | A wiki the human and the model edit together. We did not build one |
+## Install & Universal Setup
 
-Compound Engineering, Spec Kit, Agency Agents, CrewAI, and Ruflo were opened at the commits in the harness note and not installed. OpenHands, Aider, Cline, and SWE-agent are repository-level coding agents. They were not scored against Orchestra.
+Clone the repository once. Sync copies only indexed skills cleanly without touching your custom skills (`ow-sync.mjs` hashes source/destination trees and backs up any overwritten Orchestra copy). Never run `npx skills add --all`.
 
-### Whether this works better
+### Option A — Paste-Once Setup Prompt (For Antigravity, Cursor, Codex, Claude Code, OpenCode, Kimi)
 
-The promotion gate has not opened. `PromoteSkill` stays closed unless a saved trial clears it. 5.5.0 did not run that trial. The claim stays none.
+Paste this prompt into any host agent to bootstrap Orchestra, multi-host routing, core MCPs, and a private Karpathy-wiki Obsidian Brain cleanly:
 
-The design bet is one conductor, a route that names its skills and its skips, task text that wins over skill text, and a sync that leaves a file you edited. That bet is not a measured win.
+```text
+You are running Orchestra. AGENTS.md in the orchestra-workflow checkout is the single control plane.
+1. If not already cloned locally, clone https://github.com/mahik504/orchestra-workflow.git (do NOT install competing session-start plugins or run `npx skills add --all`).
+2. Inspect local hosts (Cursor, Claude Code, Antigravity, Codex, OpenCode, Kimi) and show the dry-run plan first: run `kit/bootstrap.ps1` (Windows) or `./kit/bootstrap.sh` (macOS/Linux), plus `node runtime/tools/ow-sync.mjs`.
+3. After I approve, run the apply form (`node runtime/tools/ow-sync.mjs --apply` + `kit/sync-mcp.ps1` on Windows where applicable), build the Go CLI via `kit/install-local-engine.ps1` (or `.sh`), and verify with `kit/orchestra-doctor.ps1` (`-Private` once Obsidian Brain is set) + `orchestra executors`.
+4. Ask before installing Obsidian (`winget install --id Obsidian.Obsidian -e` or `brew install --cask obsidian`). Once confirmed, initialize a private Obsidian vault from `workspace-template/` (`WIKI/`, `templates/`, `gitignore-presets.md`) pointed at by `ORCHESTRA_VAULT`, and keep it on a private git remote.
+5. Behavior contract for every session:
+   - Read `docs/ROUTING.md` on classification (`orchestra compile` / `orchestra executors`) and load only the route's skills (`L0-L4`), consulting `docs/RESOURCES_INDEX.md` before building anything from scratch.
+   - Lock requirements (`ow-forge` + Q&A), write `DESIGN.md` + desktop/mobile golden stills BEFORE frontend implementation on `PREMIUM` tasks, verify on the live app, and distill lasting preferences/lessons/decisions into the Obsidian vault (`ow-vault`).
+   - Never commit API keys, secrets, or personal vault paths into public code. Say `skip orchestra` to stand the conductor down.
+```
 
-What did run, on 2026-11-08, three bugfix trials on `composer-2.5-fast`: both the raw arm and the Orchestra arm changed `Add` from `a + b + 1` to `a + b`, and `go test` passed. The arms tied. Records: [`runtime/benchmarks/c6-bugfix.json`](runtime/benchmarks/c6-bugfix.json). `c6` stays disabled.
+### Option B — CLI Commands
 
-The landing comparison is [`runtime/benchmarks/c1-premium-landing.json`](runtime/benchmarks/c1-premium-landing.json). Three trials on `composer-2.5-fast`. The Orchestra workspace had `AGENTS.md`, `.cursorrules`, and the compile manifest. The raw workspace was told skip orchestra and had no `AGENTS.md`. Every arm built. Lighthouse used the desktop preset. Performance was 100, 99, and 99 on the raw arm, and 99, 98, and 99 on the Orchestra arm. Accessibility was 100, 96, and 100 on the raw arm, and 100 on every Orchestra arm. Axe found `landmark-one-main` and `region` on the second raw page and nothing on the other five. A blind judge called the first trial a tie and preferred the Orchestra page on the other two. Both arms could see the global skills. One Orchestra attempt wrote no files and was rerun. Two Orchestra agents were stopped after the production build was on disk. `c1` stays disabled.
-
-## Install
-
-Clone the repo. Bootstrap picks hosts and writes a private workspace. Sync copies skills. Neither command runs `npx skills add --all`.
-
-### Windows
+#### Windows (PowerShell)
 
 ```powershell
 git clone https://github.com/mahik504/orchestra-workflow.git
 cd orchestra-workflow
 powershell -NoProfile -ExecutionPolicy Bypass -File kit/install-git-hooks.ps1
-powershell -NoProfile -ExecutionPolicy Bypass -File kit/bootstrap.ps1 -Hosts cursor,claude,antigravity
+powershell -NoProfile -ExecutionPolicy Bypass -File kit/bootstrap.ps1 -Hosts cursor,claude,antigravity,codex
 powershell -NoProfile -ExecutionPolicy Bypass -File kit/sync-ides.ps1
 powershell -NoProfile -ExecutionPolicy Bypass -File kit/sync-ides.ps1 -Sync
+powershell -NoProfile -ExecutionPolicy Bypass -File kit/install-local-engine.ps1
+orchestra doctor
+orchestra executors
 ```
 
-`kit/sync-ides.ps1` with no `-Sync` prints the plan. `-Sync` writes. `-Prune` exits 2. Backups go under `%LOCALAPPDATA%\orchestra\backups`. `OW_BACKUP_ROOT` overrides that.
-
-### macOS or Linux
+#### macOS or Linux
 
 ```bash
 git clone https://github.com/mahik504/orchestra-workflow.git
 cd orchestra-workflow
 chmod +x kit/bootstrap.sh kit/sync-ides.sh kit/install-local-engine.sh
-./kit/bootstrap.sh --hosts cursor,claude,antigravity
+./kit/bootstrap.sh --hosts cursor,claude,antigravity,codex
 ./kit/sync-ides.sh
 ./kit/sync-ides.sh --apply
-```
-
-Backups go under `~/.local/state/orchestra/backups` unless `OW_BACKUP_ROOT` is set.
-
-### Paste once
-
-Paste this into Cursor, Antigravity, or Claude Code. It installs this method. It does not train a model.
-
-```
-You are running Orchestra. AGENTS.md in the orchestra-workflow clone is the contract.
-Clone https://github.com/mahik504/orchestra-workflow.git if it is not already on disk.
-Run kit/bootstrap.ps1 on Windows, or kit/bootstrap.sh on macOS or Linux, and show the hosts you will wire.
-After I confirm, run kit/sync-ides.ps1 on Windows, or kit/sync-ides.sh on macOS or Linux, and show the plan.
-After I confirm, run the apply form. That copies skills, agents, commands, and the Orchestra adapters, and it adds the core MCP servers that do not need a key.
-Ask before installing Obsidian. On Windows the command is: winget install --id Obsidian.Obsidian -e
-On macOS the command is: brew install --cask obsidian
-After I confirm, create a private vault from workspace-template/ and open that folder in Obsidian.
-Learning means Preferences.md, decisions.md, and lessons.md. Write one when I like something, hate something, or make a decision. Read the matching note at the start of the next task.
-Do not run npx skills add --all. Do not commit a key. Do not install a second conductor.
-```
-
-Antigravity still needs `kit/antigravity/MASTER-PROMPT.md` once in a new chat. The always-on note is [`kit/antigravity/ALWAYS-ON.md`](kit/antigravity/ALWAYS-ON.md).
-
-### Engine on PATH
-
-`orchestra doctor`, `orchestra plan`, and `orchestra verify` need the local binary. The repo does not ship that binary.
-
-```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File kit/install-local-engine.ps1
-```
-
-```bash
 ./kit/install-local-engine.sh
+orchestra doctor
+orchestra executors
 ```
 
-Then `orchestra doctor`. After a 5.0 vault, run `node runtime/tools/ow-sync.mjs --apply`, and run `orchestra memory scrub` if an older ledger still holds raw task text.
+Backups go under `%LOCALAPPDATA%\orchestra\backups` (Windows) or `~/.local/state/orchestra/backups` (Unix) unless `OW_BACKUP_ROOT` is set.
 
-`orchestra classify` takes the task as words, not as `--task`. `orchestra compile` and `orchestra plan` take `--task`.
+### Plugin Install (Machines Without `ow-sync`)
 
-### Plugin install
+Use a host plugin **only** on machines not already running `ow-sync` (running both copies every skill twice):
 
-Use a plugin only on a machine that is not already using `ow-sync`. Using both copies every skill twice.
+- **Claude Code:** `claude plugin marketplace add mahik504/orchestra-workflow` then `claude plugin install orchestra@orchestra`
+- **Cursor:** Install `mahik504/orchestra-workflow` from the plugin panel ([`.cursor-plugin/marketplace.json`](.cursor-plugin/marketplace.json))
+- **Codex / Antigravity:** [`.codex-plugin/plugin.json`](.codex-plugin/plugin.json), [`.plugin/plugin.json`](.plugin/plugin.json), and [`.agents/plugins/marketplace.json`](.agents/plugins/marketplace.json)
 
-- Claude Code: `claude plugin marketplace add mahik504/orchestra-workflow` then `claude plugin install orchestra@orchestra`
-- Cursor: install `mahik504/orchestra-workflow` from the plugin page. The manifest is `.cursor-plugin/marketplace.json`
-- Codex: `.codex-plugin/plugin.json`
-- Antigravity: `.plugin/plugin.json` and `.agents/plugins/marketplace.json`
+---
 
-The longer host checklist is [`docs/getting-started.md`](docs/getting-started.md). Skill routes are [`docs/skills.md`](docs/skills.md). Host paths are [`docs/hosts.md`](docs/hosts.md).
+## Key Documentation & Directories
+
+| Guide | What It Covers |
+| --- | --- |
+| [`docs/ROUTING.md`](docs/ROUTING.md) | 40-job scored route table & unloaded skip rules |
+| [`docs/RESOURCES_INDEX.md`](docs/RESOURCES_INDEX.md) | Searchable directory of all `290` curated repos, UI/3D kits, SFX/voice/video tools, and rejected packs |
+| [`docs/skills.md`](docs/skills.md) | Index of all `112` canonical skills (`core` `ow-*` + vendored MIT/Apache skills) |
+| [`ARCHITECTURE.md`](ARCHITECTURE.md) | Eight stages, worker capsules, budgets, cross-host dispatch & safety gates |
+| [`WORKFLOW.md`](WORKFLOW.md) | Operator walkthrough (`orchestra init` -> `Design Lab` -> `verify` -> `review` -> `vault`) |
+| [`workspace-template/`](workspace-template/START.md) | Universal Obsidian vault + Karpathy `WIKI/` + `.gitignore` starter |
+| [`docs/getting-started.md`](docs/getting-started.md) & [`docs/hosts.md`](docs/hosts.md) | Per-host paths, sync mechanics, and troubleshooting |
+
+---
 
 ## Uninstall
 
-Delete the skill folders listed in `.ow-manifest.json` inside each host skill directory. Folders that are not in that manifest are yours. Leave them. Alias folders that sync moved are in the backup directory named above.
+1. Delete only the skill directories listed in `.ow-manifest.json` inside each host skill folder (personal folders are untouched; backed-up aliases live in your backup root).
+2. Remove the block between `<!-- orchestra:start -->` and `<!-- orchestra:end -->` from `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, or `.cursorrules`.
 
-Remove the block between `<!-- orchestra:start -->` and `<!-- orchestra:end -->` from `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, or `.cursorrules`.
+## License & Credits
 
-## Credits
-
-Mahaveer Singh Gehlot. Upstream licenses and the commits we copied are in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) and [`docs/evaluations/upstream.md`](docs/evaluations/upstream.md).
+Created and maintained by **Mahaveer Singh Gehlot** under the **MIT License** ([`LICENSE`](LICENSE)). Upstream vendored skill licenses, commits, and notices are preserved in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) and [`docs/evaluations/upstream.md`](docs/evaluations/upstream.md).

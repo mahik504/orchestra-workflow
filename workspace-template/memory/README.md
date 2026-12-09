@@ -1,7 +1,18 @@
-# Memory
+# Memory Protocol
 
-Lasting decisions only. Career notes are optional and must stay on a private remote.
+Lasting distilled knowledge only. Never dump raw chat logs, secrets, or generated dumps into this vault.
 
-A new fact names its source, the date, the project, a confidence, a status (`active` or `historical`), and a review date. Preferences go in `Preferences.md`. A product decision goes in `projects/<slug>/idea.md`. A yes or no goes in `decisions.md`.
+Every durable fact names:
+- **Source** (commit, command, doc URL, or user decision)
+- **Date** (ISO `YYYY-MM-DD`)
+- **Project** (`projects/<slug>/...` or `global`)
+- **Confidence** (`high` | `medium` | `tentative`)
+- **Status** (`active` | `historical` | `superseded`)
 
-Do not dump chats here.
+Where things go:
+- Global taste & defaults -> `Preferences.md`
+- Binary yes/no rules -> `memory/decisions.md`
+- Active project briefs, ADRs, lessons, handoffs -> `projects/<slug>/` using `templates/`
+- Cross-project concepts, reusable patterns, postmortems -> `WIKI/` (`concepts/`, `patterns/`, `postmortems/`) linked from `WIKI/index.md`
+
+Optional Obsidian tools: use `obsidian-cli` to search/update properties, `obsidian-bases` for `.base` project dashboards, and `json-canvas` for spatial architecture boards.

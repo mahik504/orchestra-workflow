@@ -82,6 +82,16 @@ function licenseOf(dir) {
   return { license, license_file: file };
 }
 
+const skillsJsonPath = path.join(REPO, 'registries', 'skills.json');
+const existingCatalog = fs.existsSync(skillsJsonPath)
+  ? JSON.parse(fs.readFileSync(skillsJsonPath, 'utf8')).skills || []
+  : [];
+const existingLicense = new Map(
+  existingCatalog
+    .filter((row) => row && row.id && row.license && row.license !== 'unspecified')
+    .map((row) => [row.id, row.license]),
+);
+
 const skillsDir = path.join(REPO, 'skills');
 const ids = fs.readdirSync(skillsDir).filter((name) => {
   if (HOST_LOCAL.has(name)) return false;
@@ -95,7 +105,7 @@ const skills = ids.map((id) => {
   const description = descriptionOf(skillFile);
   const found = licenseOf(dir);
   const owner = RENAME[id] || Object.values(RENAME).includes(id) || id.startsWith('ow-') ? 'orchestra' : 'upstream';
-  const license = found.license_file ? found.license : (owner === 'orchestra' ? 'MIT' : 'unspecified');
+  const license = found.license_file ? found.license : (owner === 'orchestra' ? 'MIT' : (existingLicense.get(id) || 'unspecified'));
   return {
     id,
     rename_to: RENAME[id] && !Object.values(RENAME).includes(id) ? RENAME[id] : '',

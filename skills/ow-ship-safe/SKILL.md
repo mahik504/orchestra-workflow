@@ -45,10 +45,10 @@ Do not add matrix pyramids, OIDC, or self-hosted runners unless they asked.
 
 When they want a real scan of **their** code or **their** deployed app:
 
-1. Use Strix skills (`penetration-testing-with-strix`, then `fix-security-vulnerabilities-with-strix`).
-2. For PR gating, `ci-security-scanning-with-strix`.
-3. Write findings into the vault at `projects/<slug>/security.md`.
-4. Fix in code. Re-scan. Do not ship “we will fix later” on auth/injection issues.
+1. Run static lint + `ow-mcp-audit` + deterministic code checks (`ow-semgrep`, diff-level `CodeRabbit` triage if configured).
+2. For deeper coverage-led source/diff reviews, follow the `cloudflare/security-audit` multi-phase workflow (`diff-review` / `unit-review`) inside an OS sandbox (`GOTOOLCHAIN=local`, `npm_config_offline=true`).
+3. For live exploitation checks on apps you own with Docker running, run Strix (`penetration-testing-with-strix`, then `fix-security-vulnerabilities-with-strix`, or `ci-security-scanning-with-strix`).
+4. Write findings into the vault at `projects/<slug>/security.md`, fix root cause, and re-verify before ship.
 
 If Docker/Strix is not installed yet, say so and give the install steps. Do not fake a pentest.
 
@@ -59,32 +59,28 @@ If Docker/Strix is not installed yet, say so and give the install steps. Do not 
 - Never log tokens
 - Webhook routes verify signatures
 
-## Output
+## Vault notes & deployment
 
-When you add security or CI, also add a short review note in the vault so Claude/Antigravity can audit it later.
-
-## When the app is deployed
-
-`ow-observability` covers the tracker, traces, and dependency or image scans in that product repo. OWASP ASVS is the acceptance list for auth and access control. This skill does not replace those checks, and it does not scan a site the operator does not own.
-
+When adding security or CI, log a brief audit note in `projects/<slug>/security.md`. For deployed production apps, `ow-observability` covers error trackers, traces, and image scans alongside OWASP ASVS access-control verification. This skill never scans third-party systems the operator does not own.
 
 ## Preconditions
 
-- The task names the files or the acceptance line.
+- The task names the files, CI workflow, or acceptance line.
 
 ## Procedure
 
-1. The task's paths and acceptance line win.
-2. Check auth, secrets, and the workflow file the change touches.
+1. Keep secrets, tokens, and signing keys strictly in env / secret stores (never client code or git).
+2. Enforce auth and ownership authorization on every mutating route; validate inputs at boundaries.
+3. Keep CI minimal (`lint`, `test`, `build` on lockfile installs) and verify diff/static security scans in a sandbox.
 
 ## Output
 
-The change, the command that checked it, and what that command printed.
+The hardened files or CI workflow, `projects/<slug>/security.md` note if applicable, and the exact check output.
 
 ## Verify
 
-Say the work is done only after that command has been run.
+Say the work is done only after the lint, build, test, or security scan command has been run and observed clean.
 
 ## Skip
 
-Skip when the human says skip orchestra. Do not add a second conductor.
+Skip when the human says skip orchestra or when modifying purely local docs/design prototypes with no auth, secrets, or deploy surface.

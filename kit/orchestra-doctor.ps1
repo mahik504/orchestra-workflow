@@ -39,7 +39,8 @@ Get-ChildItem (Join-Path $Root "skills") -Recurse -Filter SKILL.md | ForEach-Obj
 }
 if ($desc -gt 120000) { $warnings += "skill descriptions are large ($desc chars)" }
 
-if ($Private -and -not [string]::IsNullOrWhiteSpace($env:ORCHESTRA_VAULT)) {
+$vaultRoot = if (-not [string]::IsNullOrWhiteSpace($env:ORCHESTRA_VAULT)) { $env:ORCHESTRA_VAULT } else { $env:ORCHESTRA_HOME }
+if ($Private -and -not [string]::IsNullOrWhiteSpace($vaultRoot)) {
   try {
     $task = Get-ScheduledTask -TaskName "OrchestraBrainVaultSync" -ErrorAction Stop
     $hasLogon = $false
@@ -83,18 +84,31 @@ if (Test-Path -LiteralPath $claudeSettings) {
 
 $patterns = @("li_at=", "auth_token=", "ct0=", "sessionid=")
 $trees = @($Root)
-if ($Private -and -not [string]::IsNullOrWhiteSpace($env:ORCHESTRA_VAULT)) { $trees += $env:ORCHESTRA_VAULT }
+if ($Private -and -not [string]::IsNullOrWhiteSpace($vaultRoot)) { $trees += $vaultRoot }
+$skipDirs = @('node_modules', '.git', '.next', 'dist')
 foreach ($tree in $trees) {
   if (-not (Test-Path $tree)) { continue }
-  Get-ChildItem $tree -Recurse -File -Include *.md,*.json,*.ps1,*.txt -ErrorAction SilentlyContinue |
-    Where-Object { $_.FullName -notmatch '\\node_modules\\|\\\.git\\|orchestra-doctor\.ps1|3\.3\.\d+-' } |
-    ForEach-Object {
+  $queue = [System.Collections.Generic.Queue[string]]::new()
+  $queue.Enqueue($tree)
+  while ($queue.Count -gt 0) {
+    $cur = $queue.Dequeue()
+    foreach ($sub in [System.IO.Directory]::GetDirectories($cur)) {
+      $name = [System.IO.Path]::GetFileName($sub)
+      if ($skipDirs -contains $name) { continue }
+      $queue.Enqueue($sub)
+    }
+    foreach ($filePath in [System.IO.Directory]::GetFiles($cur)) {
+      $ext = [System.IO.Path]::GetExtension($filePath).ToLowerInvariant()
+      if (@('.md', '.json', '.ps1', '.txt') -notcontains $ext) { continue }
+      $fname = [System.IO.Path]::GetFileName($filePath)
+      if ($fname -eq 'orchestra-doctor.ps1' -or $fname -match '^3\.3\.\d+-') { continue }
       foreach ($pat in $patterns) {
-        if (Select-String -Path $_.FullName -Pattern $pat -Quiet -ErrorAction SilentlyContinue) {
-          $problems += ("secret pattern in " + $_.Name)
+        if (Select-String -Path $filePath -Pattern $pat -Quiet -ErrorAction SilentlyContinue) {
+          $problems += ("secret pattern in " + $fname)
         }
       }
     }
+  }
 }
 
 Write-Host "problems: $($problems.Count)"

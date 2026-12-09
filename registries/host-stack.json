@@ -1,5 +1,5 @@
 {
-  "version": "5.5.0",
+  "version": "5.5.1",
   "skills_manifest": "registries/skills.json",
   "skills": [
     "agent-reach",
@@ -33,7 +33,10 @@
     "hallmark",
     "humanizer",
     "impeccable",
+    "json-canvas",
     "mcp-builder",
+    "obsidian-bases",
+    "obsidian-cli",
     "obsidian-markdown",
     "ow-3d-engineering",
     "ow-app-recon",

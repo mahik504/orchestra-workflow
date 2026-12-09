@@ -1,4 +1,4 @@
-# Architecture — Orchestra 5.5.0
+# Architecture — Orchestra 5.5.1
 
 The contract pin is the VERSION file. The engine keeps a mission, a worker capsule, a derived budget, and a browser check on a running app. Those sit around the eight stages. They do not replace them. A model name does not pick a skill.
 
@@ -6,7 +6,7 @@ Orchestra is a **control plane**. Your agent is the executor.
 
 **ORCHESTRA = CONTROL PLANE. SKILLS / MCPs / PLUGINS / LIBRARIES = CAPABILITIES. AGENTS = EXECUTORS. BRAIN = MEMORY. REGISTRY = RESOURCE KNOWLEDGE.**
 
-The **registry** is the resource catalog. The **graph** is capability routes in `registries/design-resource-graph.json` (33 capabilities, 42 domains, each with trigger and skip). Host rules and IDE customizations are adapters. They never implement a competing orchestration policy.
+The **registry** is the resource catalog (`290` resources). The **graph** is capability routes in `registries/design-resource-graph.json` (`35` capabilities, `49` domains, each with trigger and skip). Host rules and IDE customizations are adapters. They never implement a competing orchestration policy.
 
 ## The eight stages
 
@@ -40,7 +40,8 @@ MISSION → CONTEXT SELECTION → WORKER CAPSULE → BUDGET → EXECUTION → EV
 ```
 
 - **Mission** — run-scoped JSON (`runtime/internal/mission`). Objective, quality bar, LIGHT/FULL intensity, immutable acceptance, derived execution budget. Not a Brain dump.
-- **Worker capsule** — one assignment: role (planner/builder/judge), named files, skill ids, constraints, acceptance, prior failures. No conversation history, MCP catalog, or unrelated skills.
+- **Worker capsule** — one assignment: role (`planner`/`builder`/`judge`), orthogonal `Specialization`, unique `TaskID`/`WorkerID`, separated `ReadableFiles` vs writable `OwnedFiles` (empty on `judge`), skill ids, constraints, acceptance, prior failures. Same-mission inter-worker ownership collisions are rejected cleanly.
+- **Cross-host dispatch & DAG scheduler** — `registries/model-profiles.json`, `runtime/internal/dispatch` (`CodexExecutor`, `AntigravityExecutor`, `ManualExecutor`), and `runtime/internal/scheduler` (dependency validation, `max_concurrent_writers: 2`, human gates, atomic state checkpoints, bounded Ralph retry loops).
 - **Budget** — derived per task (`reasoning`, `context`, `research`, `visual_review`, `independent_judge`, `retry_budget` 0–4). Ordinary API/debug stays cheap. **3D** consumes `visual_review` / `independent_judge`: harness Layer A/B when budgeted; independent judge only when policy triggers.
 - **Failure class** — environment, dependency, provider/tool, implementation, test, specification, human-needed, timeout/resource. Non-zero exit is not automatically “implementation.”
 - **Recovery** — retry only with remaining budget **and** a change (input/context/strategy/tool/approach/environment). Identical signatures stop. Specification and human-needed never auto-retry.

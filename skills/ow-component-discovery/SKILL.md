@@ -1,26 +1,35 @@
 ---
-stub: true
-stub_reason: Short pointer. See docs/audit/STUB-TRIAGE.md.
 name: ow-component-discovery
-description: Find an existing component before building one. Search the product, then shadcn, Magic UI, and React Bits. Adapt the pattern. Do not add a second component kit or leave an always-on MCP.
+description: Find an existing component before building one. Search the product, then shadcn, Magic UI, React Bits, or cataloged UI kits. Adapt tokens cleanly.
 ---
 
 # Component discovery
 
-Use this when the task needs a control, a card, or a section the product might already have.
+Use this when building or replacing UI primitives, cards, heroes, cursors, or SVG icons.
 
-## Search order
+## Preconditions
 
-1. The product repo. A second button next to the existing one is a miss.
-2. The route. One control loads `none` and still checks `interaction-components`.
-3. shadcn if the product already uses it, or the human names it.
-4. Magic UI or React Bits for a motion pattern, then rewrite it in the product's tokens.
-5. 21st.dev only when the human has supplied a key. Do not invent one.
+- Design tokens (`DESIGN.md`) or an existing app theme are already settled.
 
-## Record
+## Procedure
 
-In the brief, name the source and the file you will change. If you install a registry component, pin the command in the product repo, not a global MCP.
+1. Inspect the product repo first (`components/`, `ui/`) so duplicate primitives are never created.
+2. Check existing active registries for that stack:
+   - App UI & forms: `shadcn` (`shadcn mcp`) + `keylineicons` / `thesvg`.
+   - Motion/React effects: pick **one** runtime (`Magic UI`, `React Bits`, `planes`, `skecher-ui`, `morphicons`, `animateicons`, or `itshover`).
+   - 3D/shaders: `threeui` / `shaders.com` (`ow-3d-engineering` governs frame budget).
+   - Reference inspection: `Mobbin` / `Refero` for real UX patterns; `cursor-lab` for fine-pointer cursors.
+3. Strip template placeholder fonts, glows, and hardcoded palettes; re-bind imported components strictly to the product's tokens.
+4. Record the source registry and MIT/license notice in the component brief.
+
+## Output
+
+Exact component source, destination path, and token mapping without stacking conflicting kits.
+
+## Verify
+
+Built page compiles cleanly (`npm run build`) and passes Playwright layout/contrast checks with zero purple-slop leakage.
 
 ## Skip
 
-Do not load Aceternity, Magic UI, and shadcn together "to have options." Pick one source for this pass. Do not copy a gallery's markup and leave their fonts and colors in place.
+Never stack Aceternity, Magic UI, React Bits, and custom CSS motion together on the same surface. Skip global installs.

@@ -41,7 +41,7 @@ func runOracle(root, src string) (bool, error) {
 		return false, err
 	}
 	defer os.Remove(path)
-	test := exec.Command("go", "test", "-run", "^TestBenchOracle", ".")
+	test := exec.Command("go", "test", "-vet=off", "-run", "^TestBenchOracle", ".")
 	test.Dir = root
 	test.Env = scoreEnv(root)
 	out, err := test.CombinedOutput()

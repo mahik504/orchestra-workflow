@@ -415,7 +415,7 @@ func TestPipeline_PlanDryRun(t *testing.T) {
 	}
 
 	manifest := plan.GenerateExecutionManifest()
-	if !strings.Contains(manifest, "Orchestra V3 Capability Execution Manifest") {
+	if !strings.Contains(manifest, "Orchestra Capability Execution Manifest") {
 		t.Errorf("Manifest missing title header")
 	}
 }

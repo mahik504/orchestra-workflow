@@ -30,9 +30,10 @@ if (-not (Test-Path -LiteralPath $GoBin)) {
 }
 $env:GOBIN = $GoBin
 
+$pin = (Get-Content (Join-Path $Root "VERSION") -Raw).Trim()
 Push-Location $Runtime
 try {
-    go install ./cmd/orchestra
+    go install -ldflags "-X main.buildVersion=$pin" ./cmd/orchestra
 } finally {
     Pop-Location
 }

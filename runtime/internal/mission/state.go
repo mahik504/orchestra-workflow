@@ -69,20 +69,47 @@ func SanitizeID(id string) string {
 	return id
 }
 
+func writeFileAtomic(path string, raw []byte) error {
+	dir := filepath.Dir(path)
+	if err := os.MkdirAll(dir, 0755); err != nil {
+		return err
+	}
+	tmp, err := os.CreateTemp(dir, ".tmp-*")
+	if err != nil {
+		return err
+	}
+	tmpName := tmp.Name()
+	cleanup := true
+	defer func() {
+		if cleanup {
+			_ = os.Remove(tmpName)
+		}
+	}()
+	if _, err := tmp.Write(raw); err != nil {
+		_ = tmp.Close()
+		return err
+	}
+	if err := tmp.Close(); err != nil {
+		return err
+	}
+	if err := os.Rename(tmpName, path); err != nil {
+		return err
+	}
+	cleanup = false
+	return nil
+}
+
 func WriteMissionFile(workspace string, m *Mission) (string, error) {
 	if m == nil {
 		return "", fmt.Errorf("mission is nil")
 	}
 	dir := RunDir(workspace, m.ID)
-	if err := os.MkdirAll(dir, 0755); err != nil {
-		return "", err
-	}
 	raw, err := Marshal(m)
 	if err != nil {
 		return "", err
 	}
 	path := filepath.Join(dir, "mission.json")
-	return path, os.WriteFile(path, raw, 0644)
+	return path, writeFileAtomic(path, raw)
 }
 
 func ReadMissionFile(workspace, missionID string) (*Mission, error) {
@@ -100,15 +127,12 @@ func WriteRunState(workspace string, st *RunState) (string, error) {
 	}
 	st.UpdatedAt = time.Now().UTC().Format(time.RFC3339)
 	dir := RunDir(workspace, st.MissionID)
-	if err := os.MkdirAll(dir, 0755); err != nil {
-		return "", err
-	}
 	raw, err := json.MarshalIndent(st, "", "  ")
 	if err != nil {
 		return "", err
 	}
 	path := filepath.Join(dir, "state.json")
-	return path, os.WriteFile(path, raw, 0644)
+	return path, writeFileAtomic(path, raw)
 }
 
 func ReadRunState(workspace, missionID string) (*RunState, error) {

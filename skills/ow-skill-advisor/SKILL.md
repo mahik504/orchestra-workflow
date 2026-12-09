@@ -1,34 +1,35 @@
 ---
-stub: true
-stub_reason: Short pointer. See docs/audit/STUB-TRIAGE.md.
 name: ow-skill-advisor
-description: Decide whether a task needs a new skill. Check skills/ first, then skills.sh and GitHub. Recommend use-existing, install-upstream, write ow-*, or install because the human insisted. Record that install. Do not run a global skills add on your own.
+description: Decide whether a task needs a new skill. Search skills/ and registries first, check SPDX license and safety, and recommend use-existing, install-upstream, or ow-*.
 ---
 
 # Skill advisor
 
-Use this before adding a skill, an MCP, or a plugin. `find-skills` searches. This file decides.
+Gatekeeper before adding or authoring any skill, MCP, or plugin. Works alongside `find-skills` and `ow-skill-security-check`.
 
-## Order
+## Preconditions
 
-1. Read `registries/skills.json`. If a row already covers the job, load it. Say which id.
-2. If the human named a package, check its license and the last commit. `find-skills` can run `npx skills find`. Do not run `npx skills add`.
-3. Recommend one of four outcomes:
-   - **use-existing** when a canonical skill already does the job.
-   - **install-upstream** when the license is known, the security check found no secret-stealing or silent global install, and the human agrees.
-   - **write ow-*** when the gap is Orchestra policy (routing, gates, receipts) or the upstream repo has no SPDX license.
-   - **install-anyway** when the human insists after hearing the advisory. Install the named package only. Record it.
+- A gap was spotted where existing `skills/` might not cover the workflow.
 
-## Record
+## Procedure
 
-Write `.orchestra/user-installed.json` in the product repo:
+1. Search `registries/skills.json` and `registries/resources.json` first for existing overlap (`check-skills`).
+2. Search upstream (`npx skills find` or `gh api` — never `npx skills add --all` or `-y`).
+3. Verify SPDX license, last commit activity, and run `ow-skill-security-check` on candidates.
+4. Choose one exact decision:
+   - **`use-existing`**: an active canonical skill already handles it.
+   - **`install-upstream`**: MIT/Apache-2.0, zero prompt injection/exfil, fits context budget (<300 char `ow-*` desc), human approves.
+   - **`write ow-*`**: gap involves Orchestra routing/gates or upstream has `NOASSERTION` / incompatible license (`CC-BY-SA` / `AGPL`).
+   - **`install-anyway`**: human overrides advisory for one named package; log cleanly in `.orchestra/user-installed.json`.
 
-```json
-{ "id": "example", "source": "owner/repo", "reason": "human insisted", "date": "YYYY-MM-DD" }
-```
+## Output
 
-Do not put tokens in that file.
+Decision classification, upstream SPDX license, overlap analysis, and install/author recommendation.
 
-## Hard limits
+## Verify
 
-`npx skills add --all` stays refused. `-g` and `-y` stay off unless the human says those flags out loud for one package. A missing license means you write an original `ow-*` skill and credit the source, or you stop. You do not copy the unlicensed text.
+No unauthorized `skills add --all`, global package pollution, or license mismatch entered `skills/`.
+
+## Skip
+
+Skip when an active `docs/ROUTING.md` skill already covers the exact task.

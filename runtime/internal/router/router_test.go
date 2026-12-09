@@ -11,14 +11,14 @@ import (
 
 func setupTestRegistry() *resources.Registry {
 	reg := resources.NewRegistry()
-	reg.Capabilities["superpowers-planning"] = &resources.Capability{
-		ID:                 "superpowers-planning",
-		Name:               "Superpowers Planning",
+	reg.Capabilities["ow-forge"] = &resources.Capability{
+		ID:                 "ow-forge",
+		Name:               "Orchestra Forge",
 		TokenContextWeight: 1500,
 	}
-	reg.Capabilities["taste-skill"] = &resources.Capability{
-		ID:                 "taste-skill",
-		Name:               "Taste Skill",
+	reg.Capabilities["taste-design"] = &resources.Capability{
+		ID:                 "taste-design",
+		Name:               "Taste Design",
 		TokenContextWeight: 2000,
 	}
 	reg.Capabilities["impeccable"] = &resources.Capability{
@@ -86,7 +86,7 @@ func TestVisualTaskRouting(t *testing.T) {
 	hasTaste := false
 	hasImpeccable := false
 	for _, cap := range plan.SelectedCapabilities {
-		if cap.ID == "taste-skill" {
+		if cap.ID == "taste-design" {
 			hasTaste = true
 		}
 		if cap.ID == "impeccable" {
@@ -95,7 +95,7 @@ func TestVisualTaskRouting(t *testing.T) {
 	}
 
 	if !hasTaste || !hasImpeccable {
-		t.Errorf("Expected taste-skill and impeccable to be selected for visual task")
+		t.Errorf("Expected taste-design and impeccable to be selected for visual task")
 	}
 
 	if len(plan.ExecutionDirectives) < 3 {
@@ -103,7 +103,7 @@ func TestVisualTaskRouting(t *testing.T) {
 	}
 
 	// Verify token weight was accumulated for all selected capabilities
-	expectedMinTokens := 1500.0 + 2000.0 + 1800.0 // superpowers + taste + impeccable
+	expectedMinTokens := 1500.0 + 2000.0 + 1800.0 // forge + taste-design + impeccable
 	if plan.EstimatedTokenCost < expectedMinTokens {
 		t.Errorf("Expected token cost >= %.0f, got %.0f", expectedMinTokens, plan.EstimatedTokenCost)
 	}
@@ -127,7 +127,7 @@ func TestBackendBugRouting(t *testing.T) {
 	}
 
 	for _, cap := range plan.SelectedCapabilities {
-		if cap.ID == "taste-skill" || cap.ID == "impeccable" {
+		if cap.ID == "taste-design" || cap.ID == "impeccable" {
 			t.Errorf("Backend bug task should NOT activate visual capabilities, found %s", cap.ID)
 		}
 	}
@@ -154,7 +154,7 @@ func TestMixedApplicationRouting(t *testing.T) {
 	hasVisual := false
 	hasSecurity := false
 	for _, cap := range plan.SelectedCapabilities {
-		if cap.ID == "taste-skill" {
+		if cap.ID == "taste-design" {
 			hasVisual = true
 		}
 		if cap.ID == "ow-semgrep" {

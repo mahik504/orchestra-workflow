@@ -86,9 +86,9 @@ func (r *Router) Compose(task *classifier.Task) *CompositionPlan {
 		_ = cap.LoadDetails()
 	}
 
-	// 1. Baseline Engineering Methodology (superpowers-planning)
+	// 1. Baseline Engineering Methodology (ow-forge)
 	plan.ExecutionDirectives = append(plan.ExecutionDirectives, &CapabilityExecutionDirective{
-		CapabilityID: "superpowers-planning",
+		CapabilityID: "ow-forge",
 		ActionableRules: []string{
 			"Deconstruct task into independent testable milestones before coding",
 			"Execute Phase 0 (Specification & Contract Lock) prior to modifying production code",
@@ -103,8 +103,8 @@ func (r *Router) Compose(task *classifier.Task) *CompositionPlan {
 			"Are milestone deliverables independently verified?",
 		},
 	})
-	if spCap := findCap("superpowers-planning"); spCap != nil {
-		addCap(spCap)
+	if forgeCap := findCap("ow-forge"); forgeCap != nil {
+		addCap(forgeCap)
 	} else {
 		plan.EstimatedTokenCost += 1500
 	}
@@ -179,16 +179,16 @@ func (r *Router) Compose(task *classifier.Task) *CompositionPlan {
 
 	// 3. Visual & Design Governance
 	if task.RequiresVisual {
-		if tasteCap := findCap("taste-skill"); tasteCap != nil {
+		if tasteCap := findCap("taste-design"); tasteCap != nil {
 			addCap(tasteCap)
-		} else if tasteRes := findCap("taste-design"); tasteRes != nil {
+		} else if tasteRes := findCap("taste-skill"); tasteRes != nil {
 			addCap(tasteRes)
 		} else {
 			plan.EstimatedTokenCost += 2000
 		}
 
 		plan.ExecutionDirectives = append(plan.ExecutionDirectives, &CapabilityExecutionDirective{
-			CapabilityID: "taste-skill",
+			CapabilityID: "taste-design",
 			ActionableRules: []string{
 				"Enforce strict typographic pairing: distinctive Display Serif + Clean Sans + Monospace figures",
 				"Asymmetric compositions over repetitive 3-column card rows",
@@ -303,7 +303,7 @@ func (r *Router) Compose(task *classifier.Task) *CompositionPlan {
 // GenerateExecutionManifest formats the active directives as a markdown manifest for downstream agents
 func (p *CompositionPlan) GenerateExecutionManifest() string {
 	var sb strings.Builder
-	sb.WriteString("# Orchestra V3 Capability Execution Manifest\n\n")
+	sb.WriteString("# Orchestra Capability Execution Manifest\n\n")
 	sb.WriteString(fmt.Sprintf("**Pipeline Stage:** %s\n", p.PipelineStage))
 	sb.WriteString(fmt.Sprintf("**Active Directives:** %d\n\n", len(p.ExecutionDirectives)))
 

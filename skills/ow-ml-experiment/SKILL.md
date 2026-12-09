@@ -9,10 +9,11 @@ description: Run or report a model experiment with an honest eval. Use for train
 | --- | --- |
 | Data | Name the dataset and the split before training |
 | Eval | Report the metric the split actually produced |
+| Loop | Fixed-budget iterate -> eval -> keep/revert (`autoresearch` pattern) |
 | Repeat | Record seed, command, and commit |
-| Soup | Use the fine-tune tool only when the user names it |
+| Soup | Use YAML fine-tuning tool only on project scope when requested |
 
-If the number is not in a log, say it was not measured. The record names the dataset, the split, the metric, the seed, and the commit. A leaderboard number you did not reproduce stays out of the README.
+If the number is not in a log, say it was not measured. Record dataset, split, baseline vs delta metric, seed, runtime hardware, and commit hash. Leaderboard numbers you did not reproduce stay out of docs.
 
 
 ## Preconditions

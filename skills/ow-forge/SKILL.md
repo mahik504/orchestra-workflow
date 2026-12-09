@@ -11,15 +11,15 @@ Run this before classify, then `ow-focus`. Then do the work. Ask only when the t
 
 | Field | Write |
 | --- | --- |
-| Intent | What the user wants done |
-| Kind | college, personal, hiring-cv, or none |
-| Route | One capability from the graph |
-| Acceptance | How we will know it worked |
-| Refs | Named files, links, or library rows |
-| Constraints | What must not change |
-| Out of scope | What this pass will not do |
+| Intent | Structured task goal + prompt dimensions (`audience`, `platform`, `aesthetic/stack`) |
+| Kind | `college`, `personal`, `hiring-cv`, or `none` |
+| Route | Matched capability row from `docs/ROUTING.md` / `orchestra compile` |
+| Acceptance | Machine-checkable criteria (`AC-01`, `AC-02`...) with exact verify command |
+| Refs | Named files, URLs, or curated registry IDs |
+| Constraints | Security, design, license, and non-duplication limits |
+| Out of scope | What this pass explicitly leaves untouched |
 
-Show the brief in a few lines. Do not wait for approval unless a requirement that changes product behavior is missing.
+Show the brief in a few lines. For multi-phase builds, materialize `.orchestra/plan/task_plan.md`, `findings.md`, and `progress.md` (`planning-with-files` recovery pattern) so progress survives context compaction. Do not wait for approval unless a product/visual requirement is ambiguous (`ow-golden-still` or `Design Lab`).
 
 ## New product
 

@@ -17,10 +17,10 @@ description: Draft or polish a research paper with real citations. Use for IEEE,
 ## Citations
 
 - Keep the authors and the numbers already in the draft.
-- Check each DOI on CrossRef before it stays in the paper. Remove a DOI that does not resolve.
+- Use `alphaXiv/OpenResearch` or primary paper retrieval before writing literature claims; open every cited paper and check each DOI on CrossRef before it stays.
 - Do not invent a citation, a metric, or a quotation.
-- Figures come from the paper's data, or from PaperBanana when the user names it.
-- A missing figure is better than a drawn one.
+- Figures come from real experiment logs, or from `PaperBanana` (diagrams) / `ow-diagrams` when requested.
+- A missing figure is better than an invented one.
 
 Humanizer may pass the prose. It may not change results.
 

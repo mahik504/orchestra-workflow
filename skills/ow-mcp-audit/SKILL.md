@@ -12,9 +12,9 @@ description: Scan local MCP configs and record a baseline of tool names. Snyk ru
 
 ## Procedure
 
-1. Run `node runtime/tools/check-config-lint.mjs`.
-2. List server names from the doctor. Do not print env values.
-3. If `SNYK_TOKEN` is set, an optional Snyk agent scan may run. It uploads tool descriptions. Do not run it when the token is absent.
+1. Run `node runtime/tools/check-config-lint.mjs` plus secret/TOML parity check across `.cursor/mcp.json`, `.gemini/config/mcp_config.json`, `.claude.json`, and `.codex/config.toml` — never echo env secrets (`astrix` NHI & secret hygiene baseline).
+2. Inspect local/new MCP tool descriptions for prompt injection, hidden exfil instructions, or dynamic unpinned remote URLs (`ow-skill-security-check`).
+3. If `SNYK_TOKEN` is set, an optional Snyk agent scan may run. Skip remote upload when token is absent.
 4. Save a baseline JSON of server and tool names under `.orchestra/mcp-baseline.json` in the product repo.
 
 ## Output

@@ -25,8 +25,9 @@ Source method: Matt Pocock's public engineering notes. The `mattpocock/skills` p
 ## Procedure
 
 1. The task's paths and acceptance line win.
-2. State the assumption the types are hiding. Parse input at the boundary with the parser the repo already uses.
-3. Do not widen a type to `any`. Run the repo's typecheck.
+2. State the assumption the types are hiding. Parse input at the boundary with Zod or the repo's existing parser.
+3. Do not widen a type to `any`. Run `tsc --noEmit` (or repo typecheck).
+4. On multi-file TypeScript/JS cleanup or architectural refactors, optionally run `npx fallow` (MIT codebase intelligence) to catch dead exports, circular deps, duplication, and design-token drift without installing globally.
 
 ## Output
 

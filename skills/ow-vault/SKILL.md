@@ -51,9 +51,13 @@ Do not file chat transcripts. Do not restate facts the repository already shows.
 
 ## Learning
 
-After a like, a hate, a finished task, or a genuinely useful find, append to `Preferences.md` in the **same turn**. Taste is allowed to change; prefer editing the existing bullet. Do not create a second taste file.
+After a like, a hate, a finished task, or a genuinely useful find, update `Preferences.md` in the **same turn**. Prefer editing an existing bullet over creating a second preference file.
 
-When a session ends, append one dated line to `projects/<slug>/lessons.md`. One line. What happened, and what to do next time. Do not paste the chat.
+### Karpathy `llm-wiki` Compounding Loop (`Ingest -> Synthesize -> Lint`)
+
+1. **Ingest:** When a milestone finishes or verified debugging resolves a subtle failure, extract up to `8` durable non-obvious facts (`AdmitDurable` cap) — architecture trade-offs, verified tool outcomes, root causes.
+2. **Synthesize:** Write/update `WIKI/concepts/`, `WIKI/patterns/`, or `projects/<slug>/lessons.md` using `obsidian-markdown` (`[[wikilinks]]`), `obsidian-bases` (`.base` index tables), `json-canvas` (`.canvas` maps), or `obsidian-cli` when Obsidian is running.
+3. **Lint:** Periodically check for broken `[[wikilinks]]`, stale pin claims, contradictory preferences, or orphan project notes. Keep personal data strictly in the private vault, never in public repo commits.
 
 A new skill is a proposal, not an install. After the same lesson appears three times, and the human says yes, write `skills/_proposed/<name>/SKILL.md` from `templates/custom-skill.md`. Stop there. Do not copy it into `skills/` and do not sync it. One job. A narrow description. A way to verify.
 

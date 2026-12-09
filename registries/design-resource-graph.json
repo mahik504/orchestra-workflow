@@ -1,6 +1,6 @@
 {
   "$schema": "./schemas/design-resource-graph.schema.json",
-  "version": "5.5.0",
+  "version": "5.5.1",
   "description": "Capability routes for the current Orchestra pin in VERSION. Each route maps discovery, synthesis, implementation, and QA.",
   "domains": {
     "visual_research": [
@@ -42,7 +42,8 @@
       "liquid-glass",
       "vgpu-shaders",
       "scroll-world",
-      "vanta"
+      "vanta",
+      "collidingscopes-liquid-logo"
     ],
     "editorial_research": [
       "peter-oravec",
@@ -106,7 +107,9 @@
     "diagrams": [
       "ow-diagrams",
       "pretty-mermaid",
-      "mermaid"
+      "mermaid",
+      "diagram-design",
+      "archify"
     ],
     "backend_optional": [
       "supabase",
@@ -246,6 +249,65 @@
     ],
     "devops_reference": [
       "devops-skills"
+    ],
+    "obsidian_vault": [
+      "obsidian-skills",
+      "obsidian-cli",
+      "obsidian-bases",
+      "json-canvas",
+      "kepano-obsidian-skills",
+      "obsidian-templates",
+      "obsidian-wiki"
+    ],
+    "code_health": [
+      "fallow",
+      "coderabbit-skills",
+      "astrix-mcp-wrapper",
+      "cloudflare-security-audit"
+    ],
+    "mobile_tooling": [
+      "google-artemis",
+      "xtool",
+      "apklab",
+      "phone-harness",
+      "appllama-skills"
+    ],
+    "document_research": [
+      "alphaxiv-openresearch",
+      "paperbanana",
+      "ppt-master",
+      "unlimited-ocr",
+      "rag-anything",
+      "digup",
+      "onyx-search"
+    ],
+    "voice_and_video": [
+      "voicestudio",
+      "vox-motion-graphics",
+      "vox-director",
+      "lemo-opuscar",
+      "onetake"
+    ],
+    "portfolio_references": [
+      "wall-of-portfolios",
+      "details-so",
+      "onepagelove",
+      "reelfolio",
+      "dribbble",
+      "oversight-supply",
+      "designmd-app",
+      "designmd-co",
+      "jiro-build"
+    ],
+    "react_gallery_bookmarks": [
+      "planes-ui",
+      "space-ui",
+      "skecher-ui",
+      "arc-ui",
+      "componentry",
+      "gradientdeck-ui",
+      "cursor-lab-ui",
+      "animmasterlib"
     ]
   },
   "capabilities": {
@@ -1420,7 +1482,9 @@
       "name": "Spec review",
       "description": "A spec is reviewed before the build.",
       "primary_archetype": "spec_review",
-      "trigger_tags": ["spec-review"],
+      "trigger_tags": [
+        "spec-review"
+      ],
       "discovery": [],
       "synthesis": [],
       "implementation": [],
@@ -1428,15 +1492,25 @@
       "quality_bar": "STANDARD",
       "risk_rank": 2,
       "platform": "any",
-      "trigger_conditions": ["The job is a spec or a design doc before the build"],
-      "skip_conditions": ["A STANDARD fix already names the file"],
-      "skills": ["egm-draft", "egm-review", "egm-resolve"]
+      "trigger_conditions": [
+        "The job is a spec or a design doc before the build"
+      ],
+      "skip_conditions": [
+        "A STANDARD fix already names the file"
+      ],
+      "skills": [
+        "egm-draft",
+        "egm-review",
+        "egm-resolve"
+      ]
     },
     "codebase-map": {
       "name": "Codebase map",
       "description": "A map of a repository that is on disk.",
       "primary_archetype": "codebase_map",
-      "trigger_tags": ["codebase-map"],
+      "trigger_tags": [
+        "codebase-map"
+      ],
       "discovery": [],
       "synthesis": [],
       "implementation": [],
@@ -1444,15 +1518,24 @@
       "quality_bar": "STANDARD",
       "risk_rank": 2,
       "platform": "any",
-      "trigger_conditions": ["The job is a map of a codebase the operator has"],
-      "skip_conditions": ["The repository is not on disk"],
-      "skills": ["floorplan", "ow-diagrams"]
+      "trigger_conditions": [
+        "The job is a map of a codebase the operator has"
+      ],
+      "skip_conditions": [
+        "The repository is not on disk"
+      ],
+      "skills": [
+        "floorplan",
+        "ow-diagrams"
+      ]
     },
     "isometric-explainer": {
       "name": "Isometric explainer",
       "description": "One isometric explanation of a system.",
       "primary_archetype": "isometric_explainer",
-      "trigger_tags": ["isometric-explainer"],
+      "trigger_tags": [
+        "isometric-explainer"
+      ],
       "discovery": [],
       "synthesis": [],
       "implementation": [],
@@ -1460,15 +1543,23 @@
       "quality_bar": "STANDARD",
       "risk_rank": 2,
       "platform": "any",
-      "trigger_conditions": ["The job is an isometric explainer"],
-      "skip_conditions": ["The job is a software architecture chart"],
-      "skills": ["anatomy"]
+      "trigger_conditions": [
+        "The job is an isometric explainer"
+      ],
+      "skip_conditions": [
+        "The job is a software architecture chart"
+      ],
+      "skills": [
+        "anatomy"
+      ]
     },
     "mcp-server": {
       "name": "MCP server",
       "description": "One MCP server.",
       "primary_archetype": "mcp_server",
-      "trigger_tags": ["mcp-server"],
+      "trigger_tags": [
+        "mcp-server"
+      ],
       "discovery": [],
       "synthesis": [],
       "implementation": [],
@@ -1476,15 +1567,23 @@
       "quality_bar": "STANDARD",
       "risk_rank": 2,
       "platform": "any",
-      "trigger_conditions": ["The job is an MCP server"],
-      "skip_conditions": ["The request installs every MCP"],
-      "skills": ["mcp-builder"]
+      "trigger_conditions": [
+        "The job is an MCP server"
+      ],
+      "skip_conditions": [
+        "The request installs every MCP"
+      ],
+      "skills": [
+        "mcp-builder"
+      ]
     },
     "running-app-check": {
       "name": "Running app check",
       "description": "The running app is exercised in a browser.",
       "primary_archetype": "running_app_check",
-      "trigger_tags": ["running-app-check"],
+      "trigger_tags": [
+        "running-app-check"
+      ],
       "discovery": [],
       "synthesis": [],
       "implementation": [],
@@ -1492,15 +1591,24 @@
       "quality_bar": "STANDARD",
       "risk_rank": 2,
       "platform": "web",
-      "trigger_conditions": ["The job is a full-stack app with a running page"],
-      "skip_conditions": ["There is no running page"],
-      "skills": ["webapp-testing", "ow-qa"]
+      "trigger_conditions": [
+        "The job is a full-stack app with a running page"
+      ],
+      "skip_conditions": [
+        "There is no running page"
+      ],
+      "skills": [
+        "webapp-testing",
+        "ow-qa"
+      ]
     },
     "ml-experiment": {
       "name": "ML experiment",
       "description": "One model experiment with the data that is already here.",
       "primary_archetype": "ml_experiment",
-      "trigger_tags": ["ml-experiment"],
+      "trigger_tags": [
+        "ml-experiment"
+      ],
       "discovery": [],
       "synthesis": [],
       "implementation": [],
@@ -1508,15 +1616,23 @@
       "quality_bar": "STANDARD",
       "risk_rank": 2,
       "platform": "any",
-      "trigger_conditions": ["The job is one ML experiment"],
-      "skip_conditions": ["The request claims a benchmark win"],
-      "skills": ["ow-ml-experiment"]
+      "trigger_conditions": [
+        "The job is one ML experiment"
+      ],
+      "skip_conditions": [
+        "The request claims a benchmark win"
+      ],
+      "skills": [
+        "ow-ml-experiment"
+      ]
     },
     "award-site": {
       "name": "Award site",
       "description": "An award-style site, or a polish pass on a screen that already exists.",
       "primary_archetype": "award_site",
-      "trigger_tags": ["award-site"],
+      "trigger_tags": [
+        "award-site"
+      ],
       "discovery": [],
       "synthesis": [],
       "implementation": [],
@@ -1524,9 +1640,88 @@
       "quality_bar": "PREMIUM",
       "risk_rank": 6,
       "platform": "web",
-      "trigger_conditions": ["The job is an award-style site or a polish pass on a screen that already exists"],
-      "skip_conditions": ["The request copies a reference site"],
-      "skills": ["build-awwwards-quality-sites", "unslop"]
+      "trigger_conditions": [
+        "The job is an award-style site or a polish pass on a screen that already exists"
+      ],
+      "skip_conditions": [
+        "The request copies a reference site"
+      ],
+      "skills": [
+        "build-awwwards-quality-sites",
+        "unslop"
+      ]
+    },
+    "obsidian-vault": {
+      "name": "Obsidian Brain & Vault Ops",
+      "description": "Structured second-brain notes, Bases tables, JSON Canvas architecture boards, and CLI queries.",
+      "primary_archetype": "knowledge_vault",
+      "trigger_tags": [
+        "obsidian",
+        "vault",
+        "bases",
+        "json-canvas",
+        "wiki"
+      ],
+      "discovery": [
+        "obsidian_vault"
+      ],
+      "synthesis": [],
+      "implementation": [
+        "obsidian-skills",
+        "obsidian-cli",
+        "obsidian-bases",
+        "json-canvas"
+      ],
+      "qa": [],
+      "quality_bar": "STANDARD",
+      "risk_rank": 1,
+      "platform": "any",
+      "trigger_conditions": [
+        "Reading, indexing, or visualizing notes in an Obsidian Brain vault"
+      ],
+      "skip_conditions": [
+        "Pure source code edits with no vault note requested"
+      ],
+      "skills": [
+        "ow-vault",
+        "obsidian-cli",
+        "obsidian-markdown",
+        "obsidian-bases",
+        "json-canvas"
+      ]
+    },
+    "codebase-health": {
+      "name": "Codebase Health & Diff Audit",
+      "description": "Deterministic TypeScript/JS dead code, circular dependency, hotspot, and clean-context diff reviews.",
+      "primary_archetype": "code_health",
+      "trigger_tags": [
+        "code-health",
+        "dead-code",
+        "circular-dependencies",
+        "audit"
+      ],
+      "discovery": [
+        "code_health"
+      ],
+      "synthesis": [],
+      "implementation": [
+        "fallow",
+        "coderabbit-skills"
+      ],
+      "qa": [],
+      "quality_bar": "STANDARD",
+      "risk_rank": 2,
+      "platform": "any",
+      "trigger_conditions": [
+        "Auditing codebase health, unused code, circular imports, or PR diff quality"
+      ],
+      "skip_conditions": [
+        "Replacing the implementation plan with an aesthetic UI redesign"
+      ],
+      "skills": [
+        "ow-typescript",
+        "ow-review-panel"
+      ]
     }
   }
 }
