@@ -49,4 +49,6 @@ Name the skills, MCPs, plugins, and libraries this task loads. Omit that line wh
 | Obsidian vault | ow-vault, obsidian-cli, obsidian-markdown | external cloud memory layers like Mem0; unrequested canvas dumps |
 | Bases and Canvas | obsidian-bases, json-canvas | plain prose Markdown notes; README Mermaid diagrams |
 | Codebase health | ow-typescript, ow-review-panel | a visual redesign; installing global linters |
+| Teach a concept | ow-teach | implementing production code or fixing an existing app |
+| Story or script | ow-storytelling, humanizer | API specs, code edits, or dry technical reference tables |
 <!-- routing:end -->

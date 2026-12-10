@@ -1,6 +1,6 @@
 {
   "$schema": "./schemas/design-resource-graph.schema.json",
-  "version": "5.7.0",
+  "version": "6.0.0",
   "description": "Capability routes for the current Orchestra pin in VERSION. Each route maps discovery, synthesis, implementation, and QA.",
   "domains": {
     "visual_research": [
@@ -1721,6 +1721,64 @@
       "skills": [
         "ow-typescript",
         "ow-review-panel"
+      ]
+    },
+    "teach-concept": {
+      "name": "Teach Technical or Creative Concept",
+      "description": "First-principles tutoring with plain-English intuition, worked examples, and comprehension checks.",
+      "primary_archetype": "documentation_deck",
+      "trigger_tags": [
+        "teach",
+        "explain",
+        "mental-model",
+        "tutorial",
+        "first-principles"
+      ],
+      "discovery": [],
+      "synthesis": [],
+      "implementation": [],
+      "qa": [],
+      "quality_bar": "STANDARD",
+      "risk_rank": 1,
+      "platform": "any",
+      "trigger_conditions": [
+        "Teaching, tutoring, or explaining a concept from first principles"
+      ],
+      "skip_conditions": [
+        "Implementing production code or debugging an existing app"
+      ],
+      "skills": [
+        "ow-teach",
+        "ow-diagrams"
+      ]
+    },
+    "creative-writing": {
+      "name": "Storytelling, Scripts & Launch Narratives",
+      "description": "Narrative arc crafting for essays, launch threads, video scripts, and case studies with humanized prose.",
+      "primary_archetype": "marketing_content",
+      "trigger_tags": [
+        "story",
+        "narrative",
+        "script",
+        "essay",
+        "launch-post"
+      ],
+      "discovery": [],
+      "synthesis": [],
+      "implementation": [],
+      "qa": [],
+      "quality_bar": "STANDARD",
+      "risk_rank": 1,
+      "platform": "any",
+      "trigger_conditions": [
+        "Drafting stories, launch narratives, case studies, or spoken video scripts"
+      ],
+      "skip_conditions": [
+        "Writing strict API schemas, bug fixes, or reference tables"
+      ],
+      "skills": [
+        "ow-storytelling",
+        "humanizer"
       ]
     }
   }

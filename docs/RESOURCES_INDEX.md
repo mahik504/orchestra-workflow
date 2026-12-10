@@ -4,8 +4,8 @@ Generated from `registries/resources.json`, `registries/skills.json`, and `regis
 
 Use this directory to discover vetted skills, CLI analyzers, UI/3D/icon/motion galleries, Obsidian tools, voice/video generators, mobile harnesses, and quarantined packs without dumping raw JSON into your context window.
 
-- **Canonical skills:** 112 ([details](skills.md))
-- **Routing jobs:** 40 ([route table](ROUTING.md))
+- **Canonical skills:** 114 ([details](skills.md))
+- **Routing jobs:** 42 ([route table](ROUTING.md))
 - **Cataloged resources:** 290 (CURATED_OPTIONAL: 60, REJECTED: 26, BOOKMARK: 58, ACTIVE: 98, REFERENCE: 41, PROJECT_ONLY: 2, PURCHASE_PENDING: 1, CATALOG: 2, EXPERIMENTAL: 1, PRIVILEGED: 1)
 
 ## How Agents Use This Index

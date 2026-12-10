@@ -18,7 +18,7 @@ Recorded 2026-11-12 from the working tree of `mahik504/orchestra-workflow`. This
 
 `node --test runtime/tools/*.test.mjs` exited 0 with 18 passed. `node --test kit/hooks/*.test.mjs` exited 0 with 13 passed. `check-versions.js` printed `current: 5.5.0` and `problems: 0`. `check-schemas.mjs` printed `problems: 0`. `hygiene.js` printed `failures: 0`. `check-skills.js` printed `problems: 0`. `check-route-agreement.js` printed `route agreement skills 36, routed 47, off graph 11, problems 0`. `check-config-lint.mjs` printed `config lint: 0 problems`. `check-mermaid.mjs` printed `problems: 0`. `check-registry.js` printed `problems: 0`.
 
-The paired eval in `docs/EVAL-5.5.md` was not run. The claim stays none.
+The paired eval in `docs/audit/EVAL-5.5.md` was not run. The claim stays none.
 
 Investigator: this Cursor session. Reports that were folded in after a source check: [Repo forensic](97661c75-d7de-4386-8103-d2de755c6fed), [Security and memory](f5ad95c7-969d-4868-9749-f6d66d2272a7), [Papers](73faad4f-9ccd-4a2f-be4b-b583487ab68d), [Skills and agents](9d967d24-6ae9-48bf-873b-444d3877a288), [Competitors](a471d9f0-4685-4e58-89db-990a6993d9ae). The skills and competitor reports arrived after the first draft. Their claims are used below only where this session reopened the file, or they are marked REPORTED.
 

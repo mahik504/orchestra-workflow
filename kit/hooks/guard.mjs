@@ -107,7 +107,14 @@ if (id === 'edit') {
 }
 
 if (id === 'session') {
-  emit({ additional_context: sessionNote() });
+  const note = sessionNote();
+  if (isCodex) {
+    emit({
+      hookSpecificOutput: { hookEventName: 'UserPromptSubmit', additionalContext: note },
+      additional_context: note,
+    });
+  }
+  emit({ additional_context: note });
 }
 
 if (id === 'stop') {
@@ -235,7 +242,7 @@ function editNote(file) {
 
 function sessionNote() {
   const state = path.join(process.cwd(), '.orchestra', 'STATE.md');
-  const limits = 'Hard limits: no skills add --all, no secrets in git, no second conductor, evidence before a completion claim.';
+  const limits = 'Hard limits: classify via docs/ROUTING.md + ow-forge; hold Design Lab stills before UI edits; no skills add --all, no secrets in git, no second conductor, evidence before completion claims.';
   if (!fs.existsSync(state)) return limits.slice(0, 1000);
   const body = fs.readFileSync(state, 'utf8').slice(0, 700);
   return `${limits}\n${body}`.slice(0, 1000);

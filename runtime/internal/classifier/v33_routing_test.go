@@ -7,8 +7,8 @@ import (
 
 func TestV33_SeventeenCapabilitiesHaveTriggerAndSkip(t *testing.T) {
 	g := loadRealGraph(t)
-	if len(g.Capabilities) != 35 {
-		t.Fatalf("capabilities = %d, want 35", len(g.Capabilities))
+	if len(g.Capabilities) != 37 {
+		t.Fatalf("capabilities = %d, want 37", len(g.Capabilities))
 	}
 	for id, cap := range g.Capabilities {
 		if len(cap.TriggerConditions) == 0 || len(cap.SkipConditions) == 0 {

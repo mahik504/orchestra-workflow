@@ -1,5 +1,5 @@
 {
-  "version": "5.7.0",
+  "version": "6.0.0",
   "skills_manifest": "registries/skills.json",
   "skills": [
     "agent-reach",
@@ -80,6 +80,8 @@
     "ow-skill-advisor",
     "ow-skill-security-check",
     "ow-store-release",
+    "ow-storytelling",
+    "ow-teach",
     "ow-typescript",
     "ow-ui-assembly",
     "ow-vault",

@@ -1,4 +1,4 @@
-# Workflow — Orchestra 5.7.0
+# Workflow — Orchestra 6.0.0
 
 The contract is `AGENTS.md`. This is the operator's walkthrough. The pin is the VERSION file. The eight stages did not change.
 
@@ -102,6 +102,30 @@ These are separate passes with different questions. Running them together produc
 Durable outcomes go to your private workspace: which resource combinations improved the result, what failed, what you liked and hated. Transcripts and repository facts do not.
 
 Only real executed jobs write resource memory. Synthetic rows are not learning.
+
+## Multi-Subscription Division (`orchestra executors --advise`)
+
+Before executing multi-stage work across active subscriptions (for example Antigravity Pro + ChatGPT/Codex), run:
+
+```bash
+orchestra executors --advise --task "<task>" --bar PREMIUM
+```
+
+Use the generated `PromptChecklist` to turn loose ideas into an `ow-forge` 5-field brief, split read-only research/architecture/audit lanes onto isolated judges (`--sandbox read-only`), keep `PREMIUM` UI code behind `DESIGN.md` + desktop/mobile golden stills, and never run concurrent writers without disjoint git worktrees (`--worktrees`).
+
+## Domain Coverage Beyond App Code
+
+Orchestra routes first-principles tutoring (`ow-teach`), launch narratives/scripts (`ow-storytelling` + `humanizer`), papers (`ow-research-paper`), presentations (`ow-presentation`), ML experiments (`ow-ml-experiment`), isometric diagrams (`anatomy`), and rendered video (`ow-video`) using the same narrow-load `L0–L4` table.
+
+## Paired Benchmark Verification (`orchestra eval`)
+
+Before claiming any workflow or skill improvement outperforms an unaided host baseline, run an isolated alternating comparison:
+
+```bash
+orchestra eval --fixture t3-debug --trials 3 --host codex --live --out runtime/benchmarks/t3-debug.json
+```
+
+If an external host is quota-blocked or fails cleanly, the report keeps `"claim": "none"`.
 
 ## Ingest on update
 

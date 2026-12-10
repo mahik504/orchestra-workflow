@@ -19,7 +19,7 @@ Run this before classify, then `ow-focus`. Then do the work. Ask only when the t
 | Constraints | Security, design, license, and non-duplication limits |
 | Out of scope | What this pass explicitly leaves untouched |
 
-Show the brief in a few lines. For multi-phase builds, materialize `.orchestra/plan/task_plan.md`, `findings.md`, and `progress.md` (`planning-with-files` recovery pattern) so progress survives context compaction. Do not wait for approval unless a product/visual requirement is ambiguous (`ow-golden-still` or `Design Lab`).
+Show the brief in a few lines. For multi-subscription projects, run `orchestra executors --advise --task "<task>" --bar STANDARD|PREMIUM` before allocating models. For multi-phase builds, materialize `.orchestra/plan/task_plan.md`, `findings.md`, and `progress.md` (`planning-with-files` recovery pattern) so progress survives context compaction. Do not wait for approval unless a product/visual requirement is ambiguous (`ow-golden-still` or `Design Lab`).
 
 ## New product
 

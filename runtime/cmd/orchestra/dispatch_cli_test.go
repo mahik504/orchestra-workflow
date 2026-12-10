@@ -52,3 +52,10 @@ func TestCLIVaultLifecycleAndUnifiedCompile(t *testing.T) {
 	}
 	runCompile([]string{"--task", "Fix bug in sum.go", "--unified", "--json"})
 }
+
+func TestCLIExecutorsAdviseAndEvalDryRun(t *testing.T) {
+	runExecutors([]string{"--advise", "--task", "Build a WebGL editorial portfolio", "--bar", "PREMIUM", "--json"})
+	if code := runEval([]string{"--fixture", "t3-debug", "--trials", "2", "--dry-run", "--json"}); code != 0 {
+		t.Fatalf("runEval dry-run exit = %d, want 0", code)
+	}
+}

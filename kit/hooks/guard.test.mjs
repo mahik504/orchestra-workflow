@@ -120,3 +120,18 @@ test('codex host mode exits 2 with hookSpecificOutput on deny and asks cleanly',
   const aout = JSON.parse(asked.stdout);
   if (aout.hookSpecificOutput?.permissionDecision !== 'ask') throw new Error(JSON.stringify(aout));
 });
+
+test('session hook outputs concise routing reminder for standard and codex hosts', () => {
+  const std = run('session', {});
+  if (!std.out.additional_context || !std.out.additional_context.includes('docs/ROUTING.md')) {
+    throw new Error(JSON.stringify(std.out));
+  }
+  const cdx = spawnSync(process.execPath, [script, 'session', '--host', 'codex'], {
+    input: '{}',
+    encoding: 'utf8',
+  });
+  const cout = JSON.parse(cdx.stdout);
+  if (cout.hookSpecificOutput?.hookEventName !== 'UserPromptSubmit' || !cout.hookSpecificOutput?.additionalContext?.includes('ow-forge')) {
+    throw new Error(JSON.stringify(cout));
+  }
+});

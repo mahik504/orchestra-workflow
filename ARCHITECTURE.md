@@ -1,4 +1,4 @@
-# Architecture — Orchestra 5.7.0
+# Architecture — Orchestra 6.0.0
 
 The contract pin is the VERSION file. The engine keeps a mission, a worker capsule, a derived budget, and a browser check on a running app. Those sit around the eight stages. They do not replace them. A model name does not pick a skill.
 
@@ -92,3 +92,9 @@ A design pack is `templates/contracts/`. A bug, a typo, or one control does not 
 - `STANDARD` — efficient product work. No slop, no lab overhead.
 - `PREMIUM` — multi-source research, Design Lab, visual QA, iteration.
 - `EXPERIMENTAL` — 3D, shaders, WebGL, novel interaction. Always with a low-end fallback.
+
+## Multi-Model Allocation & Paired Evals (`6.0.0`)
+
+- **Subscription Allocation Advisor (`runtime/internal/dispatch/advise.go`):** `orchestra executors --advise --task "<prompt>" --bar STANDARD|PREMIUM` inspects locally authenticated hosts (`antigravity`, `codex`, `claude`, `cursor`, `manual`) and maps workflow stages (`Research`, `Creative Direction`, `Architecture`, `Core Implementation`, `Rapid Execution`, `Visual QA`, `Independent Audit`) without locking capability routes to a vendor name.
+- **Unified Manifest & Vault Automation:** `orchestra compile --unified` joins route matching, archetype gating, and model profiles into one JSON receipt. `orchestra vault` automates `WIKI/` provisioning, secret-guarded lesson ingestion, and broken-wikilink / orphan linting across private Obsidian vaults.
+- **Paired Multi-Arm Evals (`runtime/internal/benchmark/eval_runner.go`):** `orchestra eval --fixture t3-debug --trials 3 --live` runs alternating `A-then-C` / `C-then-A` trials inside isolated clean `HOME` / `ORCHESTRA_HOME` temp trees, captures wall/token telemetry, and gates promotion strictly via `PromoteSkill` (`trials >= 3`, `success_delta >= 0`, `0 < cost_ratio <= 1.10`, and `orchestra_passes > 0`).

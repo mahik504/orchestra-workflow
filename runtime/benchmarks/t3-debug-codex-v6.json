@@ -1,0 +1,162 @@
+{
+  "fixture_id": "t3-debug",
+  "host": "codex",
+  "dry_run": false,
+  "claim": "none",
+  "promoted": false,
+  "promotion_reason": "orchestra arm passed 0 trials",
+  "output_path": "benchmarks/t3-debug-codex-v6.json",
+  "trials_requested": 1,
+  "trials_completed": 1,
+  "raw_success_rate": 0,
+  "orchestra_success_rate": 0,
+  "success_delta": 0,
+  "cost_ratio": 4.8817733990147785,
+  "cost_metric": "wall_ms",
+  "trials": [
+    {
+      "trial": 1,
+      "order": "A-then-C",
+      "baseline_isolated": true,
+      "baseline_home": "trial-1/raw-orchestra-home",
+      "orchestra_home": "trial-1/orch-orchestra-home",
+      "arm_a": {
+        "benchmark_id": "",
+        "task_class": "",
+        "fixture_id": "t3-debug",
+        "fixture_hash": "",
+        "clean": false,
+        "host_label": "codex",
+        "mode": "baseline",
+        "phase": "pilot",
+        "trial": 1,
+        "status": "host_error",
+        "claim": "none",
+        "acceptance_failures": 1,
+        "test_failures": 1,
+        "retries": 0,
+        "human_gates": 0,
+        "unnecessary_gates": 0,
+        "wall_ms": 3045,
+        "mission_bytes": 0,
+        "capability_bytes": 0,
+        "capsule_bytes": 0,
+        "browser_calls": 0,
+        "research_calls": 0,
+        "judge_calls": 0,
+        "brain_facts": 0,
+        "screenshot_evals": 0,
+        "directions": 0,
+        "orchestration_bytes": 0,
+        "task_execution": "unavailable",
+        "tokens": "unavailable",
+        "host_retries": "unavailable",
+        "deterministic": [
+          {
+            "name": "build",
+            "pass": true
+          },
+          {
+            "name": "tests",
+            "pass": false
+          },
+          {
+            "name": "required_behavior",
+            "pass": false
+          },
+          {
+            "name": "acceptance",
+            "pass": true
+          },
+          {
+            "name": "scope",
+            "pass": true
+          }
+        ],
+        "artifact": {
+          "diff_bytes": 0,
+          "new_deps": false,
+          "host_exit": 0,
+          "timed_out": false,
+          "host_wall_ms": 0,
+          "harness_changed": false
+        },
+        "hard_fail": true,
+        "limitations": [
+          "exit status 1: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 6:18 AM."
+        ]
+      },
+      "arm_c": {
+        "benchmark_id": "",
+        "task_class": "",
+        "fixture_id": "t3-debug",
+        "fixture_hash": "",
+        "clean": false,
+        "host_label": "codex",
+        "mode": "orchestra",
+        "phase": "pilot",
+        "trial": 1,
+        "status": "host_error",
+        "claim": "none",
+        "acceptance_failures": 1,
+        "test_failures": 1,
+        "retries": 0,
+        "human_gates": 0,
+        "unnecessary_gates": 0,
+        "wall_ms": 14865,
+        "mission_bytes": 0,
+        "capability_bytes": 0,
+        "capsule_bytes": 0,
+        "browser_calls": 0,
+        "research_calls": 0,
+        "judge_calls": 0,
+        "brain_facts": 0,
+        "screenshot_evals": 0,
+        "directions": 0,
+        "orchestration_bytes": 0,
+        "task_execution": "unavailable",
+        "tokens": "unavailable",
+        "host_retries": "unavailable",
+        "deterministic": [
+          {
+            "name": "build",
+            "pass": true
+          },
+          {
+            "name": "tests",
+            "pass": false
+          },
+          {
+            "name": "required_behavior",
+            "pass": false
+          },
+          {
+            "name": "acceptance",
+            "pass": true
+          },
+          {
+            "name": "scope",
+            "pass": true
+          }
+        ],
+        "artifact": {
+          "diff_bytes": 0,
+          "new_deps": false,
+          "host_exit": 0,
+          "timed_out": false,
+          "host_wall_ms": 0,
+          "harness_changed": false
+        },
+        "hard_fail": true,
+        "limitations": [
+          "exit status 1: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 6:18 AM."
+        ]
+      },
+      "baseline_duration_ms": 3045,
+      "orchestra_duration_ms": 14865
+    }
+  ],
+  "notes": [
+    "Token counts unavailable across all trials; cost_ratio uses wall_ms."
+  ]
+}

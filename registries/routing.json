@@ -761,6 +761,48 @@
       ],
       "model_class": "coding-precise",
       "disclosure": "L1"
+    },
+    {
+      "job": "Teach a concept",
+      "load": [
+        "ow-teach"
+      ],
+      "skip": "implementing production code or fixing an existing app",
+      "skip_phrases": [
+        "implementing production code",
+        "fixing an existing app"
+      ],
+      "match": [
+        "teach",
+        "explain",
+        "mental model",
+        "first principles",
+        "how does"
+      ],
+      "model_class": "reasoning-high",
+      "disclosure": "L1"
+    },
+    {
+      "job": "Story or script",
+      "load": [
+        "ow-storytelling",
+        "humanizer"
+      ],
+      "skip": "API specs, code edits, or dry technical reference tables",
+      "skip_phrases": [
+        "API specs",
+        "code edits",
+        "dry technical reference tables"
+      ],
+      "match": [
+        "story",
+        "narrative",
+        "script",
+        "launch post",
+        "short story"
+      ],
+      "model_class": "reasoning-high",
+      "disclosure": "L1"
     }
   ],
   "engineering": [

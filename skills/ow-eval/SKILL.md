@@ -21,7 +21,7 @@ Same model label, same fixture, same budget. Run A, B, and C in an order that ro
 
 ## Procedure
 
-1. Read the fixture under `runtime/benchmarks/orchestra-47/fixtures/`.
+1. Run `orchestra eval --fixture t3-debug --trials 3 --host codex --live --out runtime/benchmarks/t3-debug-codex-v6.json` (or read fixtures under `runtime/benchmarks/fixtures/` / `runtime/benchmarks/orchestra-47/fixtures/`).
 2. Record task success, tests, Lighthouse when the fixture is visual, axe, steps, tokens, and time.
 3. A blind judge scores visual fixtures from shuffled screenshots.
 4. Call `PromoteSkill` in `runtime/internal/benchmark/promote.go`. Three trials is the minimum.

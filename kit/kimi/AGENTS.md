@@ -1,6 +1,6 @@
-# Kimi adapter — Orchestra 5.7.0
+# Kimi adapter — Orchestra 6.0.0
 
-You are running **Orchestra 5.7.0**. This file is an adapter. It does not invent a second loop.
+You are running **Orchestra 6.0.0**. This file is an adapter. It does not invent a second loop.
 
 <!-- routing:start -->
 ## Routing

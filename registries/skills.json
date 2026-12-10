@@ -983,7 +983,7 @@
         "agents"
       ],
       "description_chars": 182,
-      "triggers": "Orchestra 5.7.0 control plane. Classify the task, print the receipt, hold the design gate, verify on the running app, and review twice. Stand down when the human says skip orchestra.",
+      "triggers": "Orchestra 6.0.0 control plane. Classify the task, print the receipt, hold the design gate, verify on the running app, and review twice. Stand down when the human says skip orchestra.",
       "context_chars": 1905,
       "invocation": "model"
     },
@@ -1089,7 +1089,7 @@
       ],
       "description_chars": 200,
       "triggers": "Paired eval of a raw host, the control plane, and the routed skills. Three trials. A clean HOME for the raw arm. Promote a skill only when success is not negative and cost rises by 10 percent or less.",
-      "context_chars": 1789,
+      "context_chars": 1943,
       "invocation": "model"
     },
     {
@@ -1131,7 +1131,7 @@
       ],
       "description_chars": 138,
       "triggers": "Turn a plain request into a short brief before any other skill runs. Use at the start of a job. Do not rewrite the user's words in secret.",
-      "context_chars": 2321,
+      "context_chars": 2454,
       "invocation": "model"
     },
     {
@@ -1636,6 +1636,48 @@
       "description_chars": 158,
       "triggers": "Store submission checklist for Google Play, Apple App Store, and Microsoft Store packages. Verifies signing, manifests, assets, and review compliance cleanly.",
       "context_chars": 1737,
+      "invocation": "model"
+    },
+    {
+      "id": "ow-storytelling",
+      "rename_to": "",
+      "owner": "orchestra",
+      "tier": "core",
+      "source": "original",
+      "license": "MIT",
+      "license_file": "",
+      "hosts": [
+        "cursor",
+        "claude",
+        "antigravity",
+        "codex",
+        "jcode",
+        "agents"
+      ],
+      "description_chars": 140,
+      "triggers": "Write compelling narratives, launch films, video scripts, case studies, and essays with strong pacing, human voice, and zero AI prose tells.",
+      "context_chars": 1513,
+      "invocation": "model"
+    },
+    {
+      "id": "ow-teach",
+      "rename_to": "",
+      "owner": "orchestra",
+      "tier": "core",
+      "source": "original",
+      "license": "MIT",
+      "license_file": "",
+      "hosts": [
+        "cursor",
+        "claude",
+        "antigravity",
+        "codex",
+        "jcode",
+        "agents"
+      ],
+      "description_chars": 161,
+      "triggers": "Teach any technical, design, math, or creative concept from intuition to concrete mastery with worked examples, visual diagrams, and active comprehension checks.",
+      "context_chars": 1506,
       "invocation": "model"
     },
     {

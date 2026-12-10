@@ -279,6 +279,7 @@ Owner: upstream. License: MIT.
 | Marketing copy | invented metrics; a design system rewrite |
 | README and post | posting for the human |
 | Essay or article | invented citations; posting for the human |
+| Story or script | API specs, code edits, or dry technical reference tables |
 
 ## impeccable
 
@@ -433,7 +434,7 @@ No route loads this skill by itself. It runs when you name it, or when an engine
 
 ## ow-conductor
 
-Orchestra 5.7.0 control plane. Classify the task, print the receipt, hold the design gate, verify on the running app, and review twice. Stand down when the human says skip orchestra.
+Orchestra 6.0.0 control plane. Classify the task, print the receipt, hold the design gate, verify on the running app, and review twice. Stand down when the human says skip orchestra.
 
 Owner: orchestra. License: MIT.
 
@@ -725,6 +726,26 @@ Store submission checklist for Google Play, Apple App Store, and Microsoft Store
 Owner: orchestra. License: MIT.
 
 No route loads this skill by itself. It runs when you name it, or when an engineering row names it.
+
+## ow-storytelling
+
+Write compelling narratives, launch films, video scripts, case studies, and essays with strong pacing, human voice, and zero AI prose tells.
+
+Owner: orchestra. License: MIT.
+
+| Route | Skip |
+| --- | --- |
+| Story or script | API specs, code edits, or dry technical reference tables |
+
+## ow-teach
+
+Teach any technical, design, math, or creative concept from intuition to concrete mastery with worked examples, visual diagrams, and active comprehension checks.
+
+Owner: orchestra. License: MIT.
+
+| Route | Skip |
+| --- | --- |
+| Teach a concept | implementing production code or fixing an existing app |
 
 ## ow-typescript
 

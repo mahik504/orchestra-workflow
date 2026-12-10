@@ -9,8 +9,10 @@ import (
 	"os/exec"
 	"path/filepath"
 	"strings"
+	"time"
 
 	"github.com/mahik504/orchestra-workflow/runtime/internal/adapters"
+	"github.com/mahik504/orchestra-workflow/runtime/internal/benchmark"
 	"github.com/mahik504/orchestra-workflow/runtime/internal/classifier"
 	"github.com/mahik504/orchestra-workflow/runtime/internal/compile"
 	"github.com/mahik504/orchestra-workflow/runtime/internal/dispatch"
@@ -70,6 +72,8 @@ func main() {
 		os.Exit(runResume(args))
 	case "executors":
 		runExecutors(args)
+	case "eval":
+		os.Exit(runEval(args))
 	case "mcp-serve":
 		if err := mcpserver.Serve(os.Stdin, os.Stdout, resolveRegistryFile("routing.json", "")); err != nil {
 			fmt.Fprintln(os.Stderr, err)
@@ -181,7 +185,8 @@ func printUsage() {
 	fmt.Println("  vault     Manage private Obsidian Brain WIKI (status | init | ingest | lint)")
 	fmt.Println("  dispatch  Plan and run a bounded cross-host DAG mission (antigravity/codex/manual)")
 	fmt.Println("  resume    Approve a paused human gate and resume a persisted DAG mission")
-	fmt.Println("  executors Discover available cross-host executors and model profile routes")
+	fmt.Println("  executors Discover available cross-host executors and advise model division (--advise)")
+	fmt.Println("  eval      Run isolated multi-trial Raw vs Orchestra comparison (--fixture t3-debug --trials 3)")
 	fmt.Println("  mcp-serve Experimental stdio MCP for compile and provenance_check")
 	fmt.Println("  lifecycle  Prove submit → inspect → infer → route → memory for one resource")
 }
@@ -1157,6 +1162,10 @@ func runCompile(args []string) {
 func runExecutors(args []string) {
 	fs := flag.NewFlagSet("executors", flag.ContinueOnError)
 	asJSON := fs.Bool("json", false, "print JSON")
+	advise := fs.Bool("advise", false, "print multi-model subscription allocation plan")
+	taskFlag := fs.String("task", "", "task summary for advisory mode")
+	barFlag := fs.String("bar", "STANDARD", "quality bar (LOW, STANDARD, PREMIUM)")
+	archFlag := fs.String("archetype", "", "optional project archetype")
 	if err := fs.Parse(args); err != nil {
 		os.Exit(2)
 	}
@@ -1174,6 +1183,28 @@ func runExecutors(args []string) {
 		caps = append(caps, c)
 	}
 	profiles, pErr := dispatch.LoadModelProfiles(resolveRegistryFile("model-profiles.json", ""))
+	if *advise {
+		taskText := strings.TrimSpace(*taskFlag)
+		if taskText == "" {
+			taskText = strings.Join(fs.Args(), " ")
+		}
+		plan := dispatch.BuildAllocationAdvisory(taskText, *barFlag, *archFlag, profiles, caps)
+		if *asJSON {
+			raw, _ := json.MarshalIndent(map[string]any{"executors": caps, "advisory": plan}, "", "  ")
+			fmt.Println(string(raw))
+			return
+		}
+		fmt.Printf("=== Orchestra Allocation Plan (%s | design_gate=%v) ===\n", plan.QualityBar, plan.DesignGateRequired)
+		for _, a := range plan.Assignments {
+			fmt.Printf("  %-20s host=%-11s model=%-28s spec=%-20s ro=%v\n",
+				a.Stage, a.Host, a.Model, a.Specialization, a.ReadOnly)
+		}
+		fmt.Println("\nPrompt Engineering Checklist:")
+		for _, step := range plan.PromptChecklist {
+			fmt.Printf("  - %s\n", step)
+		}
+		return
+	}
 	if *asJSON {
 		out := map[string]any{
 			"executors": caps,
@@ -1198,6 +1229,61 @@ func runExecutors(args []string) {
 		fmt.Printf("\nModel Profile: %s (max_concurrent_writers=%d, routes=%d)\n",
 			profiles.DefaultProfile, profiles.MaxConcurrentWriters, len(profiles.Routes))
 	}
+}
+
+func runEval(args []string) int {
+	fs := flag.NewFlagSet("eval", flag.ContinueOnError)
+	fixtureFlag := fs.String("fixture", "t3-debug", "benchmark fixture ID (t3-debug, t1-api)")
+	fixtureDirFlag := fs.String("fixture-dir", "", "optional explicit fixture directory")
+	hostFlag := fs.String("host", "codex", "target host CLI (codex or antigravity)")
+	modelFlag := fs.String("model", "", "optional explicit model identifier")
+	trialsFlag := fs.Int("trials", 3, "number of paired alternation trials")
+	liveFlag := fs.Bool("live", false, "execute real host CLI trials (default is isolated dry-run)")
+	dryRunFlag := fs.Bool("dry-run", false, "skip live CLI execution while testing isolated workspace prep")
+	outFlag := fs.String("out", "", "optional JSON output report file")
+	timeoutFlag := fs.Duration("timeout", 4*time.Minute, "per-arm execution timeout")
+	asJSON := fs.Bool("json", false, "print JSON report")
+	if err := fs.Parse(args); err != nil {
+		return 2
+	}
+
+	dryRun := !*liveFlag || *dryRunFlag
+	fixDir := strings.TrimSpace(*fixtureDirFlag)
+	if fixDir == "" {
+		sub := *fixtureFlag
+		if sub == "c6-bugfix" {
+			sub = "t3-debug"
+		}
+		root := resolveWorkflowRoot()
+		fixDir = filepath.Join(root, "runtime", "benchmarks", "fixtures", sub)
+	}
+
+	rep, err := benchmark.RunPairedEval(context.Background(), benchmark.EvalConfig{
+		FixtureID:  *fixtureFlag,
+		FixtureDir: fixDir,
+		Host:       *hostFlag,
+		Model:      *modelFlag,
+		OutputPath: *outFlag,
+		Trials:     *trialsFlag,
+		Timeout:    *timeoutFlag,
+		DryRun:     dryRun,
+	})
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "[FAIL] eval: %v\n", err)
+		return 1
+	}
+	if *asJSON {
+		raw, _ := json.MarshalIndent(rep, "", "  ")
+		fmt.Println(string(raw))
+		return 0
+	}
+	fmt.Printf("=== Orchestra Paired Eval (%s on %s, trials=%d, dry_run=%v) ===\n",
+		rep.FixtureID, rep.Host, rep.TrialsCompleted, rep.DryRun)
+	fmt.Printf("  Raw success:       %.2f\n", rep.RawSuccessRate)
+	fmt.Printf("  Orchestra success: %.2f (delta=%+.2f)\n", rep.OrchestraSuccessRate, rep.SuccessDelta)
+	fmt.Printf("  Cost ratio (%s):   %.2f\n", rep.CostMetric, rep.CostRatio)
+	fmt.Printf("  PromoteSkill:      %v (%s) | Claim=%s\n", rep.Promoted, rep.PromotionReason, rep.Claim)
+	return 0
 }
 
 func runLifecycle(args []string) {

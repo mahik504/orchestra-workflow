@@ -59,7 +59,7 @@ func (e *CodexExecutor) BuildArgs(a Assignment) []string {
 	if a.ReadOnly {
 		sandbox = "read-only"
 	}
-	args := []string{"exec", "--sandbox", sandbox, "--json"}
+	args := []string{"exec", "--sandbox", sandbox, "-c", `approval_policy="never"`, "--json"}
 	if strings.TrimSpace(a.Workdir) != "" {
 		args = append(args, "-C", a.Workdir)
 	}

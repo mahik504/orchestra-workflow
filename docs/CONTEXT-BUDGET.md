@@ -5,9 +5,9 @@ Measured by `node runtime/tools/measure-context.mjs` on this tree.
 | What | Characters |
 | --- | ---: |
 | AGENTS.md | 2047 |
-| Routing rows as JSON | 4785 |
-| Skill descriptions, all canonical skills | 26267 |
-| Skill descriptions, ow-* only | 6993 |
+| Routing rows as JSON | 5026 |
+| Skill descriptions, all canonical skills | 26568 |
+| Skill descriptions, ow-* only | 7294 |
 | ow-* descriptions over 300 | 0 |
 
 The 4.2.0 tree had 78 canonical skills. This tree's count is in `registries/skills.json`. The slot cap of 80 is gone. The budget is the description length: 300 characters for an `ow-*` skill.
